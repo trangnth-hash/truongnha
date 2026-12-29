@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trường Nhà — Design System v2.0</title>
+  <link rel="icon" type="image/png" href="./assets/illustrations/logo-truongnha.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css?v=ds1" />
+  <link rel="stylesheet" href="./css/styles.css?v=ux29" />
+  <link rel="stylesheet" href="./css/roles.css?v=ux10" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    html {
+      height: auto;
+      overflow-y: auto;
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      height: auto;
+      min-height: 100vh;
+      overflow: visible;
+      background: var(--bg);
+      font-family: var(--f-body);
+      color: var(--ink);
+    }
+
+    .ds-shell {
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .ds-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--rail-bg);
+      color: #FFFFFF;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 20;
+    }
+
+    .ds-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ds-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ds-brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .ds-brand-title {
+      font-family: var(--f-body);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .ds-brand-sub {
+      font-size: 11px;
+      color: rgba(191, 219, 254, 0.82);
+      font-weight: 600;
+    }
+
+    .ds-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .ds-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8.5px 11px;
+      border-radius: 11px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 12.8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .ds-nav a:hover,
+    .ds-nav a.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+    }
+
+    .ds-nav-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ds-nav a.active .ds-nav-num {
+      background: #F5CE23;
+      color: #1E293B;
+    }
+
+    .ds-back-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ds-back-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .ds-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ds-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 34px 32px;
+      background: linear-gradient(126deg, #056DF6 0%, #128CFF 54%, #0970E6 100%);
+      color: #FFFFFF;
+    }
+
+    .ds-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ds-ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFE047;
+    }
+
+    .ds-hero h1 {
+      margin: 8px 0 8px;
+      font-family: var(--f-body);
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    .ds-hero p {
+      margin: 0;
+      max-width: 660px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.93);
+    }
+
+    .ds-hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ds-content {
+      padding: 24px 34px 64px;
+      max-width: 1208px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .ds-section {
+      scroll-margin-top: 18px;
+      min-width: 0;
+    }
+
+    .ds-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ds-sec-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .ds-sec-head span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .ds-group-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 14px 0 10px;
+    }
+
+    .ds-group-label:first-of-type {
+      margin-top: 2px;
+    }
+
+    /* 1. Swatches */
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+    }
+
+    .ds-swatch {
+      background: var(--surface);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .ds-swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-blue);
+    }
+
+    .ds-swatch-color {
+      height: 50px;
+      width: 100%;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .ds-swatch-meta {
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ds-swatch-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ds-swatch-var {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--link-blue);
+    }
+
+    .ds-swatch-hex {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. Typography & Brand */
+    .ds-type-row {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr) 170px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .ds-type-row:last-child {
+      border-bottom: none;
+    }
+
+    .ds-brand-specimen {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 55px;
+      background: #045cdd;
+      color: #FFFFFF;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .ds-brand-specimen img {
+      width: 49px;
+      height: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .ds-brand-specimen b {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ds-brand-specimen small {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .ds-finale-sample {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #01a6ff, #0cacfd 50%, #01a6ff);
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-shadow:
+        0 2px 10px rgba(3, 52, 138, 0.34),
+        0 8px 26px rgba(3, 72, 178, 0.36),
+        0 0 38px rgba(10, 128, 255, 0.42);
+    }
+
+    /* 3. Intro Page Showcase */
+    .ds-intro-topbar-shell {
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #056df6 0%, #1086f8 100%);
+      padding: 18px 20px;
+      transition: padding 0.24s ease, background 0.24s ease;
+    }
+
+    .ds-intro-topbar-shell.is-scrolled {
+      background: #045cdd;
+      padding: 10px 20px;
+      box-shadow: 0 8px 22px rgba(4, 48, 128, 0.24);
+    }
+
+    .ds-intro-topbar {
+      height: 66px;
+      padding: 0 12px 0 22px;
+      border-radius: 55px;
+      background: #045cdd60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.24s ease, border-radius 0.24s ease;
+    }
+
+    .ds-intro-topbar-shell.is-scrolled .ds-intro-topbar {
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .ds-intro-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ds-intro-logo img {
+      width: 49px;
+      height: auto;
+      display: block;
+    }
+
+    .ds-intro-logo b {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ds-intro-logo small {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .ds-intro-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ds-intro-nav button {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 4px 2px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.90);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ds-intro-nav button.on {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .ds-intro-nav button.on::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -11px;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 8px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 10'%3E%3Cpath d='M5 1.5 H48.5 V8.5 H5 A3.5 3.5 0 0 1 5 1.5 Z' fill='%23fbb402'/%3E%3Cpath d='M48.5 1.5 L57.2 4.15 Q59 5 57.2 5.85 L48.5 8.5 Z' fill='%23fdcf9c'/%3E%3C/svg%3E") center / contain no-repeat;
+      pointer-events: none;
+    }
+
+    .ds-intro-login-pill {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(#ffcc51, #ffa322);
+      color: #563000;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 3px #e88813;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ds-topbar-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ds-banner-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .ds-banner-card {
+      border: 1.5px solid var(--border-card);
+      border-radius: 16px;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .ds-banner-thumb {
+      position: relative;
+      height: 124px;
+      background: linear-gradient(155deg, #056df6 0%, #1da0ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .ds-banner-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .ds-banner-thumb.is-contain img {
+      object-fit: contain;
+      border-radius: 0;
+    }
+
+    .ds-banner-order {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #FFE047;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .ds-banner-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .ds-banner-role {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0674E6;
+    }
+
+    .ds-banner-title {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .ds-banner-cta-note {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .ds-spec-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .ds-spec-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #F1F6FE;
+      border: 1px solid #D6E6FD;
+      color: #0F3D8A;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ds-privacy-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 14px auto 0;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: #F1F7FF;
+      border: 1px solid #D8E8FC;
+      color: #334155;
+      font-size: 12.8px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .ds-privacy-bar svg {
+      width: 18px;
+      height: 18px;
+      color: #056df6;
+      flex-shrink: 0;
+    }
+
+    .ds-legal-foot {
+      margin-top: 12px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: #102f73;
+      color: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .ds-legal-foot span.ds-legal-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    /* 4. Login Notebook Preview */
+    .ds-flow-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .ds-flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #F2F7FF;
+      border: 1px solid #D5E5FD;
+      color: #0F3D8A;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .ds-flow-step b {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #056df6;
+      color: #FFFFFF;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ds-flow-arrow {
+      color: #60A5FA;
+      font-weight: 800;
+    }
+
+    .ds-login-preview {
+      border-radius: 22px;
+      background: linear-gradient(160deg, #056df6 0%, #0e9bf9 58%, #1388ec 100%);
+      padding: 18px 22px 26px;
+      color: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .ds-login-mini-top {
+      height: 56px;
+      padding: 0 12px 0 18px;
+      border-radius: 55px;
+      background: #045cdd60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .ds-login-mini-back {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ds-login-mini-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .ds-login-mini-copy h3 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-shadow: 0 3px 0 rgba(4, 82, 196, 0.35);
+    }
+
+    .ds-login-mini-copy h3 span {
+      display: block;
+      color: #ffe268;
+    }
+
+    .ds-login-mini-copy p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .ds-login-feat-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ds-login-feat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .ds-notebook-card {
+      position: relative;
+      border-radius: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background-color: #fdfeff;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(147, 197, 253, 0.26) 31px,
+        rgba(147, 197, 253, 0.26) 32px
+      );
+      background-position: 0 10px;
+      box-shadow:
+        0 7px 0 -2px rgba(235, 244, 255, 0.95),
+        0 14px 0 -5px rgba(196, 222, 255, 0.85),
+        0 24px 44px -12px rgba(4, 48, 130, 0.36);
+      padding: 20px 22px 22px 58px;
+      color: #0F172A;
+    }
+
+    .ds-notebook-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 38px;
+      width: 2px;
+      background: rgba(239, 108, 108, 0.36);
+      pointer-events: none;
+    }
+
+    .ds-notebook-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #0F172A;
+    }
+
+    .ds-notebook-sub {
+      font-size: 12px;
+      color: #475569;
+      margin: 0 0 14px;
+    }
+
+    .ds-nb-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .ds-nb-method {
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #D5E3F3;
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .ds-nb-method.is-primary {
+      background: #056df6;
+      border-color: #056df6;
+      color: #FFFFFF;
+    }
+
+    .ds-nb-roles {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed #CBD5E1;
+    }
+
+    .ds-nb-role {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+
+    /* 5. Buttons + Intro Gold Focus CTA */
+    .ds-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ds-dark-strip {
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: linear-gradient(122deg, #056DF6 0%, #128CFF 60%, #0970E6 100%);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @keyframes dsCtaHalo {
+      0%   { transform: scale(1); opacity: 0.78; }
+      65%  { transform: scale(1.12, 1.38); opacity: 0; }
+      100% { transform: scale(1.12, 1.38); opacity: 0; }
+    }
+
+    @keyframes dsCtaSheen {
+      0%, 58%   { background-position: 140% 0; }
+      84%, 100% { background-position: -120% 0; }
+    }
+
+    .ds-intro-cta-gold {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(#ffcc51, #ffa322);
+      color: #563000;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px #e88813, 0 9px 18px rgba(0, 63, 173, 0.34);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .ds-intro-cta-gold::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      border: 2.5px solid rgba(255, 234, 128, 0.9);
+      box-shadow: 0 0 18px rgba(255, 214, 70, 0.45);
+      pointer-events: none;
+      animation: dsCtaHalo 2.8s cubic-bezier(0.2, 0.75, 0.35, 1) infinite;
+    }
+
+    .ds-intro-cta-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(112deg, transparent 32%, rgba(255, 255, 255, 0.55) 48%, rgba(255, 255, 255, 0.16) 55%, transparent 66%);
+      background-size: 260% 100%;
+      background-position: 140% 0;
+      pointer-events: none;
+      animation: dsCtaSheen 3.6s ease-in-out infinite;
+    }
+
+    .ds-intro-cta-gold svg {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ds-intro-cta-gold:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 6px #d9790a, 0 14px 28px rgba(255, 198, 42, 0.42), 0 0 0 4px rgba(255, 230, 122, 0.35);
+    }
+
+    .ds-intro-cta-gold:hover svg {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .ds-intro-cta-video {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 6px;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ds-intro-cta-gold::before,
+      .ds-intro-cta-gold::after {
+        animation: none;
+      }
+    }
+
+    /* 6. Unified Pastel Subject Tabs + 4-Col Kanban Showcase */
+    .ds-subj-kanban-shell {
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      background: #FFFFFF;
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .ds-subj-kanban-shell .subj-tabs-stage {
+      border-radius: 0;
+    }
+
+    .ds-kb-wrap {
+      padding: 16px 18px 18px;
+      background: #FFFFFF;
+    }
+
+    .ds-kb-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .ds-kb-note strong {
+      color: var(--ink);
+    }
+
+    .ds-avatar-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .ds-av-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-card);
+      border-radius: 16px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    /* 8. Storybook Theme Demo */
+    .ds-theme-grid {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ds-theme-col-reset .fam-left-col {
+      position: static;
+      margin-top: 0;
+      height: auto;
+      max-height: none;
+    }
+
+    .ds-theme-col-reset .fam-avatar-ring {
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .ds-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-modal);
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .ds-toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1120px) {
+      .ds-banner-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ds-login-mini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .ds-shell {
+        grid-template-columns: 1fr;
+      }
+      .ds-rail {
+        position: static;
+        height: auto;
+      }
+      .ds-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .ds-theme-grid {
+        grid-template-columns: 1fr;
+      }
+      .ds-type-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .ds-hero,
+      .ds-content {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .ds-intro-topbar {
+        height: auto;
+        padding: 12px 16px;
+        border-radius: 20px;
+        flex-wrap: wrap;
+      }
+      .ds-intro-nav button.on::after {
+        bottom: -7px;
+        width: 36px;
+      }
+      .yccd-kanban {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .ds-banner-grid,
+      .yccd-kanban {
+        grid-template-columns: 1fr;
+      }
+      .ds-intro-logo b {
+        font-size: 21px;
+      }
+      .ds-intro-logo img {
+        width: 34px;
+      }
+      .ds-intro-logo small {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-shell">
+    <aside class="ds-rail" aria-label="Điều hướng Design System">
+      <div class="ds-brand">
+        <span class="ds-brand-mark"><img src="./assets/illustrations/logo-truongnha.png?v=2" alt="Trường Nhà" /></span>
+        <div>
+          <div class="ds-brand-title">Trường Nhà DS</div>
+          <div class="ds-brand-sub">Design System · v2.0</div>
+        </div>
+      </div>
+
+      <nav class="ds-nav" id="ds-nav">
+        <a href="#ds-tokens" class="active"><span class="ds-nav-num">1</span>Màu sắc &amp; Tokens</a>
+        <a href="#ds-type"><span class="ds-nav-num">2</span>Typography &amp; Nhận diện</a>
+        <a href="#ds-intro"><span class="ds-nav-num">3</span>Trang Giới thiệu &amp; Hero</a>
+        <a href="#ds-login"><span class="ds-nav-num">4</span>Đăng nhập Trang vở</a>
+        <a href="#ds-buttons"><span class="ds-nav-num">5</span>Nút CTA &amp; Huy hiệu</a>
+        <a href="#ds-subjects"><span class="ds-nav-num">6</span>Môn học Pastel &amp; Kanban</a>
+        <a href="#ds-tabs"><span class="ds-nav-num">7</span>Folder Tabs &amp; Thư viện</a>
+        <a href="#ds-themes"><span class="ds-nav-num">8</span>10 Storybook Themes</a>
+        <a href="#ds-feedback"><span class="ds-nav-num">9</span>Thông báo &amp; Empty</a>
+      </nav>
+
+      <a class="ds-back-btn" href="./index.html">← Mở ứng dụng Trường Nhà</a>
+    </aside>
+
+    <main class="ds-main">
+      <header class="ds-hero">
+        <svg class="rp-sky-art" viewBox="0 0 1200 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="ds-hero-glow" cx="84%" cy="20%" r="54%">
+              <stop offset="0%" stop-color="#A5DBFF" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="ds-hero-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.1" fill="#FFFFFF" opacity="0.16" />
+            </pattern>
+          </defs>
+          <rect width="1200" height="220" fill="url(#ds-hero-dots)" />
+          <rect width="1200" height="220" fill="url(#ds-hero-glow)" />
+          <path d="M0 176 C220 124 440 218 700 166 C920 122 1080 184 1200 144 L1200 220 L0 220 Z" fill="#FFFFFF" opacity="0.10" />
+          <circle cx="1075" cy="60" r="82" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="5 6" opacity="0.22" />
+        </svg>
+        <div class="ds-hero-inner">
+          <div>
+            <span class="ds-ver-pill">Cập nhật v2.0 · Đồng bộ toàn hệ thống</span>
+            <h1>Hệ thống thiết kế Trường Nhà</h1>
+            <p>Tổng hợp đầy đủ Design Tokens, chuẩn Logo khóa vị trí giữa Giới thiệu &amp; Đăng nhập, Hero Carousel 4 banner (Desktop + Mobile/iPhone SE), Đăng nhập Trang vở, Tab môn Pastel liền khối, Kanban 4 cột, Folder Tabs, 9 Huy hiệu SVG và 10 Storybook Themes.</p>
+          </div>
+          <div class="ds-hero-actions">
+            <a class="fam-btn yellow" href="./index.html?tab=gioi-thieu">Xem Trang Giới thiệu</a>
+            <a class="fam-btn glass" href="./index.html?tab=dang-nhap">Màn Đăng nhập</a>
+            <a class="fam-btn glass" href="./index.html?tab=con-toi">Xem màn Con tôi</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="ds-content">
+        <!-- 1. MÀU SẮC & TOKENS -->
+        <section class="ds-section fam-card" id="ds-tokens">
+          <div class="ds-sec-head">
+            <h2>1. Màu sắc &amp; Tokens cốt lõi</h2>
+            <span>Bấm vào từng ô màu để sao chép biến CSS hoặc mã Hex</span>
+          </div>
+          <div class="ds-group-label">Core App &amp; Semantic Tokens (tokens.css)</div>
+          <div class="ds-swatches" id="ds-swatches-core"></div>
+          <div class="ds-group-label">Trang Giới thiệu · Đăng nhập · Pastel Tab &amp; Kanban (Mới nhất)</div>
+          <div class="ds-swatches" id="ds-swatches-latest"></div>
+        </section>
+
+        <!-- 2. TYPOGRAPHY & NHẬN DIỆN -->
+        <section class="ds-section fam-card" id="ds-type">
+          <div class="ds-sec-head">
+            <h2>2. Typography &amp; Nhận diện Thương hiệu</h2>
+            <span>Inter 100% cho Giới thiệu &amp; Đăng nhập · Inter + Baloo 2 trong ứng dụng học tập</span>
+          </div>
+          <div>
+            <div class="ds-type-row">
+              <code>Brand Lock · 0px Delta</code>
+              <div class="ds-brand-specimen">
+                <img src="./assets/illustrations/logo-truongnha.png?v=2" alt="Logo Trường Nhà" />
+                <b>Trường Nhà</b>
+                <small>(thử nghiệm)</small>
+              </div>
+              <span class="rp-badge blue">49px · Inter 700 · 28px</span>
+            </div>
+            <div class="ds-type-row">
+              <code>Intro Hero H1</code>
+              <div style="font-family:'Inter',sans-serif;font-size:clamp(22px,2.2vw,30px);font-weight:800;line-height:1.14;letter-spacing:-0.03em;color:#056DF6;">
+                Học mà như chơi, <span style="background:#056DF6;color:#FFE047;padding:0 6px;border-radius:6px;">con tự tin giơ tay</span>
+              </div>
+              <span class="rp-badge blue">Inter · 800 · #FFE047</span>
+            </div>
+            <div class="ds-type-row">
+              <code>Finale Soft Glow H2</code>
+              <div><span class="ds-finale-sample">Sẵn sàng cho tiết học tới?</span></div>
+              <span class="rp-badge ok">3-layer Glow (No Hard Shadow)</span>
+            </div>
+            <div class="ds-type-row">
+              <code>--fs-hero · --f-playful</code>
+              <div style="font-family:var(--f-playful);font-size:26px;font-weight:800;line-height:1.15;">Chào mừng đến Trường Nhà!</div>
+              <span class="rp-badge idle">Baloo 2 · 800 · App Hero</span>
+            </div>
+            <div class="ds-type-row">
+              <code>--fs-lg · Heading Card</code>
+              <div style="font-size:17px;font-weight:700;">Hành trình 9 tuần · Mục tiêu từng môn</div>
+              <span class="rp-badge idle">Inter · 700 · 17px</span>
+            </div>
+            <div class="ds-type-row">
+              <code>--fs-base · Body Text</code>
+              <div style="font-size:13.5px;color:var(--ink-2);">Con đã thử 81 câu mới và tự làm đúng 54 câu. Mình đi tiếp nhé!</div>
+              <span class="rp-badge idle">Inter · 500 · 13.5px</span>
+            </div>
+            <div class="ds-type-row">
+              <code>--fs-xs · Meta / Badge</code>
+              <div style="font-size:11.5px;font-weight:700;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em;">60 NGÀY QUA · LỚP 3G · 49 PHÚT HÔM NAY</div>
+              <span class="rp-badge idle">Inter · 700 · 11.5px</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TRANG GIỚI THIỆU: TOPBAR, 4 BANNER HERO & FOOTER -->
+        <section class="ds-section fam-card" id="ds-intro">
+          <div class="ds-sec-head">
+            <h2>3. Trang Giới thiệu: Topbar, Hero 4-Banner &amp; Footer</h2>
+            <span>Logo cố định 0px giữa Giới thiệu &amp; Đăng nhập · Bút chì vàng 2D thẳng dưới tab đang chọn</span>
+          </div>
+
+          <div class="ds-topbar-controls">
+            <span class="rp-row-sub">Bấm các mục nav để di chuyển <strong>bút chì vàng 2D</strong> (<code>#fbb402</code> + <code>#fdcf9c</code>, 48×8px, không tẩy đỏ)</span>
+            <button type="button" class="rp-btn-soft" id="ds-toggle-scroll">Trạng thái: Đầu trang (Pill #045cdd60) ⇄</button>
+          </div>
+          <div class="ds-intro-topbar-shell" id="ds-intro-topbar-demo">
+            <div class="ds-intro-topbar">
+              <div class="ds-intro-logo">
+                <img src="./assets/illustrations/logo-truongnha.png?v=2" alt="Trường Nhà" />
+                <b>Trường Nhà</b>
+                <small>(thử nghiệm)</small>
+              </div>
+              <div class="ds-intro-nav" id="ds-intro-nav-demo">
+                <button type="button" class="on">Video</button>
+                <button type="button">Học sinh</button>
+                <button type="button">Phụ huynh</button>
+                <button type="button">Thầy cô</button>
+                <button type="button">Ứng dụng</button>
+                <button type="button">Bắt đầu</button>
+              </div>
+              <div class="ds-intro-login-pill">Đăng nhập</div>
+            </div>
+          </div>
+
+          <div class="ds-group-label" style="margin-top:18px;">Thứ tự 4 Hero Banner Carousel (tự chuyển 5s · phải → trái · ẩn mũi tên ≤ 640px)</div>
+          <div class="ds-banner-grid">
+            <div class="ds-banner-card">
+              <div class="ds-banner-thumb">
+                <span class="ds-banner-order">#1 · Slide 0</span>
+                <img src="./assets/illustrations/hero-students-class.jpg?v=3" alt="Banner Học sinh" />
+              </div>
+              <div class="ds-banner-body">
+                <span class="ds-banner-role">Học sinh (H1)</span>
+                <div class="ds-banner-title">Học mà như chơi, con tự tin giơ tay phát biểu.</div>
+                <div class="ds-banner-cta-note">CTA: Bắt đầu ngay + Xem video 2 phút</div>
+              </div>
+            </div>
+            <div class="ds-banner-card">
+              <div class="ds-banner-thumb is-contain">
+                <span class="ds-banner-order">#2 · Slide 1</span>
+                <img src="./assets/illustrations/hero-classmates.png?v=5" alt="Banner Bạn đồng hành" />
+              </div>
+              <div class="ds-banner-body">
+                <span class="ds-banner-role">Bạn đồng hành</span>
+                <div class="ds-banner-title">Mỗi bài học, một hành trình có bạn đồng hành.</div>
+                <div class="ds-banner-cta-note">CTA: Bắt đầu ngay + Xem video 2 phút</div>
+              </div>
+            </div>
+            <div class="ds-banner-card">
+              <div class="ds-banner-thumb">
+                <span class="ds-banner-order">#3 · Slide 2</span>
+                <img src="./assets/illustrations/hero-parent-phone.jpg?v=3" alt="Banner Phụ huynh" />
+              </div>
+              <div class="ds-banner-body">
+                <span class="ds-banner-role">Phụ huynh</span>
+                <div class="ds-banner-title">Không cần ngồi cạnh, vẫn đồng hành cùng con</div>
+                <div class="ds-banner-cta-note">CTA: Bắt đầu ngay + Xem video 2 phút</div>
+              </div>
+            </div>
+            <div class="ds-banner-card">
+              <div class="ds-banner-thumb is-contain">
+                <span class="ds-banner-order">#4 · Slide 3</span>
+                <img src="./assets/illustrations/hero-teachers.png?v=2" alt="Banner Giáo viên" />
+              </div>
+              <div class="ds-banner-body">
+                <span class="ds-banner-role">Giáo viên</span>
+                <div class="ds-banner-title">Soạn bài nhẹ nhàng, giảng dạy thật hứng khởi.</div>
+                <div class="ds-banner-cta-note">CTA: Bắt đầu ngay + Xem video 2 phút</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-spec-chips">
+            <span class="ds-spec-chip">Desktop 1440×900: .intro = 727.64px</span>
+            <span class="ds-spec-chip">Mobile 390×844: .intro = 647.59px (vừa màn 844px)</span>
+            <span class="ds-spec-chip">iPhone SE 375×667: .intro = 537.42px (100% trong 1 màn hình)</span>
+            <span class="ds-spec-chip">CTA phụ thống nhất: Xem video 2 phút (#video)</span>
+          </div>
+
+          <div class="ds-privacy-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Con được thông báo khi bố mẹ xem được giờ học. Trường Nhà chỉ ghi nhận con có mở trang học hay không và không xem các trang hay ứng dụng khác.</span>
+          </div>
+
+          <div class="ds-legal-foot">
+            <span class="ds-legal-link">Chính sách quyền riêng tư</span>
+            <span aria-hidden="true">·</span>
+            <span class="ds-legal-link">Điều khoản sử dụng</span>
+            <span style="opacity:0.65;font-weight:500;">(Footer nền tối #102f73 · mở modal #tnLegalDialog)</span>
+          </div>
+        </section>
+
+        <!-- 4. LUỒNG ĐIỀU HƯỚNG & MÀN HÌNH ĐĂNG NHẬP TRANG VỞ -->
+        <section class="ds-section fam-card" id="ds-login">
+          <div class="ds-sec-head">
+            <h2>4. Luồng điều hướng &amp; Đăng nhập “Trang vở”</h2>
+            <span>Thẻ giấy kẻ ngang 38px + lề đỏ dọc + topbar khóa vị trí 0px với Trang Giới thiệu</span>
+          </div>
+
+          <div class="ds-flow-steps">
+            <span class="ds-flow-step"><b>1</b>Trang Giới thiệu (<code>?tab=gioi-thieu</code>)</span>
+            <span class="ds-flow-arrow">→</span>
+            <span class="ds-flow-step"><b>2</b>Đăng nhập Trang vở (<code>?tab=dang-nhap</code>)</span>
+            <span class="ds-flow-arrow">→</span>
+            <span class="ds-flow-step"><b>3</b>Ứng dụng 5 vai trò (<code>index.html</code>)</span>
+          </div>
+
+          <div class="ds-login-preview">
+            <div class="ds-login-mini-top">
+              <div class="ds-intro-logo">
+                <img src="./assets/illustrations/logo-truongnha.png?v=2" alt="Trường Nhà" style="width:38px;" />
+                <b style="font-size:22px;">Trường Nhà</b>
+                <small>(thử nghiệm)</small>
+              </div>
+              <span class="ds-login-mini-back">← Về trang giới thiệu</span>
+            </div>
+            <div class="ds-login-mini-grid">
+              <div class="ds-login-mini-copy">
+                <h3>Học ở trường,<span>ôn ở nhà.</span></h3>
+                <p>Đồng bộ nền xanh Electric Azure, thanh topbar bo tròn 55px và font Inter xuyên suốt từ Trang Giới thiệu sang màn Đăng nhập.</p>
+                <div class="ds-login-feat-row">
+                  <span class="ds-login-feat-pill">★ Đồng hành cùng con</span>
+                  <span class="ds-login-feat-pill">✓ Theo sát mỗi ngày</span>
+                </div>
+              </div>
+              <div class="ds-notebook-card">
+                <h4 class="ds-notebook-title">Đăng nhập Trường Nhà</h4>
+                <p class="ds-notebook-sub">Nền giấy kẻ ngang xanh nhạt, lề đỏ dọc và bóng xếp lớp nhiều trang vở.</p>
+                <div class="ds-nb-btn-row">
+                  <span class="ds-nb-method is-primary">Tiếp tục với Google</span>
+                  <span class="ds-nb-method">Mã học sinh</span>
+                  <span class="ds-nb-method">Passkey</span>
+                </div>
+                <div class="ds-nb-roles">
+                  <span class="ds-nb-role">Phụ huynh</span>
+                  <span class="ds-nb-role">Học sinh</span>
+                  <span class="ds-nb-role">Giáo viên</span>
+                  <span class="ds-nb-role">Tác giả</span>
+                  <span class="ds-nb-role">Quản trị nội dung</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. NÚT CTA, TRẠNG THÁI & 9 HUY HIỆU -->
+        <section class="ds-section fam-card" id="ds-buttons">
+          <div class="ds-sec-head">
+            <h2>5. Bộ nút CTA Focus, Trạng thái &amp; 9 Huy hiệu</h2>
+            <span>Hiệu ứng vòng hào quang + ánh lướt trên nút Bắt đầu ngay · Đồng bộ Xem video 2 phút trên cả 4 banner</span>
+          </div>
+
+          <div class="ds-group-label">Hero CTA (Trang Giới thiệu — tôn trọng prefers-reduced-motion)</div>
+          <div class="ds-dark-strip">
+            <button type="button" class="ds-intro-cta-gold">
+              <svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 4q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 5v15"/></svg>
+              Bắt đầu ngay
+            </button>
+            <a class="ds-intro-cta-video" href="#ds-intro">
+              <svg width="23" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#FFFFFF"/><path fill="#087df2" d="M10 7l7 5-7 5z"/></svg>
+              Xem video 2 phút
+            </a>
+            <span style="margin-left:auto;font-size:12px;color:rgba(255,255,255,0.88);font-weight:600;">tnCtaHalo · tnCtaSheen · Hover tilt -5°</span>
+          </div>
+
+          <div class="ds-group-label" style="margin-top:16px;">App Action Strip &amp; Nút trong hệ thống</div>
+          <div class="ds-dark-strip" style="background:var(--grad-hero-sky);">
+            <button type="button" class="fam-btn yellow">+ Giao bài (Yellow 3D)</button>
+            <button type="button" class="fam-btn glass">Mở thư viện ↗ (Glass)</button>
+            <div class="child-pill active">
+              <span class="child-av" style="background:var(--azure);">T2</span>
+              <span class="child-name">Test2</span>
+              <span class="child-sep">·</span>
+              <span class="child-grade">Lớp 3G</span>
+              <span class="child-time">49p hôm nay</span>
+            </div>
+          </div>
+
+          <div class="ds-btn-row" style="margin-top:12px;">
+            <button type="button" class="rp-btn-yellow">Học tiếp →</button>
+            <button type="button" class="rp-btn-blue">Duyệt xuất bản</button>
+            <button type="button" class="rp-btn-soft">Xem chi tiết ›</button>
+            <a class="yccd-cta" href="javascript:void(0)">Luyện lại ↗</a>
+            <button type="button" class="rp-btn-danger">Xoá bản nháp</button>
+            <button type="button" class="rp-btn-soft" disabled style="opacity:0.45;cursor:not-allowed;">Vô hiệu hóa</button>
+          </div>
+          <div class="ds-btn-row" style="margin-top:10px;">
+            <span class="rp-badge ok">Đã hoàn thành</span>
+            <span class="rp-badge warn">Cần luyện thêm</span>
+            <span class="rp-badge bad">Chưa đúng</span>
+            <span class="rp-badge blue">Bộ bài tập · 10 câu</span>
+            <span class="rp-badge idle">Chưa thử</span>
+          </div>
+
+          <div style="margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);">
+            <div class="rp-trophy-shelf-title" style="margin-bottom:10px;">
+              <span>Bộ huy hiệu thành tích (9 huy hiệu SVG · Full Color)</span>
+              <span class="rp-row-sub">5 bậc Tích sao + 4 bậc Chuỗi ngày học</span>
+            </div>
+            <div class="rp-badge-grid" style="margin-bottom:12px;">
+              <div class="rp-medal-card is-unlocked">
+                <span class="rp-medal-status">✓ Đã đạt</span>
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/star-1-khoi-dong.svg?v=badge1" alt="Khởi động" /></div></div>
+                <div class="rp-medal-name">Khởi động</div>
+                <div class="rp-medal-tier">Đồng · 10 ★</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/star-2-tram-sao.svg?v=badge1" alt="Trăm sao" /></div></div>
+                <div class="rp-medal-name">Trăm sao</div>
+                <div class="rp-medal-tier">Bạc · 100 ★</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/star-3-nam-tram-sao.svg?v=badge1" alt="Năm trăm sao" /></div></div>
+                <div class="rp-medal-name">Năm trăm sao</div>
+                <div class="rp-medal-tier">Vàng · 500 ★</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/star-4-nghin-sao.svg?v=badge1" alt="Nghìn sao" /></div></div>
+                <div class="rp-medal-name">Nghìn sao</div>
+                <div class="rp-medal-tier">Bạch kim · 1.000 ★</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/star-5-sieu-sao.svg?v=badge1" alt="Siêu sao" /></div></div>
+                <div class="rp-medal-name">Siêu sao</div>
+                <div class="rp-medal-tier">Kim cương · 2.000 ★</div>
+              </div>
+            </div>
+            <div class="rp-badge-grid rp-badge-grid--streak">
+              <div class="rp-medal-card is-unlocked">
+                <span class="rp-medal-status">✓ Đã đạt</span>
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/streak-1-ba-ngay.svg?v=badge1" alt="Ba ngày liền" /></div></div>
+                <div class="rp-medal-name">Ba ngày liền</div>
+                <div class="rp-medal-tier">Đồng · 3 ngày</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/streak-2-mot-tuan.svg?v=badge1" alt="Một tuần chăm chỉ" /></div></div>
+                <div class="rp-medal-name">Một tuần chăm chỉ</div>
+                <div class="rp-medal-tier">Bạc · 7 ngày</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/streak-3-mot-thang.svg?v=badge1" alt="Một tháng bền bỉ" /></div></div>
+                <div class="rp-medal-name">Một tháng bền bỉ</div>
+                <div class="rp-medal-tier">Vàng · 30 ngày</div>
+              </div>
+              <div class="rp-medal-card is-unlocked">
+                <div class="rp-medal-svg-wrap"><div class="rp-medal-art is-unlocked"><span class="rp-medal-glow" aria-hidden="true"></span><img class="rp-medal-img" src="./assets/badges/streak-4-tram-ngay.svg?v=badge1" alt="Trăm ngày kiên trì" /></div></div>
+                <div class="rp-medal-name">Trăm ngày kiên trì</div>
+                <div class="rp-medal-tier">Kim cương · 100 ngày</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. TAB MÔN PASTEL LIỀN KHỐI, KANBAN 4 CỘT & AVATAR STUDIO -->
+        <section class="ds-section fam-card" id="ds-subjects">
+          <div class="ds-sec-head">
+            <h2>6. Tab môn Pastel liền khối, Kanban 4 cột &amp; Xưởng tạo bạn đồng hành</h2>
+            <span>Bấm từng môn để di chuyển mũi tên xanh trỏ xuống &amp; đổi dữ liệu bảng Kanban</span>
+          </div>
+
+          <div class="ds-subj-kanban-shell">
+            <div class="subj-tabs-stage">
+              <div class="subj-card-grid" id="ds-subj-cards"></div>
+            </div>
+            <div class="ds-kb-wrap">
+              <div class="ds-kb-note">
+                <span>Môn đang chọn: <strong id="ds-kb-subj-name">Toán</strong> · 4 cột Kanban bằng chiều cao (<code>.yccd-kanban</code>)</span>
+                <span>Không dùng thanh tiến trình lặp lại dưới tiêu đề môn</span>
+              </div>
+              <div class="yccd-kanban" id="ds-kanban-board"></div>
+            </div>
+          </div>
+
+          <div class="ds-group-label" style="margin-top:18px;">Xưởng tạo bạn đồng hành (window.TruongNhaAvatar)</div>
+          <div class="ds-avatar-gallery" id="ds-avatar-gallery"></div>
+        </section>
+
+        <!-- 7. FOLDER TABS & THANH LỌC THƯ VIỆN -->
+        <section class="ds-section" id="ds-tabs">
+          <div class="ds-sec-head">
+            <h2>7. Tactile Folder Tabs &amp; Thanh lọc Thư viện</h2>
+            <span>Bấm các tab sổ tay hoặc thanh phạm vi môn để xem trạng thái chọn</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="ds-dark-strip" style="background:var(--grad-hero-sky);justify-content:space-between;">
+              <div class="lib-role-bar" id="ds-lib-demo">
+                <div class="lib-seg-wrap" role="radiogroup" aria-label="Mẫu lọc phạm vi môn">
+                  <button type="button" class="lib-seg-btn active" data-ds-scope="assigned">Môn con đang học</button>
+                  <button type="button" class="lib-seg-btn" data-ds-scope="all">Tất cả môn</button>
+                </div>
+              </div>
+              <span style="font-size:12px;font-weight:700;color:#FFFFFF;opacity:0.92;">Thanh lọc .lib-seg-wrap trong Hero Thư viện</span>
+            </div>
+
+            <section class="fam-panel rp-panel active-tone-blue is-many-tabs" id="ds-folder-panel" aria-label="Mẫu bảng sổ tay đa tab">
+              <div class="fam-notebook-top">
+                <div class="fam-panel-head">
+                  <h2 class="fam-card-title fam-head-with-ic">
+                    <span class="fam-badge-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                    <span>Chi tiết sổ tay &amp; trạng thái</span>
+                  </h2>
+                </div>
+                <div class="fam-tab-deck" role="tablist">
+                  <button type="button" role="tab" class="fam-deck-tab tone-blue active" data-ds-ftab="0" aria-selected="true">
+                    <span class="fam-deck-row"><span class="fam-deck-lbl fam-deck-lbl--full">Mục tiêu từng môn</span><span class="fam-deck-lbl fam-deck-lbl--short">Mục tiêu</span><span class="fam-deck-cnt">9</span></span>
+                    <svg class="fam-deck-caret" viewBox="0 0 16 10" width="14" height="9" aria-hidden="true"><path d="M2.6 2h10.8c1 0 1.5 1.2.8 1.9L8.8 9a1.1 1.1 0 0 1-1.6 0L1.8 3.9C1.1 3.2 1.6 2 2.6 2Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" role="tab" class="fam-deck-tab tone-yellow" data-ds-ftab="1" aria-selected="false">
+                    <span class="fam-deck-row"><span class="fam-deck-lbl fam-deck-lbl--full">Góp ý cần sửa</span><span class="fam-deck-lbl fam-deck-lbl--short">Cần sửa</span><span class="fam-deck-cnt">3</span></span>
+                    <svg class="fam-deck-caret" viewBox="0 0 16 10" width="14" height="9" aria-hidden="true"><path d="M2.6 2h10.8c1 0 1.5 1.2.8 1.9L8.8 9a1.1 1.1 0 0 1-1.6 0L1.8 3.9C1.1 3.2 1.6 2 2.6 2Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" role="tab" class="fam-deck-tab tone-lavender" data-ds-ftab="2" aria-selected="false">
+                    <span class="fam-deck-row"><span class="fam-deck-lbl fam-deck-lbl--full">Lịch sử luyện</span><span class="fam-deck-lbl fam-deck-lbl--short">Lịch sử</span><span class="fam-deck-cnt">81</span></span>
+                    <svg class="fam-deck-caret" viewBox="0 0 16 10" width="14" height="9" aria-hidden="true"><path d="M2.6 2h10.8c1 0 1.5 1.2.8 1.9L8.8 9a1.1 1.1 0 0 1-1.6 0L1.8 3.9C1.1 3.2 1.6 2 2.6 2Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" role="tab" class="fam-deck-tab tone-mint" data-ds-ftab="3" aria-selected="false">
+                    <span class="fam-deck-row"><span class="fam-deck-lbl fam-deck-lbl--full">Vườn kỹ năng</span><span class="fam-deck-lbl fam-deck-lbl--short">Kỹ năng</span><span class="fam-deck-cnt">6</span></span>
+                    <svg class="fam-deck-caret" viewBox="0 0 16 10" width="14" height="9" aria-hidden="true"><path d="M2.6 2h10.8c1 0 1.5 1.2.8 1.9L8.8 9a1.1 1.1 0 0 1-1.6 0L1.8 3.9C1.1 3.2 1.6 2 2.6 2Z" fill="currentColor"/></svg>
+                  </button>
+                  <button type="button" role="tab" class="fam-deck-tab tone-coral" data-ds-ftab="4" aria-selected="false">
+                    <span class="fam-deck-row"><span class="fam-deck-lbl fam-deck-lbl--full">Đã chặn / Lưu trữ</span><span class="fam-deck-lbl fam-deck-lbl--short">Đã chặn</span><span class="fam-deck-cnt">0</span></span>
+                    <svg class="fam-deck-caret" viewBox="0 0 16 10" width="14" height="9" aria-hidden="true"><path d="M2.6 2h10.8c1 0 1.5 1.2.8 1.9L8.8 9a1.1 1.1 0 0 1-1.6 0L1.8 3.9C1.1 3.2 1.6 2 2.6 2Z" fill="currentColor"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="fam-notebook-body" id="ds-folder-body">
+                <strong style="font-size:15px;">Tab sổ tay màu Xanh (tone-blue)</strong>
+                <p class="rp-row-sub" style="margin:6px 0 0;">Dùng chung cho mục tiêu môn học, học sinh trong lớp, xưởng soạn và quy trình kiểm duyệt.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- 8. 11 STORYBOOK THEMES -->
+        <section class="ds-section fam-card" id="ds-themes">
+          <div class="ds-sec-head">
+            <h2>8. 10 Storybook Themes tương tác trực tiếp</h2>
+            <span>Chọn một theme để đổi đồng thời cột Sky Stack, Bạn đồng hành và nền Lộ trình</span>
+          </div>
+          <div class="rp-tabs-bar" id="ds-theme-pills"></div>
+          <div class="ds-theme-grid">
+            <div class="ds-theme-col-reset">
+              <div class="fam-left-col" id="ds-theme-left">
+                <div class="fam-profile-card">
+                  <div class="fam-avatar-ring" id="ds-theme-avatar"></div>
+                  <h3 class="fam-profile-name" style="margin:0;">Test2</h3>
+                  <div class="fam-profile-stats">
+                    <div class="fam-stat"><div class="fam-stat-val">142</div><div class="fam-stat-lbl">Câu tuần này</div></div>
+                    <div class="fam-stat"><div class="fam-stat-val">61</div><div class="fam-stat-lbl">Sao đã nhận</div></div>
+                  </div>
+                </div>
+                <div class="fam-sky-stack" id="ds-sky-preview" data-sky-theme="bamboo">
+                  <div class="sky-sec">
+                    <div class="sky-sec-title">Bài đã giao (1)</div>
+                    <div class="sky-item-card">
+                      <span class="sky-item-ic warm">★</span>
+                      <div class="sky-item-main">
+                        <div class="sky-item-title">Đường đua biểu thức</div>
+                        <div class="sky-item-sub">Hoàn thành trước cuối tuần</div>
+                      </div>
+                      <span class="sky-item-go">↗</span>
+                    </div>
+                  </div>
+                  <div class="sky-stack-foot">
+                    <button type="button" class="sky-more-btn">Khám phá thư viện bài học →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;min-width:0;">
+              <div class="fam-roadmap">
+                <div class="roadmap-scene roadmap-scene--bamboo" id="ds-roadmap-preview" data-roadmap-theme="bamboo">
+                  <div class="roadmap-canvas" style="min-width:540px;">
+                    <img class="roadmap-bg-img" id="ds-roadmap-img" src="./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=2" alt="Nền lộ trình" />
+                    <svg class="roadmap-trail-svg" viewBox="0 0 900 236" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M 0 158 C 90 156, 150 142, 260 150 C 370 158, 490 140, 620 148 C 740 156, 820 140, 900 140" fill="none" stroke="#FFFDF5" stroke-width="20" stroke-linecap="round" />
+                      <path d="M 0 158 C 90 156, 150 142, 260 150 C 370 158, 490 140, 620 148 C 740 156, 820 140, 900 140" fill="none" stroke="#FDE073" stroke-width="14" stroke-linecap="round" />
+                      <path d="M 0 158 C 90 156, 150 142, 260 150 C 370 158, 490 140, 620 148 C 740 156, 820 140, 900 140" fill="none" stroke="#E59824" stroke-width="2" stroke-dasharray="7 8" stroke-linecap="round" />
+                    </svg>
+                    <div class="roadmap-mascot" id="ds-roadmap-mascot" style="left:78%;top:144px;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="fam-rhythm-panel" aria-live="polite">
+                <svg class="fam-yellow-art" viewBox="0 0 180 140" aria-hidden="true">
+                  <circle cx="152" cy="18" r="68" fill="#FFFFFF" opacity="0.20" />
+                  <circle cx="152" cy="18" r="42" fill="#FFFFFF" opacity="0.22" />
+                  <path d="M126 32l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#FFFFFF" opacity="0.72" />
+                  <path d="M98 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#FFFFFF" opacity="0.52" />
+                </svg>
+                <div class="fam-rhythm-head">
+                  <h3 class="fam-card-title fam-rhythm-title">
+                    <span class="fam-rhythm-week-label">Tuần này</span>
+                    <span class="fam-rhythm-week-sep" aria-hidden="true">·</span>
+                    <span class="fam-rhythm-week-range">7/12 – 8/12</span>
+                  </h3>
+                  <span class="fam-yellow-pill">Chuỗi 3 ngày</span>
+                </div>
+                <div class="fam-rhythm-row">
+                  <div class="fam-yellow-hero">
+                    <div class="fam-yellow-ring" aria-label="Tự làm đúng 93%">
+                      <svg viewBox="0 0 56 56" width="56" height="56">
+                        <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="5.5" />
+                        <circle cx="28" cy="28" r="22" fill="none" stroke="#128CFF" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="138.23" stroke-dashoffset="9.7" transform="rotate(-90 28 28)" />
+                      </svg>
+                      <span>93%</span>
+                    </div>
+                    <div class="fam-yellow-hero-copy">
+                      <p class="fam-yellow-copy">Con đã thử <strong>80 câu mới</strong> và tự làm đúng <strong>74 câu</strong>. Mình đi tiếp nhé!</p>
+                    </div>
+                  </div>
+                  <div class="fam-yellow-kpis">
+                    <button type="button" class="fam-ykpi"><span class="fam-ykpi-ic blue">✓</span><span class="fam-ykpi-meta"><strong>18</strong><span>lượt xong</span></span></button>
+                    <button type="button" class="fam-ykpi"><span class="fam-ykpi-ic indigo">📅</span><span class="fam-ykpi-meta"><strong>4</strong><span>ngày học</span></span></button>
+                    <button type="button" class="fam-ykpi"><span class="fam-ykpi-ic mint">★</span><span class="fam-ykpi-meta"><strong>74</strong><span>tự làm đúng</span></span></button>
+                    <button type="button" class="fam-ykpi"><span class="fam-ykpi-ic warm">🔥</span><span class="fam-ykpi-meta"><strong>3</strong><span>chuỗi ngày</span></span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="rp-row-sub">Theme đang chọn: <strong id="ds-theme-label">bamboo (Rừng trúc)</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. THÔNG BÁO & TRẠNG THÁI RỖNG -->
+        <section class="ds-section fam-card" id="ds-feedback">
+          <div class="ds-sec-head">
+            <h2>9. Thông báo đầu trang &amp; Trạng thái rỗng (.rp-empty-inline)</h2>
+            <span>Chuẩn hiển thị thông báo cảnh báo nhẹ và empty state giữa các vai trò</span>
+          </div>
+          <div class="fam-notif-banner">
+            <div class="fam-notif-main">
+              <span class="fam-notif-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+              <p class="fam-notif-text">Bật thông báo để biết ngay khi con rời <strong>Trường Nhà (thử nghiệm)</strong> quá 1 phút trong giờ học.</p>
+            </div>
+            <div class="fam-notif-actions">
+              <button type="button" class="fam-notif-btn">Bật thông báo</button>
+              <button type="button" class="fam-notif-close" aria-label="Đóng thông báo" title="Ẩn thông báo">✕</button>
+            </div>
+          </div>
+          <div class="rp-empty-inline">
+            <span class="rp-empty-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div class="rp-empty-title">Hàng chờ đang trống</div>
+            <div class="rp-empty-sub">Mẫu component rỗng thống nhất cho bản nháp Tác giả &amp; hàng duyệt Quản trị nội dung.</div>
+            <button type="button" class="rp-btn-soft">Xem 155 học liệu đã xuất bản ›</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="ds-toast" id="ds-toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/icons.js"></script>
+  <script src="./assets/avatar-3d/avatar-3d.js?v=3d60"></script>
+  <script src="./assets/avatar-kit/avatar.js?v=3d44"></script>
+  <script src="./js/avatar-studio.js?v=3d40"></script>
+  <script src="./js/roadmap-sync.js?v=6"></script>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    if (window.TruongNhaAvatar3D && typeof window.TruongNhaAvatar3D.init === "function") {
+      window.TruongNhaAvatar3D.init({ THREE, GLTFLoader });
+    }
+  </script>
+  <script>
+    (function () {
+      "use strict";
+
+      const SWATCHES_CORE = [
+        { name: "Electric Azure", cssVar: "--azure", hex: "#128CFF", copy: "var(--azure)" },
+        { name: "Azure Deep", cssVar: "--azure-deep", hex: "#0674E6", copy: "var(--azure-deep)" },
+        { name: "Navy Rail", cssVar: "--rail-bg", hex: "#13347C", copy: "var(--rail-bg)" },
+        { name: "Sunny Gold", cssVar: "--yellow", hex: "#F5CE23", copy: "var(--yellow)" },
+        { name: "Ice-White Canvas", cssVar: "--bg", hex: "#F2F6FC", copy: "var(--bg)" },
+        { name: "Pure Surface", cssVar: "--surface", hex: "#FFFFFF", copy: "var(--surface)" },
+        { name: "Card Border", cssVar: "--border-card", hex: "#DCE9FA", copy: "var(--border-card)" },
+        { name: "Success Ink", cssVar: "--ok-ink", hex: "#15803D", copy: "var(--ok-ink)" },
+        { name: "Warning Ink", cssVar: "--warn-ink", hex: "#B45309", copy: "var(--warn-ink)" },
+        { name: "Danger Ink", cssVar: "--bad-ink", hex: "#B91C1C", copy: "var(--bad-ink)" }
+      ];
+
+      const SWATCHES_LATEST = [
+        { name: "Intro Sky Blue", cssVar: "Intro & Login BG", hex: "#056DF6", copy: "#056DF6" },
+        { name: "Scrolled Header", cssVar: "header.is-scrolled", hex: "#045CDD", copy: "#045CDD" },
+        { name: "Dark Legal Footer", cssVar: "footer.tn-foot", hex: "#102F73", copy: "#102F73" },
+        { name: "Pencil Gold", cssVar: "nav a.on::after", hex: "#FBB402", copy: "#FBB402" },
+        { name: "Hero Highlight", cssVar: ".tn-hero-hl", hex: "#FFE047", copy: "#FFE047" },
+        { name: "Pastel Subject Stage", cssVar: ".subj-tabs-stage", hex: "#EAF4FF", copy: "#EAF4FF" },
+        { name: "Kanban Đã làm tốt", cssVar: ".band-tot", hex: "#F2FBF7", copy: "#F2FBF7" },
+        { name: "Kanban Đạt yêu cầu", cssVar: ".band-dat", hex: "#FFFBF0", copy: "#FFFBF0" },
+        { name: "Kanban Cần luyện", cssVar: ".band-chua", hex: "#FFF5F6", copy: "#FFF5F6" },
+        { name: "Kanban Chưa thử", cssVar: ".band-moi", hex: "#F6F9FC", copy: "#F6F9FC" }
+      ];
+
+      const THEMES = [
+        { id: "bamboo", label: "Rừng trúc", species: "cat", bgSrc: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=2" },
+        { id: "sunshine", label: "Nắng mai", species: "lion", bgSrc: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=2" },
+        { id: "space", label: "Vũ trụ", species: "dino", bgSrc: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=2" },
+        { id: "garden", label: "Khu vườn", species: "pig", bgSrc: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=2" },
+        { id: "forest", label: "Rừng xanh", species: "fox", bgSrc: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=2" },
+        { id: "mountain", label: "Núi biếc", species: "frog", bgSrc: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=2" },
+        { id: "peach", label: "Hoa đào", species: "panda", bgSrc: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=2" },
+        { id: "winter", label: "Mùa đông", species: "bunny", bgSrc: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=2" },
+        { id: "desert", label: "Sa mạc", species: "capybara", bgSrc: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=7" },
+        { id: "city", label: "Thành phố", species: "fox", bgSrc: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=2" }
+      ];
+
+      const toast = document.getElementById("ds-toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-show"), 1800);
+      }
+
+      /* 1. Render Swatches */
+      function renderSwatches(el, list) {
+        if (!el) return;
+        el.innerHTML = list.map(
+          (s) => `
+          <button type="button" class="ds-swatch" data-copy="${s.copy}">
+            <div class="ds-swatch-color" style="background:${s.hex};"></div>
+            <div class="ds-swatch-meta">
+              <span class="ds-swatch-name">${s.name}</span>
+              <span class="ds-swatch-var">${s.cssVar}</span>
+              <span class="ds-swatch-hex">${s.hex}</span>
+            </div>
+          </button>
+        `
+        ).join("");
+        el.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-copy]");
+          if (!btn) return;
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(() => {});
+          }
+          showToast("Đã sao chép " + val);
+        });
+      }
+      renderSwatches(document.getElementById("ds-swatches-core"), SWATCHES_CORE);
+      renderSwatches(document.getElementById("ds-swatches-latest"), SWATCHES_LATEST);
+
+      /* 3. Intro Topbar & Pencil Indicator Demo */
+      const topbarShell = document.getElementById("ds-intro-topbar-demo");
+      const toggleScrollBtn = document.getElementById("ds-toggle-scroll");
+      if (topbarShell && toggleScrollBtn) {
+        toggleScrollBtn.addEventListener("click", () => {
+          const scrolled = topbarShell.classList.toggle("is-scrolled");
+          toggleScrollBtn.textContent = scrolled
+            ? "Trạng thái: Khi cuộn (Nền liền #045cdd) ⇄"
+            : "Trạng thái: Đầu trang (Pill #045cdd60) ⇄";
+        });
+      }
+      const introNavDemo = document.getElementById("ds-intro-nav-demo");
+      if (introNavDemo) {
+        introNavDemo.addEventListener("click", (e) => {
+          const btn = e.target.closest("button");
+          if (!btn) return;
+          introNavDemo.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+        });
+      }
+
+      /* 6. Pastel Subject Tabs + 4-Col Kanban Board */
+      const subjEl = document.getElementById("ds-subj-cards");
+      const kbEl = document.getElementById("ds-kanban-board");
+      const kbSubjName = document.getElementById("ds-kb-subj-name");
+      const arts = window.TRUONGNHA_SUBJECT_ARTS || {};
+      const SUBJS = [
+        {
+          key: "toan", name: "Toán", color: "#2563EB", pct: 48,
+          cols: {
+            tot: [{ t: "Thực hiện phép cộng có nhớ trong phạm vi 100", l: "Bài 7 · Phép cộng", stat: "92%", pct: 92 }],
+            dat: [{ t: "Nhận biết tia số và số liền trước, liền sau", l: "Bài 3 · Tia số", stat: "74%", pct: 74 }],
+            chua: [{ t: "Giải bài toán nhiều hơn, ít hơn một số đơn vị", l: "Bài 11 · Lời văn", stat: "45%", pct: 45 }],
+            moi: [{ t: "Xem giờ trên đồng hồ kim chính xác", l: "Bài 21 · Thời gian", stat: "Chưa thử", pct: 0 }]
+          }
+        },
+        {
+          key: "tv", name: "Tiếng Việt", color: "#E11D48", pct: 26,
+          cols: {
+            tot: [{ t: "Đọc hiểu câu chuyện ngắn và trả lời câu hỏi", l: "Tuần 4 · Đọc hiểu", stat: "90%", pct: 90 }],
+            dat: [{ t: "Phân biệt từ chỉ sự vật và từ chỉ hoạt động", l: "Tuần 6 · Luyện từ", stat: "70%", pct: 70 }],
+            chua: [{ t: "Viết đoạn văn 3–4 câu tả đồ dùng học tập", l: "Tuần 7 · Tập viết", stat: "50%", pct: 50 }],
+            moi: [{ t: "Nghe - viết chính tả phân biệt ch/tr", l: "Tuần 8 · Chính tả", stat: "Chưa thử", pct: 0 }]
+          }
+        },
+        {
+          key: "ta", name: "Tiếng Anh", color: "#0891B2", pct: 32,
+          cols: {
+            tot: [{ t: "Chào hỏi và giới thiệu tên bằng tiếng Anh", l: "Unit 1 · Hello", stat: "95%", pct: 95 }],
+            dat: [{ t: "Phát âm chuẩn từ vựng về đồ dùng học tập", l: "Unit 3 · School", stat: "76%", pct: 76 }],
+            chua: [{ t: "Hỏi đáp về màu sắc với What color is it?", l: "Unit 5 · Colors", stat: "48%", pct: 48 }],
+            moi: [{ t: "Nói câu đầy đủ về số đếm 1–20", l: "Unit 6 · Numbers", stat: "Chưa thử", pct: 0 }]
+          }
+        },
+        {
+          key: "dd", name: "Đạo đức", color: "#EA580C", pct: 50,
+          cols: {
+            tot: [{ t: "Biết giữ lời hứa với bạn bè và người thân", l: "Bài 2 · Giữ lời hứa", stat: "88%", pct: 88 }],
+            dat: [{ t: "Thực hiện đúng nội quy lớp học hằng ngày", l: "Bài 4 · Nội quy", stat: "72%", pct: 72 }],
+            chua: [],
+            moi: [{ t: "Nhận biết hành vi yêu thương, chia sẻ", l: "Bài 6 · Yêu thương", stat: "Chưa thử", pct: 0 }]
+          }
+        },
+        {
+          key: "tnxh", name: "TN & XH", color: "#16A34A", pct: 20,
+          cols: {
+            tot: [{ t: "Kể tên các thành viên và việc làm trong gia đình", l: "Bài 1 · Gia đình", stat: "86%", pct: 86 }],
+            dat: [],
+            chua: [{ t: "Nhận biết các bộ phận cơ bản của cây xanh", l: "Bài 8 · Thực vật", stat: "42%", pct: 42 }],
+            moi: [{ t: "Phân loại các phương tiện giao thông quen thuộc", l: "Bài 12 · Giao thông", stat: "Chưa thử", pct: 0 }]
+          }
+        }
+      ];
+
+      const KB_META = [
+        { key: "tot", cls: "band-tot", title: "Đã làm tốt", cnt: 6, icon: '<path d="M20 6 9 17l-5-5"/>' },
+        { key: "dat", cls: "band-dat", title: "Đạt yêu cầu", cnt: 4, icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/>' },
+        { key: "chua", cls: "band-chua", title: "Cần luyện thêm", cnt: 5, icon: '<path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>' },
+        { key: "moi", cls: "band-moi", title: "Chưa thử", cnt: 8, icon: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>' }
+      ];
+
+      function renderKanban(subj) {
+        if (!kbEl || !subj) return;
+        if (kbSubjName) kbSubjName.textContent = subj.name;
+        kbEl.innerHTML = KB_META.map((m) => {
+          const items = subj.cols[m.key] || [];
+          const bodyHtml = items.length
+            ? items.map((it) => `
+              <div class="yccd-kb-card">
+                <div class="yccd-kb-card-title">${it.t}</div>
+                <div class="yccd-kb-card-lesson">${it.l}</div>
+                <div class="yccd-kb-prog"><div class="yccd-kb-prog-fill" style="width:${it.pct}%;"></div></div>
+                <div class="yccd-kb-card-foot">
+                  <span class="yccd-kb-stat">${it.stat}</span>
+                  <button type="button" class="yccd-kb-cta">Luyện ↗</button>
+                </div>
+              </div>
+            `).join("")
+            : `<div class="yccd-kb-empty">Chưa có bài học</div>`;
+          const moreHtml = items.length
+            ? `<button type="button" class="yccd-kb-more" data-kb-more="${m.title}">Xem thêm (${m.cnt})</button>`
+            : "";
+          return `
+            <div class="yccd-kb-col ${m.cls}">
+              <div class="yccd-kb-head">
+                <span class="yccd-kb-head-left">
+                  <span class="yccd-kb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${m.icon}</svg></span>
+                  <h4 class="yccd-kb-title">${m.title}</h4>
+                </span>
+                <span class="yccd-kb-cnt">${items.length ? m.cnt : 0}</span>
+              </div>
+              <div class="yccd-kb-list">${bodyHtml}</div>
+              ${moreHtml}
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (subjEl) {
+        subjEl.innerHTML = SUBJS.map(
+          (s, idx) => `
+          <button type="button" class="subj-chip-card ${idx === 0 ? "active" : ""}" data-ds-subj="${s.key}" style="--subj-color:${s.color};">
+            <span class="subj-tab-art">${arts[s.key] || ""}</span>
+            <span class="subj-chip-name">${s.name}</span>
+            <span class="subj-tab-prog${s.pct === 0 ? " is-zero" : ""}">
+              <i class="subj-tab-prog-fill" style="width:${s.pct}%;"></i>
+              <span class="subj-tab-prog-lbl">${s.pct}%</span>
+            </span>
+          </button>
+        `
+        ).join("");
+        renderKanban(SUBJS[0]);
+        subjEl.addEventListener("click", (e) => {
+          const card = e.target.closest("[data-ds-subj]");
+          if (!card) return;
+          const found = SUBJS.find((s) => s.key === card.dataset.dsSubj) || SUBJS[0];
+          subjEl.querySelectorAll("[data-ds-subj]").forEach((b) => b.classList.toggle("active", b === card));
+          renderKanban(found);
+        });
+      }
+      if (kbEl) {
+        kbEl.addEventListener("click", (e) => {
+          const more = e.target.closest("[data-kb-more]");
+          if (more) showToast("Trong app sẽ mở modal full danh sách: " + more.dataset.kbMore);
+        });
+      }
+
+      /* Avatar Studio Gallery */
+      const avGallery = document.getElementById("ds-avatar-gallery");
+      if (avGallery && window.TruongNhaAvatar && typeof window.TruongNhaAvatar.renderAvatarSvg === "function") {
+        const sample = [
+          { species: "fox", bg: "forest", name: "Cáo" },
+          { species: "lion", bg: "sunshine", name: "Sư tử" },
+          { species: "panda", bg: "peach", name: "Gấu trúc" },
+          { species: "frog", bg: "mountain", name: "Ếch xanh" },
+          { species: "pig", bg: "peach", name: "Heo hồng" },
+          { species: "bunny", bg: "winter", name: "Thỏ vàng" },
+          { species: "cat", bg: "bamboo", name: "Mèo bông" },
+          { species: "dino", bg: "garden", name: "Khủng long" },
+          { species: "poodle", bg: "winter", name: "Poodle xù" },
+          { species: "capybara", bg: "desert", name: "Capybara" }
+        ];
+        avGallery.innerHTML = sample.map(
+          (a) => `
+          <div class="ds-av-card">
+            <span class="rp-companion-av lg">${window.TruongNhaAvatar.renderAvatarSvg({ species: a.species, color: "default", expression: "happy", hat: "none", glasses: "none", outfit: "none", bg: a.bg })}</span>
+            <div style="font-size:12.5px;font-weight:700;">${a.name}</div>
+          </div>
+        `
+        ).join("");
+      }
+
+      /* 7. Interactive Folder Tabs & Lib Bar */
+      const FOLDER_COPY = [
+        ["Tab sổ tay màu Xanh (tone-blue)", "Dùng chung cho mục tiêu môn học, học sinh trong lớp, xưởng soạn và quy trình kiểm duyệt."],
+        ["Tab sổ tay màu Vàng (tone-yellow)", "Nhấn mạnh hàng chờ hoặc góp ý đang cần chỉnh sửa."],
+        ["Tab sổ tay màu Tím oải hương (tone-lavender)", "Thống kê phân tích bài làm, lịch sử luyện tập."],
+        ["Tab sổ tay màu Xanh bạc hà (tone-mint)", "Vườn kỹ năng và học liệu đã hoàn thành / đã xuất bản."],
+        ["Tab sổ tay màu Cam san hô (tone-coral)", "Mục bị chặn hoặc cần lưu ý đặc biệt."]
+      ];
+      const FOLDER_TONES = ["active-tone-blue", "active-tone-yellow", "active-tone-lavender", "active-tone-mint", "active-tone-coral"];
+      const fPanel = document.getElementById("ds-folder-panel");
+      const fBody = document.getElementById("ds-folder-body");
+      if (fPanel && fBody) {
+        fPanel.addEventListener("click", (e) => {
+          const tab = e.target.closest("[data-ds-ftab]");
+          if (!tab) return;
+          const idx = Number(tab.dataset.dsFtab) || 0;
+          fPanel.classList.remove(...FOLDER_TONES);
+          fPanel.classList.add(FOLDER_TONES[idx] || FOLDER_TONES[0]);
+          fPanel.querySelectorAll("[data-ds-ftab]").forEach((b) => {
+            const on = b === tab;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          const [heading, desc] = FOLDER_COPY[idx] || FOLDER_COPY[0];
+          fBody.innerHTML = `<strong style="font-size:15px;">${heading}</strong><p class="rp-row-sub" style="margin:6px 0 0;">${desc}</p>`;
+        });
+      }
+
+      const libDemo = document.getElementById("ds-lib-demo");
+      if (libDemo) {
+        libDemo.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-ds-scope]");
+          if (!btn) return;
+          libDemo.querySelectorAll("[data-ds-scope]").forEach((b) => b.classList.toggle("active", b === btn));
+        });
+      }
+
+      /* 8. Live 11-Theme Switcher */
+      const themePills = document.getElementById("ds-theme-pills");
+      const skyPreview = document.getElementById("ds-sky-preview");
+      const rmPreview = document.getElementById("ds-roadmap-preview");
+      const rmImg = document.getElementById("ds-roadmap-img");
+      const themeLbl = document.getElementById("ds-theme-label");
+      const avRing = document.getElementById("ds-theme-avatar");
+      const mascotEl = document.getElementById("ds-roadmap-mascot");
+
+      const DEFAULT_TRAIL_PATH = "M 0 158 C 90 156, 150 142, 260 150 C 370 158, 490 140, 620 148 C 740 156, 820 140, 900 140";
+      const DESERT_TRAIL_PATH = "M 0 160 C 18 161, 29 162, 45 162 C 76 162, 106 158, 135 150 C 167 140, 196 122, 225 111 C 254 100, 284 89, 315 89 C 346 89, 376 93, 405 101 C 436 111, 466 126, 495 137 C 526 148, 554 153, 585 153 C 616 153, 646 148, 675 138 C 706 127, 736 112, 765 101 C 796 91, 824 89, 855 89 C 877 89, 889 90, 900 92";
+
+      function applyTheme(id) {
+        const th = THEMES.find((t) => t.id === id) || THEMES[0];
+        if (skyPreview) skyPreview.setAttribute("data-sky-theme", th.id);
+        if (rmPreview) {
+          rmPreview.className = `roadmap-scene roadmap-scene--${th.id}`;
+          rmPreview.setAttribute("data-roadmap-theme", th.id);
+          rmPreview.querySelectorAll(".roadmap-trail-svg path").forEach((p) => {
+            p.setAttribute("d", DESERT_TRAIL_PATH);
+          });
+        }
+        if (mascotEl) {
+          mascotEl.style.top = "118px";
+        }
+        if (rmPreview && window.TruongNhaRoadmapSync) {
+          window.TruongNhaRoadmapSync.syncScene(rmPreview);
+        }
+        if (rmImg) rmImg.src = th.bgSrc;
+        if (themeLbl) themeLbl.textContent = `${th.id} (${th.label})`;
+        if (themePills) {
+          themePills.querySelectorAll("[data-ds-theme]").forEach((b) => {
+            b.classList.toggle("active", b.dataset.dsTheme === th.id);
+          });
+        }
+        if (window.TruongNhaAvatar && typeof window.TruongNhaAvatar.renderAvatarSvg === "function") {
+          if (avRing) {
+            avRing.innerHTML = window.TruongNhaAvatar.renderAvatarSvg({ species: th.species, color: "default", expression: "happy", hat: "none", glasses: "none", outfit: "none", bg: th.id }, { transparentBg: true });
+          }
+          if (mascotEl) {
+            mascotEl.innerHTML = window.TruongNhaAvatar.renderAvatarSvg({ species: th.species, color: "default", expression: "happy", hat: "none", glasses: "none", outfit: "none", bg: th.id }, { className: "roadmap-mascot-svg", transparentBg: true });
+          }
+        }
+      }
+
+      if (themePills) {
+        themePills.innerHTML = THEMES.map(
+          (t) => `<button type="button" class="rp-tab-pill ${t.id === "bamboo" ? "active" : ""}" data-ds-theme="${t.id}">${t.label}</button>`
+        ).join("");
+        themePills.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-ds-theme]");
+          if (btn) applyTheme(btn.dataset.dsTheme);
+        });
+      }
+      applyTheme("bamboo");
+
+      /* Sidebar active anchor click + IntersectionObserver scroll-spy */
+      const navLinks = Array.from(document.querySelectorAll("#ds-nav a"));
+      const setActiveNav = (id) => {
+        navLinks.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + id));
+      };
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const id = (link.getAttribute("href") || "").replace(/^#/, "");
+          if (id) setActiveNav(id);
+        });
+      });
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (vis[0] && vis[0].target && vis[0].target.id) {
+              setActiveNav(vis[0].target.id);
+            }
+          },
+          { rootMargin: "-18% 0px -65% 0px", threshold: 0.01 }
+        );
+        document.querySelectorAll("section.ds-section[id]").forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>

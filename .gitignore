@@ -1,0 +1,12 @@
+# macOS / OS metadata
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Large intro videos (>50 MB, excluded from GitHub per user request)
+assets/video/*.mp4
+
+# Logs & local env
+*.log
+.env
+.env.*

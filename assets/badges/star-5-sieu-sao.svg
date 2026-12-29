@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="s5-crown" x1="30" y1="8" x2="66" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="50%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="s5-prism" x1="20" y1="24" x2="76" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#F5D0FE"/>
+      <stop offset="62%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="s5-core" x1="26" y1="28" x2="70" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="48%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="s5-star" x1="34" y1="34" x2="62" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="s5-tail" x1="20" y1="68" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="48" cy="90" rx="22" ry="3.2" fill="#5B21B6" opacity="0.18"/>
+
+  <!-- Violet-magenta heraldic bottom ribbon tails -->
+  <path d="M29 66l-10 13 11.5-2.2L37 83l5-10-13-7Z" fill="url(#s5-tail)"/>
+  <path d="M67 66l10 13-11.5-2.2L59 83l-5-10 13-7Z" fill="url(#s5-tail)"/>
+
+  <!-- 3-peak golden royal crown with ruby & sapphire jewels -->
+  <path d="M31 24l-2.5-10.5 11.5 5.2L48 9.2l8 9.5 11.5-5.2L65 24H31Z" fill="url(#s5-crown)"/>
+  <path d="M31 22.8h34" stroke="#FEF08A" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="48" cy="18.2" r="2.2" fill="#F43F5E"/>
+  <circle cx="38" cy="19.8" r="1.7" fill="#38BDF8"/>
+  <circle cx="58" cy="19.8" r="1.7" fill="#38BDF8"/>
+
+  <!-- Prismatic diamond shield body -->
+  <polygon points="32,24 64,24 79,40 69,68 48,84 27,68 17,40" fill="url(#s5-prism)"/>
+  <!-- Crisp diamond cut outer facets -->
+  <polygon points="32,24 48,24 27,68 17,40" fill="#FFFFFF" opacity="0.32"/>
+  <polygon points="64,24 79,40 69,68 48,84" fill="#7C3AED" opacity="0.22"/>
+
+  <!-- Deep cosmic violet-aqua inner diamond field -->
+  <polygon points="34.5,29 61.5,29 73,41.5 64.5,64 48,77.5 31.5,64 23,41.5" fill="url(#s5-core)"/>
+  <polygon points="34.5,29 61.5,29 73,41.5 64.5,64 48,77.5 31.5,64 23,41.5" stroke="#E9D5FF" stroke-opacity="0.55" stroke-width="1.3"/>
+  <!-- Inner cyan facet sheen -->
+  <polygon points="34.5,29 52,29 29,57 23,41.5" fill="#67E8F9" opacity="0.22"/>
+
+  <!-- Multi-faceted rainbow-gold super star -->
+  <path d="M48 34l4.1 8.8 9.7 1.3-7.1 6.7 1.8 9.6-8.5-4.6-8.5 4.6 1.8-9.6-7.1-6.7 9.7-1.3L48 34Z" fill="url(#s5-star)"/>
+  <path d="M48 48.8V34l4.1 8.8 9.7 1.3-7.1 6.7 1.8 9.6-8.5-4.6v-7Z" fill="#A855F7" opacity="0.25"/>
+  <path d="M36.5 44.5l6.8-.9 3.3-6.7" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Diamond 4-point flares -->
+  <path d="M13 24l1.5 3.8 3.8 1.5-3.8 1.5L13 34.6l-1.5-3.8-3.8-1.5 3.8-1.5L13 24Z" fill="#67E8F9"/>
+  <path d="M83 24l1.5 3.8 3.8 1.5-3.8 1.5L83 34.6l-1.5-3.8-3.8-1.5 3.8-1.5L83 24Z" fill="#FDE047"/>
+  <path d="M48 5.2l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1 1-2.2Z" fill="#FEF08A"/>
+</svg>

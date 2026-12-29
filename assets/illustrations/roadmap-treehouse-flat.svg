@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240" fill="none">
+  <!-- Soft ground contact shadow -->
+  <ellipse cx="144" cy="223" rx="76" ry="8.5" fill="#76C978" opacity="0.24"/>
+
+  <!-- Storybook sweeping bell-dome canopy (matches roadmap-storybook-bg.png trees) -->
+  <g>
+    <!-- Deeper recessed underside leaves (peeking inside lower curves) -->
+    <path d="M 38 110 C 44 128, 56 128, 66 113 C 78 124, 92 122, 102 108 L 194 108 C 204 126, 222 124, 232 107 L 222 92 L 48 92 Z" fill="#3E9E76" opacity="0.65"/>
+
+    <!-- Main sweeping bell canopy silhouette (#69CF8E exact sampled mint-emerald) -->
+    <path d="M 24 108
+             C 22 66, 56 18, 134 14
+             C 208 11, 244 58, 244 104
+             C 242 117, 233 116, 227 109
+             C 220 124, 206 122, 198 107
+             C 186 118, 168 116, 154 106
+             C 138 116, 114 115, 98 106
+             C 82 118, 66 117, 56 105
+             C 48 119, 34 119, 28 106
+             C 25 110, 24 110, 24 108 Z" fill="#69CF8E"/>
+
+    <!-- Cool sage-teal scalloped underside shadow band along lower rim (#4FB18A) -->
+    <path d="M 24 104
+             C 34 90, 62 93, 86 96
+             C 122 98, 166 96, 202 91
+             C 224 88, 238 94, 244 104
+             C 242 117, 233 116, 227 109
+             C 220 124, 206 122, 198 107
+             C 186 118, 168 116, 154 106
+             C 138 116, 114 115, 98 106
+             C 82 118, 66 117, 56 105
+             C 48 119, 34 119, 28 106
+             C 25 110, 24 110, 24 104 Z" fill="#4FB18A"/>
+
+    <!-- Soft background-style inner canopy arc highlight -->
+    <path d="M 52 54 C 74 28, 128 20, 178 27" stroke="#7EDB9E" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Delicate hanging vines under left & right canopy edges -->
+    <path d="M 48 113 Q 56 130 68 122" stroke="#4AA97E" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 74 111 Q 84 128 96 112" stroke="#4AA97E" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M 206 114 Q 216 132 227 112" stroke="#4AA97E" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- 3 subtle flat-2D apples tucked on open left & right canopy flanks -->
+    <g>
+      <circle cx="54" cy="60" r="6" fill="#FA947D"/>
+      <path d="M 54 54 Q 56 50 59 51" stroke="#4FB18A" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g>
+      <circle cx="70" cy="84" r="4.8" fill="#ACE570"/>
+      <path d="M 70 79 Q 71.5 76 74 77" stroke="#4FB18A" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g>
+      <circle cx="218" cy="56" r="5.8" fill="#FA947D"/>
+      <path d="M 218 50 Q 220 46.5 223 47.5" stroke="#4FB18A" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Graceful muted taupe-mauve storybook trunk & boughs (matches #AA9991 / #9D7F89 background trunks) -->
+  <g>
+    <!-- Left & right curved upper branches reaching into canopy -->
+    <path d="M 80 112 Q 98 134 116 154 L 122 146 Q 106 128 90 108 Z" fill="#AA9991"/>
+    <path d="M 200 112 Q 186 134 168 152 L 162 145 Q 178 128 190 108 Z" fill="#968186"/>
+
+    <!-- Main gracefully flaring trunk -->
+    <path d="M 109 128 L 175 128
+             C 170 162, 179 194, 203 220
+             C 184 222, 168 218, 158 210
+             C 150 218, 140 222, 128 221
+             C 118 220, 111 216, 105 211
+             C 94 220, 82 222, 68 219
+             C 96 196, 109 164, 109 128 Z" fill="#AA9991"/>
+
+    <!-- Dusty-mauve shaded right trunk plane -->
+    <path d="M 149 128 L 175 128
+             C 170 162, 179 194, 203 220
+             C 184 222, 168 218, 158 210
+             C 153 182, 152 155, 149 128 Z" fill="#968186"/>
+
+    <!-- Delicate storybook bark contour lines & subtle swirl knot -->
+    <g stroke="#806B72" stroke-width="1.35" stroke-linecap="round" opacity="0.38">
+      <path d="M 118 140 Q 119 178 98 207"/>
+      <path d="M 134 146 Q 137 180 130 212"/>
+      <path d="M 161 144 Q 163 178 181 206"/>
+      <path d="M 140 168 C 145 162, 151 168, 148 175 C 145 181, 138 178, 141 172"/>
+    </g>
+  </g>
+
+  <!-- Left wooden balcony railing -->
+  <g fill="#E69F45">
+    <rect x="64" y="114" width="5.5" height="17" rx="2"/>
+    <rect x="78" y="114" width="5.5" height="17" rx="2"/>
+    <rect x="92" y="114" width="5.5" height="17" rx="2"/>
+  </g>
+  <rect x="58" y="111" width="48" height="5" rx="2.5" fill="#F7BE6B"/>
+  <rect x="58" y="124" width="48" height="3.5" rx="1.75" fill="#D58B34"/>
+
+  <!-- Right deck balcony accent -->
+  <rect x="196" y="114" width="5.5" height="17" rx="2" fill="#D58B34"/>
+  <rect x="184" y="111" width="24" height="5" rx="2.5" fill="#E69F45"/>
+
+  <!-- Main broad wooden hall -->
+  <rect x="102" y="88" width="72" height="43" rx="3" fill="#F7BE63"/>
+  <path d="M 174 88 L 188 73 L 204 88 V 131 H 174 Z" fill="#E29C43"/>
+  <g fill="#E9AB4C" opacity="0.58">
+    <rect x="102" y="99" width="72" height="2"/>
+    <rect x="102" y="111" width="72" height="2"/>
+    <rect x="102" y="122" width="72" height="2"/>
+  </g>
+  <g fill="#CC842F" opacity="0.52">
+    <rect x="174" y="99" width="30" height="2"/>
+    <rect x="174" y="111" width="30" height="2"/>
+    <rect x="174" y="122" width="30" height="2"/>
+  </g>
+
+  <!-- Main wide wooden deck platform beam -->
+  <rect x="56" y="129" width="156" height="9" rx="4.5" fill="#E69F45"/>
+  <rect x="56" y="129" width="156" height="3.5" rx="1.75" fill="#F7BE6B"/>
+  <rect x="58" y="135" width="152" height="3" rx="1.5" fill="#C47B2B" opacity="0.65"/>
+
+  <!-- Welcoming arched front doorway -->
+  <path d="M 122 130 V 108 C 122 98, 138 98, 138 108 V 130 Z" fill="#8D5129"/>
+  <path d="M 124.5 130 V 109 C 124.5 101.5, 135.5 101.5, 135.5 109 V 130 Z" fill="#A66538"/>
+  <circle cx="133" cy="118" r="1.9" fill="#FFE066"/>
+
+  <!-- Sky-blue front window beside door -->
+  <rect x="148" y="102" width="17" height="17" rx="4.5" fill="#C47B2B"/>
+  <rect x="150.5" y="104.5" width="12" height="12" rx="3" fill="#9FE3FF"/>
+  <path d="M 152 115 L 158 106 H 161.5 L 155.5 115 Z" fill="#E0F7FF" opacity="0.72"/>
+  <rect x="155.8" y="104.5" width="1.6" height="12" fill="#C47B2B"/>
+  <rect x="150.5" y="109.8" width="12" height="1.6" fill="#C47B2B"/>
+
+  <!-- Side window on right gable wall -->
+  <rect x="182" y="102" width="13" height="15" rx="3.5" fill="#B56D20"/>
+  <rect x="184" y="104" width="9" height="11" rx="2.5" fill="#80D4FA"/>
+  <rect x="187.8" y="104" width="1.4" height="11" fill="#B56D20"/>
+  <rect x="184" y="108.8" width="9" height="1.4" fill="#B56D20"/>
+
+  <!-- Clean pitched coral-terracotta main roof -->
+  <path d="M 94 90 L 114 66 H 188 L 172 90 Z" fill="#EB6F4B"/>
+  <path d="M 96 89 L 114 67 H 126 L 106 89 Z" fill="#F78F6B" opacity="0.75"/>
+  <path d="M 94 90 H 172 L 170 94 H 96 Z" fill="#D65838"/>
+  <path d="M 169 90 L 188 68 L 208 90 L 203 93 L 188 75 L 174 93 Z" fill="#D65838"/>
+
+  <!-- Cute brick/terracotta chimney on upper loft -->
+  <rect x="155" y="34" width="13" height="22" rx="2.5" fill="#C9735B"/>
+  <rect x="153" y="32" width="17" height="4.5" rx="2.2" fill="#B35E47"/>
+
+  <!-- Upper loft dormer + clean round attic window -->
+  <path d="M 118 70 V 48 L 138 30 L 158 48 V 70 Z" fill="#F7BE63"/>
+  <rect x="118" y="62" width="40" height="2" fill="#E9AB4C" opacity="0.58"/>
+  <path d="M 113 51 L 138 28 L 163 51 L 159 55 L 138 35 L 117 55 Z" fill="#EB6F4B"/>
+  <path d="M 115 51 L 138 30 L 161 51" stroke="#F78F6B" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Round attic moon-window -->
+  <circle cx="138" cy="54" r="9.5" fill="#C47B2B"/>
+  <circle cx="138" cy="54" r="7" fill="#9FE3FF"/>
+  <rect x="137.1" y="47" width="1.8" height="14" fill="#C47B2B"/>
+  <rect x="131" y="53.1" width="14" height="1.8" fill="#C47B2B"/>
+
+  <!-- Celebratory pennant flag atop roof peak -->
+  <rect x="136.8" y="10" width="2.8" height="21" rx="1.4" fill="#968186"/>
+  <circle cx="138.2" cy="10" r="2.2" fill="#FFE066"/>
+  <path d="M 139.6 11.5 L 159 15.5 L 139.6 20.5 Z" fill="#FF6B5A"/>
+
+  <!-- Sturdy angled wooden ladder -->
+  <g>
+    <path d="M 171 133 L 185 218" stroke="#C47B2B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 190 133 L 204 218" stroke="#C47B2B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 171 133 L 185 218" stroke="#F7BE6B" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 190 133 L 204 218" stroke="#F7BE6B" stroke-width="2" stroke-linecap="round"/>
+    <rect x="172" y="144" width="21" height="4" rx="2" fill="#E69F45"/>
+    <rect x="174.5" y="158" width="21" height="4" rx="2" fill="#E69F45"/>
+    <rect x="177" y="172" width="21" height="4" rx="2" fill="#E69F45"/>
+    <rect x="179.5" y="186" width="21" height="4" rx="2" fill="#E69F45"/>
+    <rect x="182" y="200" width="21" height="4" rx="2" fill="#E69F45"/>
+    <rect x="184" y="213" width="21" height="4" rx="2" fill="#E69F45"/>
+  </g>
+
+  <!-- Background-matched smooth organic meadow shrubs anchoring trunk & ladder -->
+  <g>
+    <!-- Left shrub -->
+    <path d="M 64 221 C 63 211, 72 204, 81 208 C 85 198, 100 199, 104 210 C 111 208, 117 214, 116 221 Z" fill="#5DB686"/>
+    <path d="M 76 221 C 76 213, 84 209, 91 212 C 96 206, 107 208, 110 216 C 114 216, 116 219, 115 221 Z" fill="#76D086"/>
+    <!-- Delicate grass detail lines & starburst sprig -->
+    <path d="M 85 219 Q 84 212 86 207 M 96 220 Q 97 214 95 209" stroke="#469E73" stroke-width="1.2" stroke-linecap="round" opacity="0.42"/>
+    <path d="M 103 213 L 107 217 M 107 213 L 103 217 M 105 212 V 218" stroke="#A7E4A6" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Right shrub -->
+    <path d="M 184 221 C 183 212, 192 206, 200 209 C 205 200, 219 202, 222 212 C 228 211, 233 216, 232 221 Z" fill="#5DB686"/>
+    <path d="M 192 221 C 193 214, 201 211, 207 214 C 211 208, 222 210, 224 217 C 227 217, 229 219, 228 221 Z" fill="#76D086"/>
+    <path d="M 205 220 Q 204 214 206 209 M 216 220 Q 217 215 215 210" stroke="#469E73" stroke-width="1.2" stroke-linecap="round" opacity="0.42"/>
+    <path d="M 196 213 L 200 217 M 200 213 L 196 217 M 198 212 V 218" stroke="#A7E4A6" stroke-width="1.15" stroke-linecap="round" opacity="0.65"/>
+  </g>
+</svg>

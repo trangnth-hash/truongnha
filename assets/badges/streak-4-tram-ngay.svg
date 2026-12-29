@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="k4-wing-l" x1="7" y1="28" x2="28" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="55%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="k4-wing-r" x1="89" y1="28" x2="68" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D0FE"/>
+      <stop offset="55%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <linearGradient id="k4-crown" x1="33" y1="8" x2="63" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="k4-prism" x1="21" y1="24" x2="75" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="28%" stop-color="#BAE6FD"/>
+      <stop offset="65%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+    <radialGradient id="k4-core" cx="0.4" cy="0.32" r="0.72">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="48%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#31105E"/>
+    </radialGradient>
+    <linearGradient id="k4-flame" x1="48" y1="30" x2="48" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="35%" stop-color="#FEF08A"/>
+      <stop offset="72%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="48" cy="90" rx="22" ry="3.2" fill="#4C1D95" opacity="0.18"/>
+
+  <!-- Crystalline phoenix wing-blades -->
+  <g fill="url(#k4-wing-l)">
+    <polygon points="8,32 27,36 27,48 11,42"/>
+    <polygon points="10,45 27,49 27,59 14,54" opacity="0.9"/>
+    <polygon points="15,57 27,60 28,68 18,64" opacity="0.78"/>
+  </g>
+  <g fill="url(#k4-wing-r)">
+    <polygon points="88,32 69,36 69,48 85,42"/>
+    <polygon points="86,45 69,49 69,59 82,54" opacity="0.9"/>
+    <polygon points="81,57 69,60 68,68 78,64" opacity="0.78"/>
+  </g>
+
+  <!-- Golden flame crown with gems -->
+  <path d="M33 24.5l-2-9.5 10.2 4.8L48 9l6.8 10.8L65 15l-2 9.5H33Z" fill="url(#k4-crown)"/>
+  <circle cx="48" cy="18.2" r="2.2" fill="#38BDF8"/>
+  <circle cx="38.5" cy="19.6" r="1.6" fill="#F43F5E"/>
+  <circle cx="57.5" cy="19.6" r="1.6" fill="#F43F5E"/>
+
+  <!-- Faceted octagonal prism-diamond shield -->
+  <polygon points="36,24 60,24 74,38 74,62 60,77 48,84 36,77 22,62 22,38" fill="url(#k4-prism)"/>
+  <polygon points="36,24 48,24 22,52 22,38" fill="#FFFFFF" opacity="0.34"/>
+
+  <!-- Deep cosmic violet-aqua inner field -->
+  <polygon points="38,29 58,29 69,40 69,60 58,72 48,77.5 38,72 27,60 27,40" fill="url(#k4-core)"/>
+  <polygon points="38,29 58,29 69,40 69,60 58,72 48,77.5 38,72 27,60 27,40" stroke="#BAE6FD" stroke-opacity="0.55" stroke-width="1.2"/>
+
+  <!-- Diagonal prism reflection -->
+  <path d="M27.5 40.5L38.5 29.5h15L27.5 55.5V40.5Z" fill="#67E8F9" opacity="0.18"/>
+
+  <!-- Blazing eternal aurora-gold-white phoenix flame -->
+  <path d="M48 31.5c4.2 5.4 13.5 10.4 13.5 20.4 0 8-6 14.5-13.5 14.5s-13.5-6.5-13.5-14.5c0-5.4 2.4-10.1 6-13.2.5 4.2 2.9 6.1 4.7 6.1-1.7-5.3-.4-9.8 2.8-13.3Z" fill="url(#k4-flame)"/>
+  <path d="M48 39.8c2.8 3.9 7.8 7.2 7.8 13.3 0 4.8-3.5 8.7-7.8 8.7s-7.8-3.9-7.8-8.7c0-3.1 1.4-5.9 3.4-7.8.5 2.2 1.9 3.3 3.1 3.3-1-3-.4-6.1 1.3-8.8Z" fill="#FEF9C3"/>
+  <path d="M48 48c1.7 2 3.5 4.1 3.5 6.8 0 2.2-1.6 4-3.5 4s-3.5-1.8-3.5-4c0-2.7 1.8-4.8 3.5-6.8Z" fill="#FFFFFF"/>
+
+  <!-- Diamond 4-point sparkles -->
+  <path d="M13 21l1.5 3.6 3.6 1.5-3.6 1.5L13 31.2l-1.5-3.6-3.6-1.5 3.6-1.5L13 21Z" fill="#67E8F9"/>
+  <path d="M83 21l1.5 3.6 3.6 1.5-3.6 1.5L83 31.2l-1.5-3.6-3.6-1.5 3.6-1.5L83 21Z" fill="#FDE047"/>
+  <circle cx="48" cy="40" r="1.4" fill="#FFFFFF"/>
+</svg>

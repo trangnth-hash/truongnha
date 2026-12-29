@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="k1-tail" x1="30" y1="64" x2="66" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="k1-rim" x1="20" y1="16" x2="76" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FED7AA"/>
+      <stop offset="35%" stop-color="#FB923C"/>
+      <stop offset="75%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#9A3412"/>
+    </linearGradient>
+    <radialGradient id="k1-dish" cx="0.38" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="55%" stop-color="#9A3412"/>
+      <stop offset="100%" stop-color="#581C0C"/>
+    </radialGradient>
+    <linearGradient id="k1-flame-o" x1="48" y1="26" x2="48" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="k1-flame-m" x1="48" y1="33" x2="48" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="48" cy="90" rx="22" ry="3.2" fill="#9A3412" opacity="0.16"/>
+
+  <!-- Twin coral-terracotta swallowtail bottom ribbon tails -->
+  <path d="M32 63l-7 19 10-4.2L41 84l5-17-14-4Z" fill="url(#k1-tail)"/>
+  <path d="M64 63l7 19-10-4.2L55 84l-5-17 14-4Z" fill="url(#k1-tail)"/>
+
+  <!-- Copper-bronze scalloped sunburst rim -->
+  <path d="M48 14l4.5 2.5 5-.6 3.1 4 4.9 1.2 1.5 4.8 4 2.9-.3 5 2.6 4.3-2.2 4.6.8 5-3.6 3.5-1 4.9-4.7 1.9-2.6 4.2-5 .1-3.9 3.1-4.8-1.6-4.8 1.6-3.9-3.1-5-.1-2.6-4.2-4.7-1.9-1-4.9-3.6-3.5.8-5-2.2-4.6 2.6-4.3-.3-5 4-2.9 1.5-4.8 4.9-1.2 3.1-4 5 .6L48 14Z" fill="url(#k1-rim)"/>
+  <circle cx="48" cy="45" r="28" fill="url(#k1-rim)"/>
+  <path d="M25 31a27 27 0 0 1 38-8" stroke="#FFF7ED" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Deep warm inner dish -->
+  <circle cx="48" cy="45" r="22.5" fill="url(#k1-dish)"/>
+  <circle cx="48" cy="45" r="22.5" stroke="#7C2D12" stroke-width="1.4"/>
+  <circle cx="48" cy="45" r="19.6" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="1.2"/>
+
+  <!-- Diagonal sheen -->
+  <path d="M29.5 36.5c4.5-8.5 16-13 27-10-9.5 2-19 7.8-24.5 17-1.8-2.2-2.6-4.5-2.5-7Z" fill="#FFF7ED" opacity="0.18"/>
+
+  <!-- Plump 3-layer cozy flame -->
+  <path d="M49.2 25.8c4 5.5 12 10.6 12 19.6 0 7.4-5.9 13.4-13.2 13.4-7.3 0-13.2-6-13.2-13.4 0-4.8 2.2-9 5.6-12.1.6 3.5 3 5.2 5 5.2-1.8-4.5-.8-8.8 3.8-12.7Z" fill="url(#k1-flame-o)"/>
+  <path d="M48.8 33.4c2.8 4.2 7.8 7.5 7.8 13.2 0 4.9-3.9 8.9-8.6 8.9-4.7 0-8.6-4-8.6-8.9 0-3 1.3-5.8 3.4-7.7.5 2.1 2 3.1 3.3 3.1-1-3-.4-5.9 2.7-8.6Z" fill="url(#k1-flame-m)"/>
+  <path d="M48 41.5c2 2.4 4.2 4.6 4.2 7.8 0 2.6-1.9 4.6-4.2 4.6s-4.2-2-4.2-4.6c0-3.2 2.2-5.4 4.2-7.8Z" fill="#FEF9C3"/>
+
+  <!-- Rising ember sparks -->
+  <circle cx="38" cy="28" r="2" fill="#FDE047"/>
+  <circle cx="59" cy="30" r="1.6" fill="#FDBA74"/>
+  <path d="M77 21l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2L77 21Z" fill="#FACC15"/>
+</svg>

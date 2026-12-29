@@ -1,0 +1,19 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" fill="#29C0A4"/>
+  <rect x="86" y="138" width="148" height="9" rx="4.5" fill="#1CA288"/>
+  <!-- Bright green sprout leaves -->
+  <path d="M133 88 L133 60" stroke="#3EA612" stroke-width="5" stroke-linecap="round"/>
+  <path d="M133 78 C110 78 102 58 112 46 C126 48 134 62 133 78 Z" fill="#58CC02"/>
+  <path d="M133 70 C156 70 164 50 154 38 C140 40 132 54 133 70 Z" fill="#70DF16"/>
+  <!-- Terracotta flower pot -->
+  <polygon points="107,90 159,90 152,136 114,136" fill="#D97036"/>
+  <polygon points="133,90 159,90 152,136 133,136" fill="#BD5A24"/>
+  <rect x="102" y="80" width="62" height="14" rx="6" fill="#E87D44"/>
+  <!-- Bold flat magnifying glass on right -->
+  <g transform="translate(194 94) rotate(35)">
+    <rect x="-7" y="18" width="14" height="34" rx="7" fill="#FFD026"/>
+    <circle cx="0" cy="-4" r="26" fill="#FFFFFF"/>
+    <circle cx="0" cy="-4" r="19" fill="#B6E7FF"/>
+    <path d="M-11 -12 A14 14 0 0 1 6 -17" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

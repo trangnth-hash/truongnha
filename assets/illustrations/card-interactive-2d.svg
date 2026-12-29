@@ -1,0 +1,25 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" fill="#8565E5"/>
+  <rect x="82" y="138" width="156" height="9" rx="4.5" fill="#6B4DCC"/>
+  <!-- Rounded controller / interactive pad -->
+  <rect x="88" y="64" width="112" height="72" rx="26" fill="#E6E2F8"/>
+  <rect x="88" y="58" width="112" height="70" rx="26" fill="#FFFFFF"/>
+  <!-- Cyan D-pad on left -->
+  <rect x="108" y="88" width="32" height="11" rx="5.5" fill="#29AEF2"/>
+  <rect x="118.5" y="77.5" width="11" height="32" rx="5.5" fill="#29AEF2"/>
+  <!-- Action dots on right -->
+  <circle cx="172" cy="84" r="6.5" fill="#FFC800"/>
+  <circle cx="160" cy="96" r="6.5" fill="#FF6B57"/>
+  <circle cx="184" cy="96" r="6.5" fill="#58CC02"/>
+  <circle cx="172" cy="108" r="6.5" fill="#29AEF2"/>
+  <!-- Interlocking puzzle block + spark on right -->
+  <g transform="translate(186 72)">
+    <rect x="8" y="14" width="44" height="44" rx="11" fill="#58CC02"/>
+    <rect x="30" y="14" width="22" height="44" rx="11" fill="#46B200"/>
+    <circle cx="30" cy="12" r="10" fill="#58CC02"/>
+    <circle cx="6" cy="36" r="10" fill="#8565E5"/>
+    <circle cx="6" cy="36" r="9.5" fill="#FFC800" transform="translate(24 24) scale(0.55)"/>
+  </g>
+  <!-- Crisp yellow spark -->
+  <path d="M226 43 L229.5 51.5 L238 55 L229.5 58.5 L226 67 L222.5 58.5 L214 55 L222.5 51.5 Z" fill="#FFC800"/>
+</svg>

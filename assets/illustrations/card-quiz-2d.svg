@@ -1,0 +1,29 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" fill="#29AEF2"/>
+  <rect x="86" y="138" width="148" height="9" rx="4.5" fill="#1A95D8"/>
+  <!-- White rounded quiz sheet -->
+  <rect x="96" y="45" width="76" height="93" rx="11" fill="#FFFFFF"/>
+  <rect x="160" y="45" width="12" height="93" rx="6" fill="#EBF4FC"/>
+  <rect x="96" y="45" width="76" height="93" rx="11" fill="none"/>
+  <!-- Coral top clip -->
+  <rect x="118" y="38" width="32" height="14" rx="7" fill="#FF6B57"/>
+  <rect x="126" y="42" width="16" height="5" rx="2.5" fill="#FF9B8C"/>
+  <!-- Clean question lines -->
+  <rect x="109" y="64" width="38" height="7" rx="3.5" fill="#D5E9FA"/>
+  <rect x="109" y="79" width="48" height="7" rx="3.5" fill="#D5E9FA"/>
+  <rect x="109" y="94" width="32" height="7" rx="3.5" fill="#D5E9FA"/>
+  <rect x="109" y="109" width="24" height="7" rx="3.5" fill="#D5E9FA"/>
+  <!-- Emerald check medallion -->
+  <circle cx="164" cy="118" r="22" fill="#FFFFFF"/>
+  <circle cx="164" cy="118" r="18" fill="#58CC02"/>
+  <path d="M155.5 118.5 L161.5 124.5 L173.5 112" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Chunky angled yellow pencil -->
+  <g transform="translate(206 94) rotate(24)">
+    <rect x="-10" y="-42" width="20" height="14" rx="5" fill="#FF7A8A"/>
+    <rect x="-10" y="-32" width="20" height="8" rx="1" fill="#D7E6F5"/>
+    <rect x="-10" y="-24" width="10" height="50" fill="#FFC800"/>
+    <rect x="0" y="-24" width="10" height="50" fill="#F2AE00"/>
+    <polygon points="-10,26 10,26 0,46" fill="#FFE7BA"/>
+    <polygon points="-3.8,38.4 3.8,38.4 0,46" fill="#475569"/>
+  </g>
+</svg>

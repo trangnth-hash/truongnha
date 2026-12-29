@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#7c5221" />
+  <title>Theo Dòng Lịch Sử — Trò chơi sắp xếp mốc thời gian</title>
+  <link rel="stylesheet" href="fonts/barlow.css" />
+  <link rel="stylesheet" href="styles.css?v=56" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="viewport-bg-layer" class="viewport-bg-layer" aria-hidden="true">
+      <img id="bg-splash" class="viewport-bg-img" src="assets_opt/bg-splash.jpg" alt="" draggable="false" />
+      <img id="bg-map" class="viewport-bg-img hidden" src="assets_opt/bg-map.jpg" alt="" draggable="false" />
+    </div>
+
+    <div id="portrait-rotate-overlay" class="portrait-rotate-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="portrait-rotate-title">
+      <div class="portrait-rotate-card">
+        <div class="portrait-rotate-icon" aria-hidden="true">
+          <svg viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect class="rotate-phone-outline" x="24" y="12" width="40" height="64" rx="8" stroke="#803810" stroke-width="5" fill="#fff5d8" />
+            <circle cx="44" cy="67" r="3" fill="#803810" />
+            <line x1="38" y1="19" x2="50" y2="19" stroke="#803810" stroke-width="3.5" stroke-linecap="round" />
+            <path class="rotate-arrow-arc" d="M72 28C77 35 78 45 74 54" stroke="#e46016" stroke-width="4.5" stroke-linecap="round" />
+            <path class="rotate-arrow-arc" d="M70 50L74 56L80 51" stroke="#e46016" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 id="portrait-rotate-title" class="portrait-rotate-title">Xoay ngang thiết bị để chơi</h2>
+        <p class="portrait-rotate-sub">Trò chơi “Theo dòng lịch sử” được thiết kế cho màn hình ngang để dễ đọc thẻ và kéo thả chính xác.</p>
+      </div>
+    </div>
+
+    <div id="stage-safe-area" class="stage-safe-area">
+      <div id="stage" aria-live="off">
+      <!-- Global Sound Toggle (visible on Home screen top-right per home.jpg) -->
+      <button type="button" id="btn-global-sound" class="img-btn global-sound-btn hidden" title="Bật / Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+        <img src="assets/buttons/Property%201=sound.png" alt="Âm thanh" draggable="false" />
+        <span class="sound-muted-slash hidden" aria-hidden="true"></span>
+      </button>
+
+      <!-- ================= 1. LOADING SCREEN ================= -->
+      <section id="screen-loading" class="screen active" aria-label="Đang tải trò chơi">
+        <div class="loading-center">
+          <div class="loading-scroll-float">
+            <div class="loading-scroll-stage" role="img" aria-label="Cuộn giấy lịch sử đang mở ra">
+              <img class="scroll-layer scroll-sheet" src="assets_opt/scroll.png" alt="" draggable="false" />
+              <img class="scroll-layer scroll-left-tube" src="assets_opt/scroll.png" alt="" draggable="false" />
+            </div>
+          </div>
+          <div id="loading-status-row" class="loading-status-row">
+            <span class="loading-text">ĐANG TẢI</span><span class="loading-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
+          </div>
+          <div id="loading-error-box" class="loading-error-box hidden" role="alert">
+            <p class="loading-error-msg">Không thể tải đủ tài nguyên trò chơi. Vui lòng kiểm tra kết nối hoặc thư mục ảnh.</p>
+            <button type="button" id="btn-retry-load" class="pill-action-btn">Thử lại</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2. HOME / SPLASH SCREEN ================= -->
+      <section id="screen-home" class="screen" aria-label="Màn hình chính">
+        <div class="home-stage">
+          <img class="home-logo" src="assets_opt/logo.png" alt="Theo Dòng Lịch Sử" draggable="false" />
+          <button type="button" id="btn-mode-individual" class="img-btn home-mode-btn pos-ind" aria-label="Chế độ Cá nhân">
+            <img src="assets/buttons/Property%201=c%C3%A1%20nh%C3%A2n.png?v=2" alt="Cá nhân" draggable="false" />
+          </button>
+          <button type="button" id="btn-mode-team" class="img-btn home-mode-btn pos-team" aria-label="Chế độ Đội chơi">
+            <img src="assets/buttons/Property%201=%C4%91%E1%BB%99i%20ch%C6%A1i.png?v=2" alt="Đội chơi" draggable="false" />
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= 3. INDIVIDUAL SETUP SCREEN ================= -->
+      <section id="screen-ind-setup" class="screen" aria-label="Thiết lập trò chơi cá nhân">
+        <div class="ind-setup-stage">
+          <img class="ind-setup-modal-bg" src="assets_opt/modal_big.png" alt="" draggable="false" />
+
+          <div class="ind-setup-banner">
+            <img src="assets/common/titile_long.png" alt="" draggable="false" />
+            <span class="ind-setup-banner-text">THIẾT LẬP TRÒ CHƠI</span>
+          </div>
+
+          <div class="ind-setup-columns">
+            <div class="ind-setup-col">
+              <div class="ind-setup-col-header">
+                <img class="ind-setup-icon icon-so-cau" src="assets/common/setup_turn.png" alt="" draggable="false" />
+                <span>Số câu</span>
+              </div>
+              <div class="ind-setup-options" id="ind-count-options" role="radiogroup" aria-label="Số câu">
+                <button type="button" class="setup-option-pill ind-pill" data-value="2" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">2 câu</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill selected" data-value="4" role="radio" aria-checked="true">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">4 câu</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=tick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill" data-value="6" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">6 câu</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ind-setup-col">
+              <div class="ind-setup-col-header">
+                <img class="ind-setup-icon icon-do-kho" src="assets/common/setup_level.png" alt="" draggable="false" />
+                <span>Độ khó</span>
+              </div>
+              <div class="ind-setup-options" id="ind-diff-options" role="radiogroup" aria-label="Độ khó">
+                <button type="button" class="setup-option-pill ind-pill" data-value="easy" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">Dễ</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill selected" data-value="normal" role="radio" aria-checked="true">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">Bình thường</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=tick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill" data-value="hard" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">Khó</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ind-setup-bottom-nav">
+            <img class="dock-bottom-arch" src="assets_opt/bot_dock.png" alt="" draggable="false" />
+            <button type="button" id="btn-ind-back" class="img-btn ind-nav-side-btn pos-back" title="Quay lại" aria-label="Quay lại">
+              <img src="assets/buttons/back.png" alt="Quay lại" draggable="false" />
+            </button>
+            <button type="button" id="btn-ind-start" class="img-btn ind-nav-cta-btn pos-start" aria-label="Bắt đầu chơi">
+              <img src="assets/buttons/Property%201=b%E1%BA%AFt%20%C4%91%E1%BA%A7u.png" alt="Bắt đầu" draggable="false" />
+            </button>
+            <button type="button" id="btn-ind-tut" class="img-btn ind-nav-side-btn pos-tut" title="Hướng dẫn" aria-label="Hướng dẫn chơi">
+              <img src="assets/buttons/Property%201=tutorial.png" alt="Hướng dẫn" draggable="false" />
+            </button>
+            <button type="button" id="btn-ind-sound" class="img-btn ind-nav-side-btn pos-sound" title="Bật / Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+              <img src="assets/buttons/Property%201=sound.png" alt="Âm thanh" draggable="false" />
+              <span class="sound-muted-slash hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. CHOOSE TEAM SCREEN ================= -->
+      <section id="screen-choose-team" class="screen" aria-label="Chọn đội chơi">
+        <div class="ind-setup-stage">
+          <img class="ind-setup-modal-bg" src="assets_opt/modal_big.png" alt="" draggable="false" />
+
+          <div class="choose-team-banner">
+            <img src="assets/common/titile_mid.png" alt="" draggable="false" />
+            <span class="ind-setup-banner-text">CHỌN ĐỘI CHƠI</span>
+          </div>
+
+          <div class="choose-team-subtitle">Chọn từ 2 đến 4 đội chơi</div>
+          <div id="team-select-feedback" class="team-select-feedback" aria-live="polite"></div>
+
+          <div class="team-grid" id="team-select-grid"></div>
+
+          <div class="ind-setup-bottom-nav">
+            <img class="dock-bottom-arch" src="assets_opt/bot_dock.png" alt="" draggable="false" />
+            <button type="button" id="btn-choose-back" class="img-btn ind-nav-side-btn pos-back" title="Quay lại" aria-label="Quay lại">
+              <img src="assets/buttons/back.png" alt="Quay lại" draggable="false" />
+            </button>
+            <button type="button" id="btn-choose-next" class="img-btn ind-nav-cta-btn pos-start" aria-label="Tiếp tục">
+              <img src="assets/buttons/Property%201=ti%E1%BA%BFp%20t%E1%BB%A5c.png" alt="Tiếp tục" draggable="false" />
+            </button>
+            <button type="button" id="btn-choose-tut" class="img-btn ind-nav-side-btn pos-tut" title="Hướng dẫn tổ chức chơi" aria-label="Hướng dẫn tổ chức chơi">
+              <img src="assets/buttons/Property%201=tutorial.png" alt="Hướng dẫn" draggable="false" />
+            </button>
+            <button type="button" id="btn-choose-sound" class="img-btn ind-nav-side-btn pos-sound" title="Bật / Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+              <img src="assets/buttons/Property%201=sound.png" alt="Âm thanh" draggable="false" />
+              <span class="sound-muted-slash hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5. TEAM SETUP SCREEN ================= -->
+      <section id="screen-team-setup" class="screen" aria-label="Thiết lập lượt chơi">
+        <div class="ind-setup-stage">
+          <img class="ind-setup-modal-bg" src="assets_opt/modal_big.png" alt="" draggable="false" />
+
+          <div class="ind-setup-banner">
+            <img src="assets/common/titile_long.png" alt="" draggable="false" />
+            <span class="ind-setup-banner-text">THIẾT LẬP LƯỢT CHƠI</span>
+          </div>
+
+          <div id="team-setup-summary" class="team-setup-subtitle">
+            Số đội đã chọn: 2 • Tổng số câu: 4
+          </div>
+
+          <div class="team-setup-columns">
+            <div class="team-setup-col">
+              <div class="team-setup-col-header">
+                <img class="ind-setup-icon icon-so-cau" src="assets/common/setup_turn.png" alt="" draggable="false" />
+                <span>Số lượt mỗi đội</span>
+              </div>
+              <div class="team-setup-options" id="team-turns-options" role="radiogroup" aria-label="Số lượt mỗi đội">
+                <button type="button" class="setup-option-pill ind-pill" data-value="1" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">1 lượt</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill selected" data-value="2" role="radio" aria-checked="true">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">2 lượt</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=tick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill" data-value="3" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">3 lượt</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="team-setup-col">
+              <div class="team-setup-col-header">
+                <img class="ind-setup-icon icon-thoi-gian" src="assets/common/setup_time.png" alt="" draggable="false" />
+                <span>Thời gian mỗi lượt</span>
+              </div>
+              <div class="team-setup-options" id="team-time-options" role="radiogroup" aria-label="Thời gian mỗi lượt">
+                <button type="button" class="setup-option-pill ind-pill" data-value="60" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">01:00</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill selected" data-value="90" role="radio" aria-checked="true">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">01:30</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=tick.png" alt="" draggable="false" /></span>
+                </button>
+                <button type="button" class="setup-option-pill ind-pill" data-value="120" role="radio" aria-checked="false">
+                  <img class="ind-pill-frame is-unselected" src="assets/common/frame_2_unselected.png" alt="" draggable="false" />
+                  <img class="ind-pill-frame is-selected" src="assets/common/frame_2_selected.png" alt="" draggable="false" />
+                  <span class="setup-option-label">02:00</span>
+                  <span class="radio-badge"><img src="assets/common/Property%201=untick.png" alt="" draggable="false" /></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ind-setup-bottom-nav">
+            <img class="dock-bottom-arch" src="assets_opt/bot_dock.png" alt="" draggable="false" />
+            <button type="button" id="btn-team-back" class="img-btn ind-nav-side-btn pos-back" title="Quay lại" aria-label="Quay lại">
+              <img src="assets/buttons/back.png" alt="Quay lại" draggable="false" />
+            </button>
+            <button type="button" id="btn-team-start" class="img-btn ind-nav-cta-btn pos-start" aria-label="Bắt đầu chơi">
+              <img src="assets/buttons/Property%201=b%E1%BA%AFt%20%C4%91%E1%BA%A7u.png" alt="Bắt đầu" draggable="false" />
+            </button>
+            <button type="button" id="btn-team-tut" class="img-btn ind-nav-side-btn pos-tut" title="Hướng dẫn tổ chức chơi" aria-label="Hướng dẫn tổ chức chơi">
+              <img src="assets/buttons/Property%201=tutorial.png" alt="Hướng dẫn" draggable="false" />
+            </button>
+            <button type="button" id="btn-team-sound" class="img-btn ind-nav-side-btn pos-sound" title="Bật / Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+              <img src="assets/buttons/Property%201=sound.png" alt="Âm thanh" draggable="false" />
+              <span class="sound-muted-slash hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6. GAMEPLAY SCREEN ================= -->
+      <section id="screen-game" class="screen" aria-label="Màn hình chơi">
+        <!-- Top HUD (Individual or Team) -->
+        <header id="game-hud" class="game-hud">
+          <!-- Individual HUD using official top_individual.png -->
+          <div id="hud-individual" class="hud-individual hidden">
+            <img class="hud-ind-top-bar" src="assets/common/top_individual.png" alt="" draggable="false" />
+            <span id="ind-score-value" class="hud-score-text">00</span>
+            <div id="ind-score-pop-anchor" class="score-pop-anchor ind-pop-anchor"></div>
+          </div>
+
+          <!-- Team HUD -->
+          <div id="hud-team" class="hud-team hidden"></div>
+        </header>
+
+        <!-- Main Board (Drop Slots -> Timeline -> Card Tray / Result Banner) -->
+        <main id="board-area" class="board-area">
+          <div id="drop-slots-row" class="drop-slots-row" aria-label="Các ô thả thẻ mốc thời gian"></div>
+
+          <div id="timeline-row" class="timeline-row" aria-label="Trục mốc thời gian">
+            <img class="timeline-track" src="assets/common/Progress.png" alt="" draggable="false" />
+            <div id="milestones-layer" class="milestones-layer"></div>
+          </div>
+
+          <div id="lower-board-zone" class="lower-board-zone">
+            <div id="card-tray-row" class="card-tray-row" aria-label="Các thẻ sự kiện"></div>
+
+            <div id="result-feedback-zone" class="result-feedback-zone hidden" aria-live="polite">
+              <div class="result-status-row">
+                <img id="result-status-icon" class="result-status-icon" src="assets/common/correct.png" alt="" draggable="false" />
+                <span id="result-status-text" class="result-status-text">CHÍNH XÁC!</span>
+              </div>
+              <div id="unplaced-review-strip" class="unplaced-review-strip hidden" aria-label="Các thẻ chưa đặt"></div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Bottom Action Dock -->
+        <footer class="game-bottom-dock">
+          <img class="dock-bottom-arch" src="assets_opt/bot_dock.png" alt="" draggable="false" />
+          <div class="dock-btn-group">
+            <button type="button" id="btn-game-answer" class="img-btn dock-small-btn" title="Xem đáp án" aria-label="Xem đáp án">
+              <img src="assets/buttons/Property%201=suggestion.png" alt="Xem đáp án" draggable="false" />
+            </button>
+            <button type="button" id="btn-game-sound" class="img-btn dock-small-btn" title="Bật / Tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
+              <img src="assets/buttons/Property%201=sound.png" alt="Âm thanh" draggable="false" />
+              <span class="sound-muted-slash hidden" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="btn-game-primary" class="img-btn dock-primary-btn" disabled aria-label="Kiểm tra đáp án">
+              <img id="img-game-primary" src="assets/buttons/Property%201=check.png" alt="Kiểm tra" draggable="false" />
+              <span id="label-game-primary" class="stone-pill-label hidden">XEM KẾT QUẢ</span>
+            </button>
+            <button type="button" id="btn-game-end" class="img-btn dock-small-btn" title="Kết thúc ván" aria-label="Kết thúc ván">
+              <img src="assets/buttons/Property%201=end%20game.png" alt="Kết thúc ván" draggable="false" />
+            </button>
+            <button type="button" id="btn-game-tut" class="img-btn dock-small-btn" title="Hướng dẫn chơi" aria-label="Hướng dẫn chơi">
+              <img src="assets/buttons/Property%201=tutorial.png" alt="Hướng dẫn" draggable="false" />
+            </button>
+          </div>
+
+          <div class="question-counter-pill" aria-label="Tiến độ câu hỏi">
+            <img src="assets/common/s%E1%BB%91%20c%C3%A2u.png" alt="" draggable="false" />
+            <div class="question-counter-text">
+              <span class="qc-label">CÂU</span>
+              <span id="question-counter-value" class="qc-num">1/4</span>
+            </div>
+          </div>
+        </footer>
+
+        <!-- Floating Drag Layer -->
+        <div id="drag-layer" class="drag-layer" aria-hidden="true"></div>
+
+        <!-- Team Turn Focus Toast -->
+        <div id="turn-focus-toast" class="turn-focus-toast hidden" aria-hidden="true">
+          <div class="turn-focus-pill">
+            <div class="turn-focus-avatar-ring">
+              <img id="turn-focus-avatar" src="assets/common/Property%201=ava_01.png?v=2" alt="" draggable="false" />
+            </div>
+            <div class="turn-focus-copy">
+              <span class="turn-focus-kicker">ĐẾN LƯỢT</span>
+              <span id="turn-focus-name" class="turn-focus-name">Kính Tròn</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start-of-Game Instruction Overlay -->
+        <div id="overlay-instruction" class="overlay-instruction hidden" role="dialog" aria-modal="true" aria-labelledby="instruction-bubble-text">
+          <div class="instruction-dim"></div>
+          <div class="instruction-content">
+            <img class="instruction-char" src="assets_opt/char.png" alt="Bạn nhỏ thám hiểm" draggable="false" />
+            <div class="instruction-bubble-wrap">
+              <img class="instruction-bubble-bg" src="assets/common/popup.png" alt="" draggable="false" />
+              <div class="instruction-bubble-inner">
+                <p id="instruction-bubble-text" class="instruction-bubble-text">
+                  Hãy kéo các thẻ sự kiện vào đúng mốc thời gian, rồi nhấn
+                  <img class="inline-check-icon" src="assets/buttons/Property%201=check.png" alt="Kiểm tra" draggable="false" />
+                  để kiểm tra nhé!
+                </p>
+                <button type="button" id="btn-instruction-ok" class="img-btn instruction-ok-btn" aria-label="Đã hiểu">
+                  <img src="assets/buttons/btn_%C4%91a%CC%83%20hie%CC%82%CC%89u.png" alt="Đã hiểu" draggable="false" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 7. QUIT FALLBACK SCREEN ================= -->
+      <section id="screen-quit" class="screen" aria-label="Đã thoát trò chơi">
+        <div class="panel-wrap small-panel-wrap">
+          <img class="panel-bg" src="assets_opt/modal_small.png" alt="" draggable="false" />
+          <div class="title-banner title-short">
+            <img src="assets/common/titile_short.png" alt="" draggable="false" />
+            <span class="title-banner-text">TẠM BIỆT</span>
+          </div>
+          <div class="quit-body">
+            <img class="quit-char" src="assets_opt/char.png" alt="" draggable="false" />
+            <div class="quit-text-col">
+              <p class="quit-title">Cảm ơn bạn đã tham gia hành trình Theo Dòng Lịch Sử!</p>
+              <p class="quit-sub">Trình duyệt không cho phép tự đóng tab này. Bạn có thể đóng tab hoặc quay về màn hình chính.</p>
+              <button type="button" id="btn-quit-to-home" class="pill-action-btn">Quay về Trang chủ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MODALS BACKDROP ================= -->
+      <div id="modal-backdrop" class="modal-backdrop hidden" role="presentation">
+        <!-- Tutorial Modal -->
+        <div id="modal-tutorial" class="modal-box modal-big hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title">
+          <img class="panel-bg" src="assets_opt/modal_big.png" alt="" draggable="false" />
+          <div class="title-banner title-long tut-banner">
+            <img src="assets/common/titile_long.png" alt="" draggable="false" />
+            <span id="tutorial-modal-title" class="title-banner-text">HƯỚNG DẪN TỔ CHỨC CHƠI</span>
+          </div>
+          <button type="button" id="btn-close-tutorial" class="modal-close-x tut-close-x" aria-label="Đóng hướng dẫn">
+            <img src="assets/buttons/close.png" alt="Đóng" draggable="false" />
+          </button>
+          <div id="tutorial-steps-list" class="tutorial-steps-list"></div>
+        </div>
+
+        <!-- Show Answer Confirm Modal -->
+        <div id="modal-show-answer" class="modal-box modal-small hidden" role="dialog" aria-modal="true" aria-labelledby="show-answer-title">
+          <img class="panel-bg" src="assets_opt/modal_small.png" alt="" draggable="false" />
+          <div class="title-banner title-short small-modal-banner">
+            <img src="assets/common/titile_short.png" alt="" draggable="false" />
+            <span id="show-answer-title" class="title-banner-text">XEM ĐÁP ÁN</span>
+          </div>
+          <button type="button" id="btn-close-show-answer" class="modal-close-x small-close-x" aria-label="Đóng">
+            <img src="assets/buttons/close.png" alt="Đóng" draggable="false" />
+          </button>
+          <p class="show-answer-msg">
+            Xem đáp án sẽ kết thúc câu hiện tại.<br />
+            Bạn sẽ nhận <strong>0 điểm</strong> cho câu này.
+          </p>
+          <div class="show-answer-actions">
+            <button type="button" id="btn-cancel-show-answer" class="img-btn stone-pill-btn light-pill" aria-label="Quay lại">
+              <img src="assets_opt/btn_pill_light.png" alt="" draggable="false" />
+              <span class="stone-pill-label">QUAY LẠI</span>
+            </button>
+            <button type="button" id="btn-confirm-show-answer" class="img-btn stone-pill-btn orange-pill" aria-label="Xem đáp án">
+              <img src="assets_opt/btn_pill_orange.png" alt="" draggable="false" />
+              <span class="stone-pill-label">XEM</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- End Game Confirm Modal -->
+        <div id="modal-end-confirm" class="modal-box modal-small hidden" role="dialog" aria-modal="true" aria-labelledby="end-confirm-title">
+          <img class="panel-bg" src="assets_opt/modal_small.png" alt="" draggable="false" />
+          <div class="title-banner title-short small-modal-banner">
+            <img src="assets/common/titile_short.png" alt="" draggable="false" />
+            <span id="end-confirm-title" class="title-banner-text">KẾT THÚC</span>
+          </div>
+          <button type="button" id="btn-close-end-confirm" class="modal-close-x small-close-x" aria-label="Đóng">
+            <img src="assets/buttons/close.png" alt="Đóng" draggable="false" />
+          </button>
+          <p class="end-confirm-msg">Kết thúc màn chơi và xem kết quả?</p>
+          <div class="modal-action-icons">
+            <button type="button" id="btn-end-continue" class="img-btn modal-round-btn" title="Tiếp tục" aria-label="Tiếp tục chơi">
+              <img src="assets/buttons/Property%201=ch%C6%A1i%20ti%E1%BA%BFp.png" alt="Tiếp tục" draggable="false" />
+            </button>
+            <button type="button" id="btn-end-replay" class="img-btn modal-round-btn" title="Chơi lại" aria-label="Chơi lại từ đầu">
+              <img src="assets/buttons/Property%201=ch%C6%A1i%20l%E1%BA%A1i.png" alt="Chơi lại" draggable="false" />
+            </button>
+            <button type="button" id="btn-end-finish" class="img-btn modal-round-btn" title="Kết thúc" aria-label="Kết thúc ván và xem kết quả">
+              <img src="assets/buttons/Property%201=end%20game.png" alt="Kết thúc" draggable="false" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Timeout Modal -->
+        <div id="modal-timeout" class="modal-box modal-small hidden" role="dialog" aria-modal="true" aria-labelledby="timeout-title" aria-describedby="timeout-score-badge">
+          <img class="panel-bg" src="assets_opt/modal_small.png" alt="" draggable="false" />
+          <div class="timeout-inner">
+            <img class="timeout-clock-img" src="assets/common/setup_time.png" alt="" draggable="false" />
+            <h2 id="timeout-title" class="timeout-title">HẾT GIỜ!</h2>
+            <div id="timeout-score-badge" class="timeout-score-badge is-zero" aria-live="polite">0 điểm</div>
+            <p id="timeout-sub-note" class="timeout-sub-note">Đã ghi nhận kết quả • Chuẩn bị lượt tiếp theo...</p>
+          </div>
+        </div>
+
+        <!-- Individual Results Modal -->
+        <div id="modal-ind-results" class="modal-box modal-mid hidden" role="dialog" aria-modal="true" aria-labelledby="ind-results-title">
+          <img class="panel-bg" src="assets_opt/modal_mid.png" alt="" draggable="false" />
+          <div class="title-banner title-long mid-modal-banner">
+            <img src="assets/common/titile_long.png" alt="" draggable="false" />
+            <span id="ind-results-title" class="title-banner-text">KẾT QUẢ LUYỆN TẬP</span>
+          </div>
+          <div class="ind-results-body">
+            <div class="ind-results-label">Tổng điểm</div>
+            <div id="ind-results-score" class="ind-results-score-box">0 / 400</div>
+            <div class="ind-results-stats">
+              <div class="ind-stat-row">
+                <span>Câu đã hoàn thành</span>
+                <strong id="ind-results-completed">0/4</strong>
+              </div>
+              <div class="ind-stat-row">
+                <span>Độ khó</span>
+                <strong id="ind-results-diff">Bình thường</strong>
+              </div>
+            </div>
+          </div>
+          <div class="modal-action-icons results-nav-icons">
+            <button type="button" id="btn-ind-res-home" class="img-btn modal-round-btn" title="Trang chủ" aria-label="Về màn hình chính">
+              <img src="assets/buttons/Property%201=home.png" alt="Trang chủ" draggable="false" />
+            </button>
+            <button type="button" id="btn-ind-res-replay" class="img-btn modal-round-btn" title="Chơi lại" aria-label="Chơi lại">
+              <img src="assets/buttons/Property%201=ch%C6%A1i%20l%E1%BA%A1i.png" alt="Chơi lại" draggable="false" />
+            </button>
+            <button type="button" id="btn-ind-res-quit" class="img-btn modal-round-btn" title="Thoát" aria-label="Thoát trò chơi">
+              <img src="assets/buttons/Property%201=k%E1%BA%BFt%20th%C3%BAc.png" alt="Thoát" draggable="false" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Team Ranking Modal -->
+        <div id="modal-team-results" class="modal-box modal-mid hidden" role="dialog" aria-modal="true" aria-labelledby="team-results-title">
+          <img class="panel-bg" src="assets_opt/modal_mid.png" alt="" draggable="false" />
+          <div class="title-banner title-mid mid-modal-banner">
+            <img src="assets/common/titile_mid.png" alt="" draggable="false" />
+            <span id="team-results-title" class="title-banner-text">BẢNG XẾP HẠNG</span>
+          </div>
+          <div id="team-ranking-list" class="team-ranking-list"></div>
+          <div class="modal-action-icons results-nav-icons">
+            <button type="button" id="btn-team-res-home" class="img-btn modal-round-btn" title="Trang chủ" aria-label="Về màn hình chính">
+              <img src="assets/buttons/Property%201=home.png" alt="Trang chủ" draggable="false" />
+            </button>
+            <button type="button" id="btn-team-res-replay" class="img-btn modal-round-btn" title="Chơi lại" aria-label="Chơi lại">
+              <img src="assets/buttons/Property%201=ch%C6%A1i%20l%E1%BA%A1i.png" alt="Chơi lại" draggable="false" />
+            </button>
+            <button type="button" id="btn-team-res-quit" class="img-btn modal-round-btn" title="Thoát" aria-label="Thoát trò chơi">
+              <img src="assets/buttons/Property%201=k%E1%BA%BFt%20th%C3%BAc.png" alt="Thoát" draggable="false" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Card Detail Info Modal -->
+        <div id="modal-card-detail" class="modal-box modal-detail hidden" role="dialog" aria-modal="true" aria-labelledby="card-detail-title">
+          <img class="panel-bg" src="assets_opt/modal_big.png" alt="" draggable="false" />
+          <div class="title-banner title-detail detail-modal-banner">
+            <img src="assets/common/titile_long.png" alt="" draggable="false" />
+            <span id="card-detail-title" class="title-banner-text">KHỞI NGHĨA HAI BÀ TRƯNG</span>
+          </div>
+          <button type="button" id="btn-close-card-detail" class="modal-close-x detail-close-x" aria-label="Đóng thông tin thẻ">
+            <img src="assets/buttons/close.png" alt="Đóng" draggable="false" />
+          </button>
+          <div class="card-detail-body">
+            <div class="card-detail-media">
+              <img id="card-detail-img" class="card-detail-img" src="" alt="" draggable="false" />
+              <div id="card-detail-img-fallback" class="card-detail-img-fallback hidden" aria-hidden="true">
+                <img src="assets_opt/scroll.png" alt="" draggable="false" />
+                <span>Hình ảnh đang được cập nhật.</span>
+              </div>
+            </div>
+            <div class="card-detail-info">
+              <div id="card-detail-year" class="card-detail-year-pill">NĂM 40</div>
+              <div id="card-detail-desc" class="card-detail-desc" tabindex="0"></div>
+            </div>
+          </div>
+          <button type="button" id="btn-card-detail-ok" class="img-btn card-detail-ok-btn" aria-label="Đã hiểu">
+            <img src="assets/buttons/btn_%C4%91a%CC%83%20hie%CC%82%CC%89u.png" alt="Đã hiểu" draggable="false" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Dedicated Non-Interactive Visual Effects Layer -->
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/questions.js?v=5"></script>
+  <script src="js/audio.js?v=5"></script>
+  <script src="js/game.js?v=29"></script>
+</body>
+</html>

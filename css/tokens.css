@@ -1,0 +1,148 @@
+/* ==========================================================================
+   TRƯỜNG NHÀ UI — DESIGN SYSTEM TOKENS (CHUẨN GIAO DIỆN PHỤ HUYNH)
+   Bảng màu 3 vùng Electric Azure · Ice-White · Sunny Gold, Inter + Baloo 2.
+   ========================================================================== */
+
+:root {
+  /* --- Font chữ đồng nhất (UI & Tiêu đề vui nhộn) --- */
+  --f-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --f-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --f-head: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --f-playful: "Baloo 2", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* --- Thang cỡ chữ chuẩn --- */
+  --fs-2xs: 10.5px;
+  --fs-xs: 11.5px;
+  --fs-sm: 12.5px;
+  --fs-base: 13.5px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 21px;
+  --fs-hero: clamp(24px, 2.2vw, 31px);
+
+  /* --- Nền ice-white thoáng, bề mặt nổi & viền --- */
+  --bg: #F2F6FC;
+  --rail-bg: #13347C;
+  --surface: #FFFFFF;
+  --surface-2: #EBF2FC;
+  --surface-subtle: #F8FBFF;
+  --surface-tint: #EFF6FF;
+  --surface-paper: #F9FBFF;
+  --ink: #0F172A;
+  --ink-2: #475569;
+  --ink-muted: #64748B;
+  --ink-brand: #0F4EC7;
+  --link-blue: #175CD3;
+  --line: #E0EBF8;
+  --line-strong: #C5D8F2;
+  --border-card: #DCE9FA;
+  --border-soft: #E5EEF9;
+  --border-muted: #E2E8F0;
+  --border-input: #D5E3F3;
+  --border-blue-soft: #C5DCFD;
+  --border-blue: #93C5FD;
+
+  /* --- Bảng màu thương hiệu Electric Azure + Sky + Sunny Gold --- */
+  --azure: #128CFF;
+  --azure-bright: #3EA6FF;
+  --azure-deep: #0674E6;
+  --sky-col-top: #7EC3FF;
+  --sky-col-bot: #A9D8FF;
+  --yellow: #F5CE23;
+  --yellow-deep: #E5BC10;
+  --yellow-ink: #1E293B;
+
+  --accent: #128CFF;
+  --accent-deep: #0674E6;
+  --accent-soft: #EBF4FF;
+  --sun: #F5CE23;
+  --sun-soft: #FEF3C7;
+  --ok: #10B981;
+  --coral: #F97316;
+
+  /* --- Màu trạng thái ngữ nghĩa (Badges / Matrix / Alerts) --- */
+  --ok-bg: #DCFCE7;
+  --ok-ink: #15803D;
+  --warn-bg: #FEF3C7;
+  --warn-ink: #B45309;
+  --bad-bg: #FEE2E2;
+  --bad-ink: #B91C1C;
+  --info-bg: #DBEAFE;
+  --info-ink: #1D4ED8;
+  --idle-bg: #F1F5F9;
+  --idle-ink: #64748B;
+  --notif-bg: #FFF6CC;
+  --notif-border: #FDE047;
+  --notif-accent: #F59E0B;
+
+  /* --- Gradient chuẩn hệ thống (Hero Sky · Bento · Nút 3D · KPI) --- */
+  --grad-hero-sky: linear-gradient(122deg, #32A4FF 0%, #128CFF 48%, #0970E6 100%);
+  --grad-hero-deep: linear-gradient(124deg, #1E6BE0 0%, #128CFF 54%, #0970E6 100%);
+  --grad-hero-class: linear-gradient(126deg, #9A3412 0%, #C2410C 52%, #EA580C 100%);
+  --grad-rhythm-gold: linear-gradient(135deg, #FFE159 0%, #F7CE26 56%, #F0BC0E 100%);
+  --grad-card-bento: linear-gradient(180deg, #FFFFFF 0%, #F4FBFF 100%);
+  --grad-btn-yellow: linear-gradient(180deg, #FFE866 0%, #FACC15 100%);
+  --grad-btn-blue: linear-gradient(180deg, #32A2FF 0%, #128CFF 100%);
+  --grad-btn-soft: linear-gradient(180deg, #F3F8FF 0%, #E2EEFF 100%);
+
+  /* --- Nhận diện màu từng vai trò (Avatar Badge) --- */
+  --role-student-grad: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+  --role-teacher-grad: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+  --role-author-grad: linear-gradient(135deg, #DB2777 0%, #9D174D 100%);
+  --role-admin-grad: linear-gradient(135deg, #0D9488 0%, #115E59 100%);
+
+  /* --- Sắc độ Tactile Folder Tabs --- */
+  --tab-blue-bg: linear-gradient(180deg, #4DB2FF 0%, #128CFF 100%);
+  --tab-blue-glow: inset 0 4.5px 0 #A8DAFF;
+  --tab-yellow-bg: linear-gradient(180deg, #FFE45E 0%, #FCD33A 100%);
+  --tab-yellow-glow: inset 0 4.5px 0 #FFF3A1;
+  --tab-lavender-bg: linear-gradient(180deg, #A185FA 0%, #8362F0 100%);
+  --tab-lavender-glow: inset 0 4.5px 0 #CEBDFF;
+  --tab-mint-bg: linear-gradient(180deg, #27CC7A 0%, #10B162 100%);
+  --tab-mint-glow: inset 0 4.5px 0 #7AEBB1;
+  --tab-coral-bg: linear-gradient(180deg, #FFB088 0%, #FB8E5E 100%);
+  --tab-coral-glow: inset 0 4.5px 0 #FFD5BE;
+  --tab-teal-bg: linear-gradient(180deg, #2DD4BF 0%, #0D9488 100%);
+  --tab-teal-glow: inset 0 4.5px 0 #99F6E4;
+
+  /* --- Màu chủ đạo của môn học hiện tại (JS tự cập nhật khi đổi môn) --- */
+  --lib-c: #128CFF;
+
+  /* --- Màu nhãn loại học liệu --- */
+  --slide-ink: #128CFF;
+  --quiz-ink: #059669;
+  --ix-ink: #4F46E5;
+
+  /* --- Kích thước khung bố cục & thang khoảng cách --- */
+  --rail-w: 176px;
+  --rail-min-w: 72px;
+  --brand-h: 72px;
+  --toc-w: 352px;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 28px;
+
+  /* --- Bo góc tinh gọn --- */
+  --nav-radius: 14px;
+  --btn-radius: 999px;
+  --mark-radius: 12px;
+  --card-radius: 20px;
+  --radius: 20px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --pill-radius: 999px;
+
+  /* --- Đổ bóng dịu hiện đại (2D nổi thoáng) --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-xs: 0 2px 6px rgba(18, 140, 255, 0.06);
+  --shadow-sm: var(--shadow-xs);
+  --shadow-card: 0 8px 24px -6px rgba(18, 140, 255, 0.09), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 16px 34px -8px rgba(18, 140, 255, 0.18), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.22);
+}

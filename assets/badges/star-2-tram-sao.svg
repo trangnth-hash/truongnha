@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="s2-wing-l" x1="8" y1="28" x2="28" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="s2-wing-r" x1="88" y1="28" x2="68" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="55%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="s2-shield-rim" x1="20" y1="12" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#E2E8F0"/>
+      <stop offset="72%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="s2-field" x1="26" y1="18" x2="70" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="48%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <linearGradient id="s2-star" x1="36" y1="31" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="48" cy="90" rx="21" ry="3" fill="#1E3A8A" opacity="0.16"/>
+
+  <!-- Twin sky-blue side ribbon wings -->
+  <path d="M10 31.5c-1.8-.4-2.6 1.6-1.5 3.1l4.4 5.9-3.8 5.4c-1 1.4 0 3.3 1.7 3.1l15.5-2V33.5l-16.3-2Z" fill="url(#s2-wing-l)"/>
+  <path d="M13 35.5h11.5" stroke="#E0F2FE" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+  <path d="M86 31.5c1.8-.4 2.6 1.6 1.5 3.1l-4.4 5.9 3.8 5.4c1 1.4 0 3.3-1.7 3.1l-15.5-2V33.5l16.3-2Z" fill="url(#s2-wing-r)"/>
+  <path d="M83 35.5H71.5" stroke="#BAE6FD" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Heraldic silver outer shield -->
+  <path d="M48 11c9.5 4.2 19.5 6 26.5 6.4 2.3.1 4 2 4 4.3v23.8c0 17.8-12 31.8-28.4 38.4a5.6 5.6 0 0 1-4.2 0C29.5 77.3 17.5 63.3 17.5 45.5V21.7c0-2.3 1.7-4.2 4-4.3 7-.4 17-2.2 26.5-6.4Z" fill="url(#s2-shield-rim)"/>
+  <!-- Shield top-left bevel highlight -->
+  <path d="M20 44V22.5c0-1.4 1-2.5 2.4-2.6 6.8-.5 16.2-2.2 25.1-6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Sapphire-blue glossy interior field -->
+  <path d="M48 17.4c8.1 3.4 16.5 4.9 22.8 5.3 1.2.1 2.2 1.1 2.2 2.3v20.2c0 14.9-9.9 26.7-23.6 32.3a3.7 3.7 0 0 1-2.8 0C32.9 71.9 23 60.1 23 45.2V25c0-1.2 1-2.2 2.2-2.3 6.3-.4 14.7-1.9 22.8-5.3Z" fill="url(#s2-field)"/>
+  <path d="M48 17.4c8.1 3.4 16.5 4.9 22.8 5.3 1.2.1 2.2 1.1 2.2 2.3v20.2c0 14.9-9.9 26.7-23.6 32.3a3.7 3.7 0 0 1-2.8 0C32.9 71.9 23 60.1 23 45.2V25c0-1.2 1-2.2 2.2-2.3 6.3-.4 14.7-1.9 22.8-5.3Z" stroke="#93C5FD" stroke-opacity="0.45" stroke-width="1.3"/>
+
+  <!-- 4 crisp corner rivets on silver rim -->
+  <circle cx="24.5" cy="24" r="1.6" fill="#94A3B8"/>
+  <circle cx="24.5" cy="23.6" r="1" fill="#FFFFFF"/>
+  <circle cx="71.5" cy="24" r="1.6" fill="#64748B"/>
+  <circle cx="71.5" cy="23.6" r="1" fill="#F1F5F9"/>
+  <circle cx="25.5" cy="51" r="1.5" fill="#94A3B8"/>
+  <circle cx="70.5" cy="51" r="1.5" fill="#64748B"/>
+
+  <!-- Diagonal glass sheen inside field -->
+  <path d="M24 27.5c6.5-3.2 16-5.5 24-7.8 4.8 1.5 9.8 2.8 14.5 3.6L24 54.5V27.5Z" fill="#FFFFFF" opacity="0.16"/>
+
+  <!-- Center gleaming faceted silver-white star -->
+  <path d="M48 31.8l4.1 8.5 9.4 1.3-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6 9.4-1.3L48 31.8Z" fill="url(#s2-star)"/>
+  <path d="M48 46.2V31.8l4.1 8.5 9.4 1.3-6.8 6.6 1.6 9.3-8.3-4.4v-6.9Z" fill="#60A5FA" opacity="0.22"/>
+  <path d="M37 42.3l6.6-1 3.1-6.3" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Two orbiting bright gold-ivory mini stars -->
+  <path d="M32 30.5l1.3 2.9 3.1.5-2.3 2.2.5 3.1-2.6-1.4-2.6 1.4.5-3.1-2.3-2.2 3.1-.5L32 30.5Z" fill="#FDE047"/>
+  <path d="M64 30.5l1.3 2.9 3.1.5-2.3 2.2.5 3.1-2.6-1.4-2.6 1.4.5-3.1-2.3-2.2 3.1-.5L64 30.5Z" fill="#FDE047"/>
+  <path d="M77.5 18l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2L77.5 18Z" fill="#BAE6FD"/>
+</svg>

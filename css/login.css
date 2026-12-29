@@ -1,0 +1,1368 @@
+/* ==========================================================================
+   TRƯỜNG NHÀ UI — MÀN HÌNH ĐĂNG NHẬP (SKY BLUE + TRANG VỞ HIỆN ĐẠI)
+   Đồng bộ hệ thống thiết kế Trường Nhà & trang Giới thiệu
+   ========================================================================== */
+
+html:has(body.login-mode) {
+  scrollbar-gutter: stable;
+}
+
+body.app-shell.login-mode,
+body.login-mode {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #056df6;
+}
+
+body.login-mode .mobile-topbar,
+body.login-mode .sidebar,
+body.login-mode .sidebar-backdrop,
+body.login-mode .wrap {
+  display: none !important;
+}
+
+body.app-shell.intro-mode,
+body.intro-mode {
+  height: 100%;
+  overflow: hidden;
+  background: #056df6;
+}
+
+body.intro-mode .mobile-topbar,
+body.intro-mode .sidebar,
+body.intro-mode .sidebar-backdrop,
+body.intro-mode .wrap,
+body.intro-mode .mobile-bottom-nav,
+body.intro-mode .login-screen {
+  display: none !important;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 50;
+  background: #056df6;
+}
+
+.intro-screen[hidden] {
+  display: none !important;
+}
+
+.intro-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #f4f9ff;
+}
+
+/* Nền trời xanh Electric Azure đồng bộ trang Giới thiệu */
+.login-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0 36px;
+  background: linear-gradient(160deg, #056df6 0%, #0e9bf9 58%, #1388ec 100%);
+  font-family: var(--f-body);
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+.login-screen[hidden] {
+  display: none !important;
+}
+
+.login-bg-art {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.login-bg-doodles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.11;
+}
+
+.login-bg-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(110px, 18vh, 180px);
+  display: block;
+}
+
+/* Thanh điều hướng đồng bộ vị trí & kích thước tuyệt đối với trang Giới thiệu */
+.login-topbar {
+  position: relative;
+  z-index: 2;
+  width: min(1320px, 92%);
+  max-width: none;
+  margin-inline: auto;
+  height: 66px;
+  padding: 0 12px 0 22px;
+  border-radius: 55px;
+  background: #045cdd60;
+  border: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(14px, 2.2vh, 24px);
+}
+
+.login-top-brand {
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.login-top-brand img {
+  width: 49px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.login-top-brand-name {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.login-top-brand-tag {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.login-top-back {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: var(--f-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.login-top-back:hover,
+.login-top-back:focus-visible {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Bố cục 2 cột cân đối trên desktop */
+.login-grid {
+  position: relative;
+  z-index: 1;
+  width: min(1320px, 92%);
+  max-width: none;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(360px, 0.88fr) minmax(560px, 700px);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: center;
+  margin: 0 auto;
+}
+
+/* Cột trái: Khẩu hiệu + 3 điểm nổi bật */
+.login-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #ffffff;
+}
+
+.login-headline {
+  margin: 0 0 18px;
+  font-family: var(--f-display);
+  font-size: clamp(42px, 4.4vw, 60px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 3px 0 rgba(4, 82, 196, 0.35);
+}
+
+.login-headline span {
+  display: block;
+  color: #ffe268;
+}
+
+.login-lead {
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 460px;
+}
+
+.login-nowrap {
+  white-space: nowrap;
+}
+
+.login-feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.login-feat-pill {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-feat-pill svg {
+  width: 17px;
+  height: 17px;
+  color: #ffe268;
+  flex-shrink: 0;
+}
+
+/* Cột phải: Thẻ đăng nhập "Trang vở" đứng thẳng rộng rãi, nổi bật */
+.login-card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.login-card {
+  position: relative;
+  width: 100%;
+  min-height: 620px;
+  border-radius: 30px;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  background-color: #fdfeff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 37px,
+    rgba(147, 197, 253, 0.26) 37px,
+    rgba(147, 197, 253, 0.26) 38px
+  );
+  background-position: 0 12px;
+  box-shadow:
+    0 8px 0 -2px rgba(235, 244, 255, 0.95),
+    0 16px 0 -5px rgba(196, 222, 255, 0.85),
+    0 30px 60px -14px rgba(4, 48, 130, 0.38);
+  overflow: visible;
+}
+
+/* Đường lề đỏ dọc của trang vở */
+.login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 2px;
+  background: rgba(239, 108, 108, 0.36);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 4 lỗ gáy sổ bên lề trái */
+.login-nb-holes {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.login-nb-holes span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #0c7bf0 0%, #178ef6 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(4, 42, 118, 0.38),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Dải ruy-băng đánh dấu trang màu đỏ ở góc trên-phải */
+.login-nb-ribbon {
+  position: absolute;
+  top: -7px;
+  right: 40px;
+  width: 32px;
+  height: 48px;
+  background: linear-gradient(180deg, #f04843 0%, #d42b26 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 5px 12px rgba(185, 28, 28, 0.28);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.login-nb-ribbon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: rgba(127, 29, 29, 0.22);
+}
+
+.login-card-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 620px;
+  padding: 46px 46px 36px 74px;
+}
+
+.login-back-btn {
+  border: none;
+  background: transparent;
+  padding: 0 0 10px;
+  color: #175cd3;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+}
+
+.login-back-btn:hover {
+  text-decoration: underline;
+}
+
+.login-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.login-card-title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.login-card-sub {
+  margin: 8px 0 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.login-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.login-help-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid #c5dcfd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.login-help-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+/* Segmented 3 tabs: Mã OTP · Mật khẩu · Thẻ học sinh */
+.login-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: #eaf2fd;
+  border: 1px solid #d5e4fa;
+  margin-bottom: 30px;
+}
+
+.login-mode-tab {
+  height: 50px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: var(--f-body);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.login-mode-tab:hover:not(.active) {
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.login-mode-tab.active {
+  background: #ffffff;
+  color: #056df6;
+  box-shadow: 0 2px 6px rgba(15, 78, 199, 0.12);
+}
+
+.login-field {
+  margin-bottom: 24px;
+}
+
+.login-field label,
+.login-field-label {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 10px;
+}
+
+.login-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-input {
+  width: 100%;
+  height: 60px;
+  border-radius: 16px;
+  border: 1.5px solid #cfe0f8;
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--f-body);
+  font-size: 17.5px;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0 20px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.login-input.is-has-toggle {
+  padding-right: 54px;
+}
+
+.login-input:focus {
+  border-color: #128cff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(18, 140, 255, 0.16);
+}
+
+.login-input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.login-eye-btn {
+  position: absolute;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.login-pin-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.login-pin-hint {
+  font-size: 13.5px;
+  color: #475569;
+  font-style: italic;
+  line-height: 1.4;
+  padding-bottom: 16px;
+}
+
+.login-role-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.login-role-pill {
+  height: 46px;
+  border-radius: 13px;
+  border: 1.5px solid #d5e3f3;
+  background: rgba(248, 251, 255, 0.94);
+  color: #334155;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.login-role-pill.active {
+  border-color: #128cff;
+  background: #eff6ff;
+  color: #056df6;
+  box-shadow: 0 0 0 2px rgba(18, 140, 255, 0.12);
+}
+
+/* Nút submit nổi 3D đồng bộ Electric Azure */
+.login-submit-btn {
+  width: 100%;
+  height: 60px;
+  margin-top: 8px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(180deg, #2799ff 0%, #056df6 100%);
+  color: #ffffff;
+  font-family: var(--f-body);
+  font-size: 18.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 #0452c4,
+    0 12px 24px rgba(5, 109, 246, 0.25);
+  transition: filter 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.login-submit-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 0 #0452c4,
+    0 14px 26px rgba(5, 109, 246, 0.28);
+}
+
+.login-submit-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 #0452c4,
+    0 4px 10px rgba(5, 109, 246, 0.22);
+}
+
+.login-helper-text {
+  margin: 20px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #64748b;
+  text-align: center;
+}
+
+.login-helper-left {
+  text-align: left;
+  margin: 0 0 16px;
+}
+
+.login-error-msg {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: var(--bad-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-text-link {
+  border: none;
+  background: transparent;
+  padding: 2px 3px;
+  color: #056df6;
+  font-size: 15.5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.login-text-link:hover {
+  color: #1e3a8a;
+}
+
+.login-reg-row {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 16px;
+  color: #475569;
+}
+
+.login-legal-foot {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px dashed #cbd5e1;
+  text-align: center;
+  font-size: 14px;
+  color: #64748b;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-legal-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #64748b;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.login-legal-link:hover {
+  color: #056df6;
+}
+
+.login-otp-boxes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.login-otp-sample-row {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.login-otp-box {
+  height: 58px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  border-radius: 14px;
+  border: 1.5px solid #cfe0f8;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+}
+
+.login-otp-box:focus {
+  outline: none;
+  border-color: #128cff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(18, 140, 255, 0.16);
+}
+
+/* Modal "Cách đăng nhập" minh họa trực quan kèm hiệu ứng */
+.modal-card.preview-modal:has(.login-guide-modal) {
+  max-width: 960px;
+  width: min(94vw, 960px);
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 28px 64px -18px rgba(15, 23, 42, 0.32);
+}
+
+.modal-card.preview-modal:has(.login-guide-modal) .modal-head {
+  padding: 20px 26px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5edf7;
+}
+
+.modal-card.preview-modal:has(.login-guide-modal) .preview-kicker:empty {
+  display: none;
+}
+
+.modal-card.preview-modal:has(.login-guide-modal) .modal-head h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.modal-card.preview-modal:has(.login-guide-modal) .modal-body {
+  padding: 18px 26px 14px;
+}
+
+.modal-card.preview-modal:has(.login-guide-modal) .modal-foot {
+  padding: 14px 26px 18px;
+  background: #ffffff;
+  border-top: 1px solid #eef2f7;
+  justify-content: flex-end;
+}
+
+.login-guide-ok-btn {
+  min-width: 104px;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+}
+
+.login-guide-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-guide-section-title {
+  margin: 4px 0 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.login-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.login-guide-step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.lg-stage {
+  height: 138px;
+  border-radius: 14px;
+  background: #f1f5fc;
+  border: 1.5px solid #e3ebf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lg-ui {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lg-ui-compact {
+  gap: 6px;
+}
+
+.lg-input {
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.lg-ui-compact .lg-input {
+  height: 29px;
+  font-size: 12.5px;
+}
+
+.lg-input-pin {
+  width: 78px;
+  padding: 0 10px;
+  letter-spacing: 3px;
+}
+
+.lg-type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid transparent;
+}
+
+.lg-btn {
+  position: relative;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.lg-ui-compact .lg-btn {
+  height: 29px;
+  font-size: 12.5px;
+}
+
+.lg-btn-blue {
+  background: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.2);
+}
+
+.lg-btn-outline {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #94a3b8;
+}
+
+/* Chấm vàng mô phỏng nhấn nút */
+.lg-tap {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  right: 24%;
+  bottom: -9px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.92) 0%, rgba(245, 158, 11, 0.52) 56%, rgba(251, 191, 36, 0) 74%);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.22);
+  transform: scale(0.9);
+  opacity: 0.9;
+}
+
+.lg-tap-c2 { right: 18%; bottom: -8px; }
+.lg-tap-c3 { right: 22%; bottom: -8px; }
+
+/* Phong bì thư mã OTP */
+.lg-envelope {
+  position: relative;
+  width: 140px;
+  height: 82px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 13px;
+  gap: 3px;
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+}
+
+.lg-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  display: block;
+}
+
+.lg-env-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  position: relative;
+  z-index: 1;
+}
+
+.lg-env-code {
+  font-size: 20px;
+  font-weight: 800;
+  color: #1d4ed8;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+/* 6 ô OTP */
+.lg-otp-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.lg-otp-d {
+  height: 34px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Thẻ đăng nhập của lớp */
+.lg-class-card {
+  width: 126px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px dashed #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 6px 16px -8px rgba(15, 23, 42, 0.22);
+}
+
+.lg-cc-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.lg-cc-label {
+  font-size: 9.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.lg-cc-val {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.lg-cc-pin {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.lg-pin-dots {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  overflow: hidden;
+  display: inline-block;
+}
+
+/* Chú thích số bước xanh dương */
+.lg-caption {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #1e293b;
+}
+
+.lg-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 7px;
+  border-radius: 5px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  vertical-align: -3px;
+}
+
+/* ---------- Hiệu ứng đồng bộ 6s cho từng hàng ---------- */
+@keyframes lgStageGlow1 {
+  0%, 31%   { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+  36%, 100% { border-color: #e3ebf8; box-shadow: none; }
+}
+@keyframes lgStageGlow2 {
+  0%, 31%   { border-color: #e3ebf8; box-shadow: none; }
+  34%, 64%  { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+  69%, 100% { border-color: #e3ebf8; box-shadow: none; }
+}
+@keyframes lgStageGlow3 {
+  0%, 64%   { border-color: #e3ebf8; box-shadow: none; }
+  67%, 97%  { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14); }
+  100%      { border-color: #e3ebf8; box-shadow: none; }
+}
+@keyframes lgTypeEmail {
+  0%        { max-width: 0; border-right-color: #1d4ed8; }
+  18%       { max-width: 100%; border-right-color: #1d4ed8; }
+  22%, 94%  { max-width: 100%; border-right-color: transparent; }
+  100%      { max-width: 0; border-right-color: transparent; }
+}
+@keyframes lgTypeCode {
+  0%, 65%   { max-width: 0; border-right-color: transparent; }
+  68%       { max-width: 0; border-right-color: #1d4ed8; }
+  78%       { max-width: 100%; border-right-color: #1d4ed8; }
+  82%, 96%  { max-width: 100%; border-right-color: transparent; }
+  100%      { max-width: 100%; border-right-color: transparent; }
+}
+@keyframes lgPinDots {
+  0%, 76%   { max-width: 0; }
+  86%, 98%  { max-width: 64px; }
+  100%      { max-width: 64px; }
+}
+@keyframes lgTapPulse1 {
+  0%, 19%   { transform: scale(0.5); opacity: 0; }
+  24%       { transform: scale(1.08); opacity: 0.98; box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.28); }
+  30%       { transform: scale(0.88); opacity: 0.85; box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+  38%, 100% { transform: scale(0.7); opacity: 0.25; box-shadow: none; }
+}
+@keyframes lgTapPulse2 {
+  0%, 40%   { transform: scale(0.5); opacity: 0; }
+  46%       { transform: scale(1.08); opacity: 0.98; box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.28); }
+  54%       { transform: scale(0.88); opacity: 0.85; box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+  64%, 100% { transform: scale(0.7); opacity: 0.25; box-shadow: none; }
+}
+@keyframes lgTapPulse3 {
+  0%, 84%   { transform: scale(0.5); opacity: 0; }
+  90%       { transform: scale(1.08); opacity: 0.98; box-shadow: 0 0 0 8px rgba(251, 191, 36, 0.28); }
+  96%       { transform: scale(0.88); opacity: 0.85; box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+  100%      { transform: scale(0.7); opacity: 0.25; box-shadow: none; }
+}
+@keyframes lgEnvFloat {
+  0%, 32%   { transform: translateY(4px) scale(0.96); }
+  42%, 58%  { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 24px -10px rgba(29, 78, 216, 0.34); }
+  68%, 100% { transform: translateY(0) scale(1); }
+}
+@keyframes lgOtpPop {
+  0%, 66%   { border-color: #94a3b8; background: #ffffff; transform: translateY(0); }
+  71%       { border-color: #1d4ed8; background: #eff6ff; transform: translateY(-2px); }
+  78%, 100% { border-color: #94a3b8; background: #ffffff; transform: translateY(0); }
+}
+@keyframes lgCardLift {
+  0%, 6%    { transform: translateY(0) scale(1); }
+  14%, 26%  { transform: translateY(-4px) scale(1.03); border-color: #1d4ed8; box-shadow: 0 12px 24px -10px rgba(29, 78, 216, 0.3); }
+  36%, 100% { transform: translateY(0) scale(1); }
+}
+@keyframes lgBtnPress1 {
+  0%, 23%   { transform: translateY(0) scale(1); }
+  26%       { transform: translateY(1px) scale(0.975); filter: brightness(1.08); }
+  31%, 100% { transform: translateY(0) scale(1); }
+}
+@keyframes lgBtnPress2 {
+  0%, 46%   { transform: translateY(0) scale(1); border-color: #94a3b8; }
+  49%       { transform: translateY(1px) scale(0.975); border-color: #1d4ed8; background: #eff6ff; }
+  58%, 100% { transform: translateY(0) scale(1); border-color: #94a3b8; background: #ffffff; }
+}
+@keyframes lgBtnPress3 {
+  0%, 89%   { transform: translateY(0) scale(1); }
+  92%       { transform: translateY(1px) scale(0.975); filter: brightness(1.08); }
+  97%, 100% { transform: translateY(0) scale(1); }
+}
+
+.lg-row-e.lg-step-1 .lg-stage { animation: lgStageGlow1 6s ease-in-out infinite; }
+.lg-row-e.lg-step-2 .lg-stage { animation: lgStageGlow2 6s ease-in-out infinite; }
+.lg-row-e.lg-step-3 .lg-stage { animation: lgStageGlow3 6s ease-in-out infinite; }
+.lg-type-email { animation: lgTypeEmail 6s steps(20, end) infinite; }
+.lg-tap-e1 { animation: lgTapPulse1 6s ease-out infinite; }
+.lg-btn-send { animation: lgBtnPress1 6s ease-out infinite; }
+.lg-envelope { animation: lgEnvFloat 6s ease-in-out infinite; }
+.lg-otp-d { animation: lgOtpPop 6s ease-out infinite; animation-delay: calc(var(--d) * 0.14s); }
+.lg-tap-e3 { animation: lgTapPulse3 6s ease-out infinite; }
+.lg-btn-verify { animation: lgBtnPress3 6s ease-out infinite; }
+
+.lg-row-c.lg-step-1 .lg-stage { animation: lgStageGlow1 6s ease-in-out infinite 1.2s; }
+.lg-row-c.lg-step-2 .lg-stage { animation: lgStageGlow2 6s ease-in-out infinite 1.2s; }
+.lg-row-c.lg-step-3 .lg-stage { animation: lgStageGlow3 6s ease-in-out infinite 1.2s; }
+.lg-class-card { animation: lgCardLift 6s ease-in-out infinite 1.2s; }
+.lg-tap-c2 { animation: lgTapPulse2 6s ease-out infinite 1.2s; }
+.lg-btn-cardmode { animation: lgBtnPress2 6s ease-out infinite 1.2s; }
+.lg-type-code { animation: lgTypeCode 6s steps(8, end) infinite 1.2s; }
+.lg-pin-dots { animation: lgPinDots 6s steps(4, end) infinite 1.2s; }
+.lg-tap-c3 { animation: lgTapPulse3 6s ease-out infinite 1.2s; }
+.lg-btn-enter { animation: lgBtnPress3 6s ease-out infinite 1.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .login-guide-modal * {
+    animation: none !important;
+    max-width: none !important;
+    border-right-color: transparent !important;
+  }
+  .lg-tap {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 820px) {
+  .modal-card.preview-modal:has(.login-guide-modal) {
+    width: min(95vw, 520px);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-card.preview-modal:has(.login-guide-modal) .modal-body {
+    overflow-y: auto;
+    padding: 14px 18px 10px;
+  }
+  .login-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .login-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(460px, 560px);
+    gap: 32px;
+  }
+  .login-card,
+  .login-card-inner {
+    min-height: 540px;
+  }
+  .login-card-inner {
+    padding: 36px 34px 28px 60px;
+  }
+  .login-card::before {
+    left: 40px;
+  }
+  .login-nb-holes {
+    left: 12px;
+  }
+  .login-card-title {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 980px) {
+  .login-screen {
+    padding: 16px 20px 36px;
+  }
+  .login-grid {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    gap: 24px;
+  }
+  .login-card,
+  .login-card-inner {
+    min-height: 500px;
+  }
+  .login-hero {
+    align-items: center;
+    text-align: center;
+  }
+  .login-headline {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+  .login-lead {
+    margin-bottom: 16px;
+  }
+  .login-feature-pills {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1240px) {
+  .login-top-brand-tag {
+    display: none;
+  }
+}
+
+@media (max-width: 820px) {
+  .login-screen {
+    padding: 10px 0 28px;
+  }
+  .login-topbar {
+    width: min(100%, 92%);
+    height: 55px;
+  }
+}
+
+@media (max-width: 640px) {
+  .login-screen {
+    padding: 10px 0 28px;
+  }
+  .login-topbar {
+    width: min(100%, 92%);
+    height: 55px;
+    padding: 0 9px;
+    margin-bottom: 16px;
+  }
+  .login-top-brand {
+    gap: 4px;
+  }
+  .login-top-brand img {
+    width: 27px;
+    height: auto;
+  }
+  .login-top-brand-name {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+  }
+  .login-top-brand-tag {
+    display: none;
+  }
+  .login-top-back {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .login-headline {
+    font-size: 32px;
+  }
+  .login-feature-pills {
+    display: none;
+  }
+  .login-lead {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .login-card {
+    min-height: auto;
+  }
+  .login-card::before {
+    left: 26px;
+  }
+  .login-nb-holes {
+    left: 7px;
+  }
+  .login-nb-holes span {
+    width: 10px;
+    height: 10px;
+  }
+  .login-nb-ribbon {
+    right: 18px;
+    width: 20px;
+    height: 24px;
+  }
+  .login-card-inner {
+    min-height: auto;
+    padding: 28px 20px 20px 40px;
+  }
+  .login-card-head {
+    margin-bottom: 18px;
+  }
+  .login-card-title {
+    font-size: 28px;
+  }
+  .login-card-sub {
+    font-size: 13.5px;
+    margin-top: 5px;
+  }
+  .login-help-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 14.5px;
+  }
+  .login-mode-tabs {
+    padding: 5px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+  }
+  .login-mode-tab {
+    height: 38px;
+    font-size: 12px;
+    padding: 0 4px;
+    border-radius: 10px;
+  }
+  .login-field {
+    margin-bottom: 16px;
+  }
+  .login-field label,
+  .login-field-label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .login-input,
+  .login-submit-btn {
+    height: 46px;
+    font-size: 14.5px;
+  }
+  .login-helper-text {
+    margin-top: 14px;
+    font-size: 12.5px;
+  }
+  .login-reg-row {
+    margin-top: 16px;
+    font-size: 13.5px;
+  }
+  .login-text-link {
+    font-size: 13.5px;
+  }
+  .login-legal-foot {
+    margin-top: 18px;
+    padding-top: 14px;
+    font-size: 12px;
+  }
+  .login-legal-link {
+    font-size: 12px;
+  }
+  .login-otp-box {
+    height: 46px;
+    font-size: 18px;
+  }
+  .login-role-pill {
+    height: 38px;
+    font-size: 13px;
+  }
+  .login-pin-row,
+  .login-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}

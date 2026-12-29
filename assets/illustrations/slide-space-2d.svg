@@ -1,0 +1,43 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="space-planet-clip">
+      <circle cx="0" cy="0" r="30"/>
+    </clipPath>
+  </defs>
+  <rect width="320" height="180" fill="#4F7CF6"/>
+  <rect x="86" y="138" width="148" height="9" rx="4.5" fill="#3963DA"/>
+  <!-- Minimalist sparkles -->
+  <path d="M96 48 L98.5 53.5 L104 56 L98.5 58.5 L96 64 L93.5 58.5 L88 56 L93.5 53.5 Z" fill="#FFFFFF" opacity="0.88"/>
+  <circle cx="238" cy="46" r="3.5" fill="#FFD026"/>
+  <!-- Plump coral-orange ringed planet -->
+  <g transform="translate(132 95)">
+    <!-- Full ring behind planet (only back half + side wings remain visible behind sphere) -->
+    <ellipse cx="0" cy="4" rx="44" ry="11" transform="rotate(-18)" fill="none" stroke="#FFD026" stroke-width="8"/>
+    <!-- Planet sphere -->
+    <circle cx="0" cy="0" r="30" fill="#FF7A59"/>
+    <path d="M0 -30 A30 30 0 0 1 0 30 A22 30 0 0 0 0 -30 Z" fill="#E85E3E"/>
+    <ellipse cx="-11" cy="-14" rx="6" ry="3.2" transform="rotate(-35 -11 -14)" fill="#FF9D82" opacity="0.72"/>
+    <!-- Subtle shadow cast by front ring onto planet -->
+    <g clip-path="url(#space-planet-clip)">
+      <path d="M44 7.5 A44 11 0 0 1 -44 7.5" transform="rotate(-18)" fill="none" stroke="#B83B22" stroke-opacity="0.22" stroke-width="6"/>
+    </g>
+    <!-- Front lower half of ring passing across front of planet -->
+    <path d="M44 4 A44 11 0 0 1 -44 4" transform="rotate(-18)" fill="none" stroke="#FFD026" stroke-width="8" stroke-linecap="butt"/>
+  </g>
+  <!-- Clean flat rocket on right -->
+  <g transform="translate(204 88) rotate(22)">
+    <!-- Flame -->
+    <path d="M-8 30 L8 30 L0 49 Z" fill="#FFD026"/>
+    <!-- Fins -->
+    <path d="M-15 8 L-27 26 L-12 24 Z" fill="#FF6B57"/>
+    <path d="M15 8 L27 26 L12 24 Z" fill="#E85E3E"/>
+    <!-- Body -->
+    <path d="M0 -38 C16 -22 18 8 13 28 L-13 28 C-18 8 -16 -22 0 -38 Z" fill="#FFFFFF"/>
+    <path d="M0 -38 C16 -22 18 8 13 28 L0 28 Z" fill="#E6EEFA"/>
+    <!-- Nose cone -->
+    <path d="M0 -38 C9 -29 13 -19 14 -12 L-14 -12 C-13 -19 -9 -29 0 -38 Z" fill="#FF6B57"/>
+    <!-- Porthole -->
+    <circle cx="0" cy="2" r="9.5" fill="#29AEF2"/>
+    <circle cx="0" cy="2" r="6" fill="#8EE0FF"/>
+  </g>
+</svg>

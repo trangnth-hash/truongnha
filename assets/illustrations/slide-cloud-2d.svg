@@ -1,0 +1,19 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" fill="#3BB8F5"/>
+  <rect x="86" y="138" width="148" height="9" rx="4.5" fill="#229CD9"/>
+  <!-- Sailboat mast & sails -->
+  <rect x="163" y="42" width="6" height="66" rx="3" fill="#FFFDF5"/>
+  <path d="M167 45 L167 100 L122 100 Q138 66 167 45 Z" fill="#FF6B57"/>
+  <path d="M172 52 L172 100 L214 100 Q202 70 172 52 Z" fill="#FFD026"/>
+  <!-- Sailboat wooden hull -->
+  <path d="M116 104 L220 104 Q212 128 188 128 L146 128 Q122 128 116 104 Z" fill="#D97736"/>
+  <path d="M121 116 L215 116 Q209 128 188 128 L146 128 Q126 128 121 116 Z" fill="#B85E24"/>
+  <!-- Plump flat geometric white cloud overlapping left -->
+  <g transform="translate(88 94)">
+    <rect x="8" y="22" width="76" height="22" rx="11" fill="#E2F2FE"/>
+    <rect x="8" y="18" width="76" height="22" rx="11" fill="#FFFFFF"/>
+    <circle cx="24" cy="20" r="15" fill="#FFFFFF"/>
+    <circle cx="46" cy="14" r="19" fill="#FFFFFF"/>
+    <circle cx="68" cy="22" r="14" fill="#FFFFFF"/>
+  </g>
+</svg>

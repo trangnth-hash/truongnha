@@ -1,0 +1,17 @@
+<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="320" height="180" fill="#69C41B"/>
+  <rect x="84" y="138" width="152" height="9" rx="4.5" fill="#52A310"/>
+  <!-- Layered pine tree on left -->
+  <rect x="115" y="110" width="12" height="26" rx="4" fill="#9C5B2B"/>
+  <path d="M90 116 Q121 68 152 116 Z" fill="#2E8524"/>
+  <path d="M96 92 Q121 50 146 92 Z" fill="#3EA62B"/>
+  <!-- Camping tent on center-right -->
+  <path d="M174 58 L226 136 L124 136 Z" fill="#FFD026"/>
+  <path d="M174 58 L226 136 L194 136 L174 58 Z" fill="#F2AE00"/>
+  <path d="M174 58 L194 136 L176 136 Z" fill="#FF6B57"/>
+  <!-- Tent rounded apex cap -->
+  <circle cx="174" cy="60" r="6" fill="#FFD026"/>
+  <!-- Tent doorway -->
+  <path d="M174 88 L195 136 L153 136 Z" fill="#7A431D"/>
+  <path d="M174 88 L184 136 L153 136 Z" fill="#5C3012"/>
+</svg>
