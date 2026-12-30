@@ -500,6 +500,7 @@
   function countResources(chapters) {
     let slide = 0;
     let exercise = 0;
+    let game = 0;
     let populatedLessons = 0;
     let totalLessons = 0;
 
@@ -510,11 +511,12 @@
         if (cards.length > 0) populatedLessons += 1;
         cards.forEach((c) => {
           if (c.kind === "slide") slide += 1;
+          else if (c.kind === "game") game += 1;
           else exercise += 1;
         });
       });
     });
-    return { all: slide + exercise, slide, exercise, populatedLessons, totalLessons };
+    return { all: slide + exercise + game, slide, exercise, game, populatedLessons, totalLessons };
   }
 
   function findFirstPopulatedTarget(chapters) {
@@ -1072,7 +1074,8 @@
     const options = [
       { id: "all", label: "Tất cả", count: counts.all },
       { id: "slide", label: "Bài giảng", count: counts.slide },
-      { id: "exercise", label: "Bài tập", count: counts.exercise }
+      { id: "exercise", label: "Bài tập", count: counts.exercise },
+      { id: "game", label: "Trò chơi", count: counts.game }
     ];
 
     return `<div class="cat-tabs lib-resource-tabs" role="tablist" aria-label="Loại học liệu">
@@ -1230,6 +1233,7 @@
               .filter((card) => {
                 if (state.filter === "all") return true;
                 if (state.filter === "slide") return card.kind === "slide";
+                if (state.filter === "game") return card.kind === "game";
                 return card.kind === "quiz" || card.kind === "interactive";
               })
               .sort((a, b) => (CARD_KIND_ORDER[a.kind] ?? 99) - (CARD_KIND_ORDER[b.kind] ?? 99));
@@ -1603,51 +1607,10 @@
     }
 
     const kickerParts = [ch.badge, les.no].filter(Boolean);
-    const stuCfg =
-      window.TruongNhaRoles && typeof window.TruongNhaRoles.getStudentAvatarConfig === "function"
-        ? window.TruongNhaRoles.getStudentAvatarConfig()
-        : null;
-    const sp3d =
-      stuCfg && window.TruongNhaAvatar3D && window.TruongNhaAvatar3D.is3D(stuCfg.species)
-        ? stuCfg.species
-        : "fox";
-    const av3dApi = window.TruongNhaAvatar3D;
-    const out3d = stuCfg && av3dApi ? av3dApi.normOutfit(stuCfg.outfit) : "none";
-    const hat3d = stuCfg && av3dApi && av3dApi.HATS_3D.includes(stuCfg.hat) ? stuCfg.hat : "none";
-    const scarf3d = stuCfg && av3dApi && av3dApi.SCARVES_3D && av3dApi.SCARVES_3D.includes(stuCfg.scarf) ? stuCfg.scarf : "none";
-    const headphones3d = stuCfg && av3dApi && av3dApi.HEADPHONES_3D && av3dApi.HEADPHONES_3D.includes(stuCfg.headphones) ? stuCfg.headphones : "none";
-    const gls3d = stuCfg && av3dApi ? av3dApi.normGlasses(stuCfg.glasses) : "none";
-    const bag3d = stuCfg && av3dApi && av3dApi.BAGS_3D.includes(stuCfg.bag) ? stuCfg.bag : "none";
-    const shoes3d = stuCfg && av3dApi && av3dApi.SHOES_3D.includes(stuCfg.shoes) ? stuCfg.shoes : "none";
-    const accColorsAttr = stuCfg && stuCfg.accColors && typeof stuCfg.accColors === "object"
-      ? Object.entries(stuCfg.accColors)
-          .filter(([, col]) => col && col !== "default")
-          .map(([slot, col]) => `${slot}:${col}`)
-          .join(",")
-      : "";
-    const companionBarHtml = `
-      <div class="preview-3d-companion" aria-label="Bạn đồng hành 3D">
-        <div class="preview-3d-stage">
-          <tn-avatar id="preview-companion-avatar" style="--avatar-size:96px" character="${sp3d}" outfit="${out3d}" hat="${hat3d}" scarf="${scarf3d}" headphones="${headphones3d}" glasses="${gls3d}" bag="${bag3d}" shoes="${shoes3d}" acc-colors="${escapeHtml(accColorsAttr)}" state="idle" interactive></tn-avatar>
-        </div>
-        <div class="preview-3d-body">
-          <div class="preview-3d-title">Bạn đồng hành 3D</div>
-          <div class="preview-3d-sub" id="preview-3d-status">Kéo để xoay 360° hoặc bấm cảm xúc thử nhé!</div>
-          <div class="preview-3d-actions">
-            <button type="button" class="picker-chip active" data-p3d-state="idle">Đứng chờ</button>
-            <button type="button" class="picker-chip" data-p3d-state="talking">Đang nói</button>
-            <button type="button" class="picker-chip" data-p3d-state="excited">Phấn khởi!</button>
-            <button type="button" class="picker-chip" data-p3d-state="celebrating">Làm đúng!</button>
-            <button type="button" class="picker-chip" data-p3d-state="sad">Thử lại</button>
-          </div>
-        </div>
-      </div>
-    `;
     els.previewKicker.textContent = kickerParts.length ? kickerParts.join(" · ") : ch.title;
     els.previewTitle.textContent = card.title;
     els.previewBody.innerHTML = `
       ${coverHtml}
-      ${companionBarHtml}
       <div class="preview-details">
         <div><strong>Bài học:</strong> ${escapeHtml(les.title)}</div>
         ${extraHtml}
@@ -1900,31 +1863,6 @@
     els.accountBtn.addEventListener("click", openAccountModal);
 
     els.previewBody.addEventListener("click", (e) => {
-      const p3dBtn = e.target.closest("[data-p3d-state]");
-      if (p3dBtn) {
-        const nextSt = p3dBtn.dataset.p3dState;
-        const av = document.getElementById("preview-companion-avatar");
-        const stEl = document.getElementById("preview-3d-status");
-        if (av && typeof av.play === "function") {
-          av.play(nextSt, nextSt === "idle" || nextSt === "talking");
-        }
-        els.previewBody.querySelectorAll("[data-p3d-state]").forEach((b) => {
-          b.classList.toggle("active", b === p3dBtn);
-        });
-        if (stEl) {
-          stEl.textContent =
-            nextSt === "talking"
-              ? "Bạn đồng hành đang trò chuyện cùng em!"
-              : nextSt === "excited"
-              ? "Tuyệt quá! Bạn đồng hành đang bật nhảy phấn khởi cùng em!"
-              : nextSt === "celebrating"
-              ? "Tuyệt vời! Bạn đồng hành đang nhảy ăn mừng xoay 360°!"
-              : nextSt === "sad"
-              ? "Không sao đâu, mình thử lại lần nữa nhé!"
-              : "Kéo để xoay 360° hoặc bấm cảm xúc thử nhé!";
-        }
-        return;
-      }
       const support = e.target.closest("[data-mobile-support]")?.dataset.mobileSupport;
       if (support) {
         ({ help: openHelpModal, guide: openGuideModal, feedback: openFeedbackModal })[support]();
@@ -2408,7 +2346,7 @@
     const scopeParam = params.get("scope");
     if (scopeParam === "all" || scopeParam === "assigned") state.libScopeMode = scopeParam;
     const filterParam = params.get("filter");
-    if (filterParam === "all" || filterParam === "slide" || filterParam === "exercise") state.filter = filterParam;
+    if (filterParam === "all" || filterParam === "slide" || filterParam === "exercise" || filterParam === "game") state.filter = filterParam;
     state.pendingLessonId = params.get("bai") || null;
 
     if (state.view === "login") {

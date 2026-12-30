@@ -1244,6 +1244,8 @@ nav a.on::after {
 .sample .bar img {
   width: 52px;
   height: 52px;
+  padding: 2px;
+  object-fit: contain;
 }
 .tn-bar-title {
   display: flex;
@@ -1549,19 +1551,19 @@ nav a.on::after {
   color: #546e91;
 }
 .tn-buddy-strip {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, 56px);
   justify-content: center;
-  gap: 12px;
-  margin: 14px 0 12px;
-  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
 }
 .tn-buddy-btn {
-  width: 64px;
-  height: 64px;
-  padding: 5px;
-  border-radius: 18px;
-  background: #f4f8ff;
-  border: 2px solid #d7e7ff;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 16px;
+  background: #eaf3ff;
+  border: 2px solid #cfe3ff;
   cursor: pointer;
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
@@ -1569,6 +1571,7 @@ nav a.on::after {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(15, 42, 104, 0.16));
 }
 .tn-buddy-btn:hover {
   transform: translateY(-3px);
@@ -2183,6 +2186,9 @@ nav a.on::after {
 }
 .message img {
   width: 54px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .tn-app-chip {
   position: absolute;
@@ -2865,9 +2871,15 @@ footer.tn-foot {
   .tn-metric-row {
     gap: 6px;
   }
+  .tn-buddy-strip {
+    grid-template-columns: repeat(6, 42px);
+    gap: 6px;
+  }
   .tn-buddy-btn {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
+    padding: 3px;
+    border-radius: 12px;
   }
   .handset {
     width: 248px;

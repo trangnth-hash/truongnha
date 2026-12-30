@@ -2145,17 +2145,28 @@
           || doc.querySelector("section");
         if (!sec) return;
         const win = doc.defaultView;
-        let bg = win ? win.getComputedStyle(sec).backgroundColor : "";
+        const cs = win ? win.getComputedStyle(sec) : null;
+        let bg = cs ? cs.backgroundColor : "";
+        const bgImg = cs ? cs.backgroundImage : "";
+        const hasBgImg = Boolean(bgImg && bgImg !== "none");
         if (!bg || bg === "transparent" || bg === "rgba(0, 0, 0, 0)") {
-          bg = sec.style.backgroundColor || "#FFF6EF";
+          bg = sec.style.backgroundColor || (hasBgImg ? "transparent" : "#FFF6EF");
         }
-        deckFull.style.setProperty("--tn-fs-bg", bg);
-        if (isFullscreenActive()) {
-          doc.documentElement.style.background = bg;
-          if (doc.body) doc.body.style.background = bg;
-        } else {
-          doc.documentElement.style.removeProperty("background");
-          if (doc.body) doc.body.style.removeProperty("background");
+        deckFull.style.setProperty("--tn-fs-bg", hasBgImg && bg === "transparent" ? "#FFF6EF" : bg);
+        const bgImgVal = hasBgImg ? bgImg : "none";
+        doc.documentElement.style.setProperty("--tn-slide-bg", bg);
+        doc.documentElement.style.setProperty("--tn-slide-bg-img", bgImgVal);
+        doc.documentElement.style.backgroundColor = bg;
+        doc.documentElement.style.backgroundImage = bgImgVal;
+        if (doc.body) {
+          doc.body.style.setProperty("--tn-slide-bg", bg);
+          doc.body.style.setProperty("--tn-slide-bg-img", bgImgVal);
+          doc.body.style.backgroundColor = bg;
+          doc.body.style.backgroundImage = bgImgVal;
+        }
+        if (frame.parentElement && frame.parentElement.classList.contains("tnp-frame")) {
+          frame.parentElement.style.backgroundColor = bg;
+          frame.parentElement.style.backgroundImage = hasBgImg ? bgImg : "";
         }
       } catch (_) {}
     }
@@ -3023,6 +3034,8 @@
           if (doc.getElementById("tn-deck-polish")) return;
           const hasCustomTheme = Boolean(doc.getElementById("tn-hd5p-theme"));
           const rules = [
+            "html,body{background-color:var(--tn-slide-bg,transparent)!important;background-image:var(--tn-slide-bg-img,none)!important}",
+            "#stage{box-shadow:none!important}",
             "#dk-result{display:none!important}",
             "#stage>section>p[style*='bottom:64px'],#stage>section>p[style*='bottom: 64px']{display:none!important}",
             "#stage section h1,#stage section h2{text-wrap:balance}",
