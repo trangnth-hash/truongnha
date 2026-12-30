@@ -1144,7 +1144,7 @@
       winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=bright1",
       desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=bright1",
       city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=bright1",
-      space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright1"
+      space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright3"
     };
     const roadmapTheme = Object.prototype.hasOwnProperty.call(ROADMAP_BG_MAP, avatarBg)
       ? avatarBg

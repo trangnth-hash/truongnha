@@ -313,7 +313,7 @@
     winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=bright1",
     desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=bright1",
     city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=bright1",
-    space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright1"
+    space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright3"
   };
 
   function getStudentAvatarChild() {
@@ -552,7 +552,7 @@
             </button>
             <button type="button" class="fam-pill-btn outline" data-rp-nav="${options.isResults ? "overview" : "results"}">
               <span class="fam-btn-ic" aria-hidden="true">${RP_ICONS.route}</span>
-              <span>${options.isResults ? "Tổng quan" : "Kết quả"}</span>
+              <span>${options.isResults ? "Tổng quan" : "Hành trình"}</span>
             </button>
           </div>
         </div>
@@ -2232,10 +2232,20 @@
                       const isAct = c.id === activeCompanion.id;
                       let avHtml;
                       if (isAct && stuCfg && stuCfg.species === c.species) {
-                        avHtml = renderStudentAvatarHtml("card");
+                        avHtml =
+                          window.TruongNhaAvatar && typeof window.TruongNhaAvatar.renderAvatarSvg === "function"
+                            ? window.TruongNhaAvatar.renderAvatarSvg(stuCfg, {
+                                className: "fam-mascot-svg",
+                                ariaLabel: c.name,
+                                preserveAspectRatio: "xMidYMid slice"
+                              })
+                            : renderStudentAvatarHtml("card");
                       } else if (window.TruongNhaAvatar && typeof window.TruongNhaAvatar.getSpeciesConfig === "function") {
                         const compCfg = window.TruongNhaAvatar.getSpeciesConfig(stuChildForHouse, c.species, c.bg);
-                        avHtml = window.TruongNhaAvatar.renderAvatarSvg(compCfg, { ariaLabel: c.name });
+                        avHtml = window.TruongNhaAvatar.renderAvatarSvg(compCfg, {
+                          ariaLabel: c.name,
+                          preserveAspectRatio: "xMidYMid slice"
+                        });
                       } else {
                         avHtml = renderCompanionAvatar(c);
                       }
@@ -4799,7 +4809,7 @@
     }
     const progressNav = ui.role === "student" && ["results", "achievements"].includes(ui.tab)
       ? `<nav class="mobile-progress-nav" aria-label="Tiến độ học tập">
-          <button type="button" data-mobile-progress="results" ${ui.tab === "results" ? 'aria-current="page"' : ""}>Kết quả</button>
+          <button type="button" data-mobile-progress="results" ${ui.tab === "results" ? 'aria-current="page"' : ""}>Hành trình</button>
           <button type="button" data-mobile-progress="achievements" ${ui.tab === "achievements" ? 'aria-current="page"' : ""}>Thành tích</button>
         </nav>`
       : "";

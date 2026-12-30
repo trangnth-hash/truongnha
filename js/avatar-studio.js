@@ -4340,6 +4340,7 @@
     const cls = opts && opts.className ? ` class="${esc(opts.className)}"` : "";
     const aria = opts && opts.ariaLabel ? ` role="img" aria-label="${esc(opts.ariaLabel)}"` : ` aria-hidden="true"`;
     const viewBox = (opts && opts.viewBox) || "0 0 240 240";
+    const par = opts && opts.preserveAspectRatio ? ` preserveAspectRatio="${esc(opts.preserveAspectRatio)}"` : "";
     const bgHtml = opts && opts.transparentBg ? "" : renderBackgroundSvg(c.bg, uid);
     if (SPECIES_3D.has(c.species)) {
       const st3d = c.motion && Object.hasOwn(motionStates, c.motion) ? c.motion : "idle";
@@ -4366,7 +4367,7 @@
           : st3d === "sad" || st3d === "surprised"
           ? "sad"
           : "idle";
-      return `<svg${cls} viewBox="${esc(viewBox)}" xmlns="http://www.w3.org/2000/svg"${aria}>
+      return `<svg${cls} viewBox="${esc(viewBox)}"${par} xmlns="http://www.w3.org/2000/svg"${aria}>
         ${bgHtml}
         <foreignObject x="0" y="0" width="240" height="240"${foStyle}>
           <div xmlns="http://www.w3.org/1999/xhtml" style="width:240px;height:240px;display:flex;align-items:center;justify-content:center;"><tn-avatar style="--avatar-size:240px;width:240px;height:240px;display:block;"
@@ -4375,7 +4376,7 @@
       </svg>`;
     }
     if (Object.hasOwn(motionStates, c.motion)) {
-      return `<svg${cls} viewBox="${esc(viewBox)}" xmlns="http://www.w3.org/2000/svg"${aria}>
+      return `<svg${cls} viewBox="${esc(viewBox)}"${par} xmlns="http://www.w3.org/2000/svg"${aria}>
         ${bgHtml}
         <foreignObject x="0" y="0" width="240" height="240" style="pointer-events:none">
           <div xmlns="http://www.w3.org/1999/xhtml"><tn-avatar style="--avatar-size:240px"
@@ -4403,7 +4404,7 @@
       const hatHtml = renderHatSvg(c.hat, c.species);
       const charInner = `<image href="${pngHref}" x="${pngSpec.x}" y="${pngSpec.y}" width="${pngSpec.width}" height="${pngSpec.height}" preserveAspectRatio="xMidYMid meet"/>${layer("expr", exprHtml)}${rigEyesHtml}`;
       return `
-        <svg${cls} viewBox="${esc(viewBox)}" xmlns="http://www.w3.org/2000/svg"${aria}${rigAttrs}>
+        <svg${cls} viewBox="${esc(viewBox)}"${par} xmlns="http://www.w3.org/2000/svg"${aria}${rigAttrs}>
           ${layer("bg", bgHtml)}
           ${layer("back-acc", backCapeHtml)}
           ${layer("character", charInner)}
@@ -4755,10 +4756,9 @@
             </div>
           </div>
           <div class="avstudio-top-actions">
-            <span class="avstudio-star-pill" title="Sao thưởng đã tích lũy">★ ${stars} sao</span>
             <button type="button" class="fam-btn glass" data-av-action="random">Ngẫu nhiên</button>
             <button type="button" class="fam-btn glass" data-av-action="reset">Đặt lại</button>
-            <button type="button" class="fam-btn yellow" data-av-action="save">Lưu bạn đồng hành</button>
+            <button type="button" class="fam-btn yellow" data-av-action="save">Lưu thay đổi</button>
           </div>
         </header>
 

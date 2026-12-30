@@ -3534,9 +3534,9 @@ button.rp-row-item:focus-visible {
   --m-scale: 1;
   position: relative;
   width: 100%;
-  min-height: 104px;
+  min-height: 162px;
   border-radius: 16px;
-  padding: 12px 11px 11px;
+  padding: 9px 11px 11px;
   border: 1.5px solid #E2E8F0;
   background: linear-gradient(135deg, var(--m-bg-start) 0%, var(--m-bg-mid) 50%, var(--m-bg-end) 100%);
   box-shadow: 0 4px 10px -8px rgba(15, 23, 42, 0.12);
@@ -3685,10 +3685,10 @@ button.rp-row-item:focus-visible {
 
 .rp-medal-float {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 54px;
-  height: 54px;
+  top: 29px;
+  right: 8px;
+  width: 65px;
+  height: 65px;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -3697,41 +3697,45 @@ button.rp-row-item:focus-visible {
 }
 
 .rp-medal-card[data-kind="streak"][data-tier="bronze"] .rp-medal-float {
-  width: 56px;
-  height: 56px;
+  top: 28px;
+  right: 8px;
+  width: 67px;
+  height: 67px;
 }
 
 .rp-medal-card[data-tier="silver"] .rp-medal-float {
-  top: 5px;
-  right: 6px;
-  width: 56px;
-  height: 56px;
+  top: 28px;
+  right: 7px;
+  width: 67px;
+  height: 67px;
 }
 
 .rp-medal-card[data-kind="streak"][data-tier="silver"] .rp-medal-float {
-  width: 58px;
-  height: 58px;
+  top: 27px;
+  right: 7px;
+  width: 70px;
+  height: 70px;
 }
 
 .rp-medal-card[data-tier="gold"] .rp-medal-float {
-  top: 4px;
-  right: 5px;
-  width: 59px;
-  height: 59px;
+  top: 27px;
+  right: 6px;
+  width: 71px;
+  height: 71px;
 }
 
 .rp-medal-card[data-tier="platinum"] .rp-medal-float {
-  top: 3px;
-  right: 4px;
-  width: 62px;
-  height: 62px;
+  top: 26px;
+  right: 5px;
+  width: 74px;
+  height: 74px;
 }
 
 .rp-medal-card[data-tier="diamond"] .rp-medal-float {
-  top: 2px;
-  right: 3px;
-  width: 65px;
-  height: 65px;
+  top: 25px;
+  right: 4px;
+  width: 78px;
+  height: 78px;
 }
 
 .rp-medal-art {
@@ -3805,7 +3809,7 @@ button.rp-row-item:focus-visible {
   align-items: flex-start;
   gap: 4px;
   margin-top: auto;
-  padding-top: 16px;
+  padding-top: 82px;
 }
 
 .rp-medal-done-pill {
@@ -4747,22 +4751,25 @@ button.rp-row-item:focus-visible {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
-  padding: 0;
+  padding: 0 12px;
+  overflow-x: clip;
   background: #FFFDF6;
 }
 
 .rp-pet-cell {
   position: relative;
-  padding: 24px 11px 12px;
+  padding: 18px 12px 12px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .rp-pet-cell::after {
   content: "";
   position: absolute;
-  left: -1px;
-  right: -1px;
+  left: -14px;
+  right: -14px;
   bottom: 0;
   height: 12px;
   background: linear-gradient(180deg, #F1CBA3 0%, #E7BC8E 100%);
@@ -4775,11 +4782,11 @@ button.rp-row-item:focus-visible {
 .rp-pet-cell::before {
   content: "";
   position: absolute;
-  left: -0.25px;
-  right: -0.25px;
+  left: -14px;
+  right: -14px;
   top: 100%;
   height: 8px;
-  background: linear-gradient(180deg, rgba(138, 92, 48, 0.16) 0%, rgba(138, 92, 48, 0) 100%);
+  background: linear-gradient(180deg, #EFE5D5 0%, #FFFDF6 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -4789,9 +4796,10 @@ button.rp-row-item:focus-visible {
   position: relative;
   z-index: 2;
   width: 100%;
+  max-width: none;
   flex: 1;
   margin-bottom: -1px;
-  padding: 5px 5px 10px;
+  padding: 0 0 9px;
   border-radius: 999px 999px 14px 14px;
   border: 2px solid var(--pet-border, #DCE8FA);
   background: #FFFFFF;
@@ -4826,7 +4834,7 @@ button.rp-row-item:focus-visible {
 .rp-pet-active-pill {
   position: absolute;
   top: -7px;
-  right: -4px;
+  right: -6px;
   z-index: 6;
   display: inline-flex;
   align-items: center;
@@ -4851,12 +4859,13 @@ button.rp-row-item:focus-visible {
 .rp-pet-window {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.94;
-  border-radius: 999px 999px 8px 8px;
+  aspect-ratio: 1 / 0.78;
+  border-radius: 999px 999px 0 0;
   overflow: hidden;
   background: var(--pet-bg, #F8FAFC);
 }
 
+.rp-pet-window > svg,
 .rp-pet-window svg,
 .rp-pet-window img,
 .rp-pet-window tn-avatar {
@@ -4865,17 +4874,22 @@ button.rp-row-item:focus-visible {
   display: block;
 }
 
+.rp-pet-window tn-avatar {
+  transform: scale(0.72);
+  transform-origin: 50% 56%;
+}
+
 .rp-pet-body {
   width: 100%;
-  padding: 9px 6px 0;
+  padding: 8px 6px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3.5px;
 }
 
 .rp-pet-name {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   color: #0F172A;
   line-height: 1.25;
@@ -4885,7 +4899,7 @@ button.rp-row-item:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #64748B;
 }
@@ -4958,12 +4972,17 @@ button.rp-row-item:focus-visible {
 @media (max-width: 560px) {
   .rp-pet-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 8px;
   }
   .rp-house-head {
     padding: 14px 14px 13px;
   }
   .rp-pet-cell {
-    padding: 20px 8px 12px;
+    padding: 16px 8px 12px;
+  }
+  .rp-pet-card {
+    width: 100%;
+    max-width: none;
   }
 }
 

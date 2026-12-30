@@ -5373,9 +5373,9 @@ button.fam-ykpi:hover {
 }
 
 .roadmap-scene--space {
-  background: #3E46B8;
-  border-color: #6B74E8;
-  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.32);
+  background: #272A6A;
+  border-color: #5652A4;
+  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.28);
 }
 
 .roadmap-scene--space .roadmap-trail-svg path[stroke-dasharray] {

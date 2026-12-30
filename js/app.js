@@ -74,7 +74,7 @@
             { nav: "role-tab", tab: "overview", label: "Tổng quan", icon: "home" },
             { nav: "thu-vien", label: "Thư viện", icon: "book" },
             { nav: "role-tab", tab: "assignments", label: "Bài tập", icon: "clip" },
-            { nav: "role-tab", tab: "results", label: "Kết quả", icon: "chart" },
+            { nav: "role-tab", tab: "results", label: "Hành trình", icon: "chart" },
             { nav: "role-tab", tab: "achievements", label: "Thành tích", icon: "trophy" }
           ]
         }
