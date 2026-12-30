@@ -1518,6 +1518,10 @@
 
   function closeModal(modalEl) {
     modalEl.hidden = true;
+    if (modalEl === els.previewModal) {
+      modalEl.classList.remove("is-badge-showcase");
+      delete modalEl.dataset.badgeTier;
+    }
   }
 
   function openLocalLesson(cardId) {
@@ -1535,6 +1539,8 @@
   function openResourcePreview(cardId) {
     const found = findCardById(cardId);
     if (!found) return;
+    els.previewModal.classList.remove("is-badge-showcase");
+    delete els.previewModal.dataset.badgeTier;
     els.previewModal.dataset.cardId = cardId;
     const { ch, les, card } = found;
 
@@ -2446,7 +2452,14 @@
       switchView("library", "thu-vien");
       if (typeof query === "string" && mobileWidth.matches) window.scrollTo(0, 0);
     },
-    openModal(kicker, title, bodyHtml, footHtml) {
+    openModal(kicker, title, bodyHtml, footHtml, opts) {
+      const o = opts || {};
+      els.previewModal.classList.toggle("is-badge-showcase", Boolean(o.badgeShowcase));
+      if (o.tierKey) {
+        els.previewModal.dataset.badgeTier = String(o.tierKey);
+      } else {
+        delete els.previewModal.dataset.badgeTier;
+      }
       els.previewKicker.textContent = kicker || "";
       els.previewTitle.textContent = title || "";
       els.previewBody.innerHTML = bodyHtml || "";

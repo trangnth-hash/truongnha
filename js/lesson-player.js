@@ -121,8 +121,19 @@
     keyboard: `<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><rect x="2.2" y="5.5" width="19.6" height="13" rx="3.2" opacity=".42"/><circle cx="6.8" cy="10" r="1.2"/><circle cx="10.3" cy="10" r="1.2"/><circle cx="13.7" cy="10" r="1.2"/><circle cx="17.2" cy="10" r="1.2"/><rect x="7" y="13.3" width="10" height="2.2" rx="1.1"/></svg>`,
     bolt: `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13.6 2.2 4.6 13.4h6.3l-1.3 8.4 9.8-11.6h-6.3l.5-8Z"/></svg>`,
     target: sizeSolar(SOLAR.target, 24) || `<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9.6" opacity=".42"/><circle cx="12" cy="12" r="5" opacity=".48"/><circle cx="12" cy="12" r="2.2"/></svg>`,
-    flameBig: `<svg viewBox="0 0 64 64" width="76" height="76" aria-hidden="true"><defs><linearGradient id="tnpFlameBigG" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#EA580C"/><stop offset="52%" stop-color="#FF9600"/><stop offset="100%" stop-color="#FDE047"/></linearGradient><linearGradient id="tnpFlameCoreG" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#FEFCE8"/></linearGradient></defs><path fill="url(#tnpFlameBigG)" d="M33.5 5.2c.6 6.8-3.4 11.4-6.8 15.2-2.2 2.5-4.1 4.8-4.4 8.2-2-1.4-3.3-3.9-3.6-6.7-4.5 4.4-7 10.4-7 16.3C11.7 49.4 20.8 58.5 32 58.5S52.3 49.4 52.3 38.2c0-9-4.8-16.3-10.1-21.9-2-2-4.2-4.8-5.1-7.8-.3-1.1-1.4-2.5-3.6-3.3z"/><path fill="url(#tnpFlameCoreG)" d="M32 53.8c-5.4 0-9.6-4.2-9.6-9.6 0-3.7 2-6.8 4.5-9.3.8 2.5 2.5 4.5 4.8 5.1-.3-2.8.8-5.9 2.8-8.2 3.4 3.1 7.1 7.3 7.1 12.4 0 5.4-4.2 9.6-9.6 9.6z"/></svg>`
+    flameBig: `<svg viewBox="0 0 64 64" width="76" height="76" aria-hidden="true"><defs><linearGradient id="tnpFlameBigG" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#EA580C"/><stop offset="52%" stop-color="#FF9600"/><stop offset="100%" stop-color="#FDE047"/></linearGradient><linearGradient id="tnpFlameCoreG" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#FEFCE8"/></linearGradient></defs><path fill="url(#tnpFlameBigG)" d="M33.5 5.2c.6 6.8-3.4 11.4-6.8 15.2-2.2 2.5-4.1 4.8-4.4 8.2-2-1.4-3.3-3.9-3.6-6.7-4.5 4.4-7 10.4-7 16.3C11.7 49.4 20.8 58.5 32 58.5S52.3 49.4 52.3 38.2c0-9-4.8-16.3-10.1-21.9-2-2-4.2-4.8-5.1-7.8-.3-1.1-1.4-2.5-3.6-3.3z"/><path fill="url(#tnpFlameCoreG)" d="M32 53.8c-5.4 0-9.6-4.2-9.6-9.6 0-3.7 2-6.8 4.5-9.3.8 2.5 2.5 4.5 4.8 5.1-.3-2.8.8-5.9 2.8-8.2 3.4 3.1 7.1 7.3 7.1 12.4 0 5.4-4.2 9.6-9.6 9.6z"/></svg>`,
+    comboBolt: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="tnpBoltG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient></defs><path fill="url(#tnpBoltG)" stroke="#B45309" stroke-width="0.9" stroke-linejoin="round" d="M13.4 2.2 4.8 13.4h5.9l-1.1 8.4 9.6-11.8h-6.1l.3-7.8Z"/></svg>`,
+    comboBoltBig: `<svg viewBox="0 0 64 64" width="76" height="76" aria-hidden="true"><defs><linearGradient id="tnpBoltBigG" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#FEF08A"/><stop offset="48%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#4F46E5"/></linearGradient></defs><path fill="url(#tnpBoltBigG)" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" d="M36.5 5 13 35.5h15.6L25 59l26-31.5H35.5L36.5 5Z"/><path fill="#FFFFFF" d="M49 11l1.8 4.6L55.5 17l-4.7 1.4L49 23l-1.8-4.6L42.5 17l4.7-1.4L49 11Z"/><path fill="#FDE047" d="M14 44l1.3 3.4 3.4 1.1-3.4 1.1L14 53l-1.3-3.4-3.4-1.1 3.4-1.1L14 44Z"/></svg>`
   };
+
+  const COMBO_MILESTONES = [
+    { count: 3, bonus: 1, praise: "Tuyệt đỉnh! Đúng liên tiếp 3 câu (+1 sao thưởng)!", sub: "Giữ vững phong độ em nhé!" },
+    { count: 5, bonus: 2, praise: "Xuất sắc quá! Đúng liên tiếp 5 câu (+2 sao thưởng)!", sub: "Tốc độ ấn tượng lắm luôn!" },
+    { count: 10, bonus: 3, praise: "Siêu đẳng! Đúng liên tiếp 10 câu (+3 sao thưởng)!", sub: "Em đang bất bại rồi đấy!" }
+  ];
+  function getComboMilestone(count) {
+    return COMBO_MILESTONES.find((m) => m.count === count) || null;
+  }
 
   const MATCH_PALETTE = ["#2563EB", "#7C3AED", "#EA580C", "#059669", "#DB2777", "#0891B2"];
 
@@ -883,6 +894,7 @@
       xeMeta: { hasCheck: false, done: false, hasRead: false },
       streak: 0,
       bestStreak: 0,
+      bonusStars: 0,
       hints: [],
       hintIdx: 0,
       hintSlideSid: "",
@@ -1376,11 +1388,11 @@
       }
     }
 
-    function showDeckStreakFx(count) {
+    function showDeckStreakFx(count, bonusAwarded) {
       if (!dstreakFx || !isInteractive) return;
       hideDeckStreakFx();
       const sparks = [
-        [-170, -110, "-28deg", "#FF9600", "is-pill", "0.02s"],
+        [-170, -110, "-28deg", "#4F46E5", "is-pill", "0.02s"],
         [168, -104, "32deg", "#FACC15", "is-dot", "0.05s"],
         [-195, 16, "48deg", "#22C55E", "is-pill", "0.04s"],
         [192, 18, "-42deg", "#38BDF8", "is-pill", "0.07s"],
@@ -1389,24 +1401,29 @@
         [-84, -148, "18deg", "#38BDF8", "is-dot", "0.01s"],
         [88, -144, "-22deg", "#22C55E", "is-pill", "0.06s"],
         [-92, 146, "-40deg", "#FACC15", "is-pill", "0.05s"],
-        [90, 142, "36deg", "#FF9600", "is-dot", "0.08s"],
+        [90, 142, "36deg", "#4F46E5", "is-dot", "0.08s"],
         [-228, -52, "-16deg", "#FB7185", "is-dot", "0.09s"],
         [226, -48, "20deg", "#A855F7", "is-dot", "0.04s"],
-        [0, -162, "12deg", "#FF9600", "is-pill", "0.03s"],
+        [0, -162, "12deg", "#F59E0B", "is-pill", "0.03s"],
         [0, 158, "-14deg", "#22C55E", "is-dot", "0.07s"]
       ]
         .map(([dx, dy, rot, col, shape, delay]) =>
           `<span class="tnp-sf-spark ${shape}" style="--dx:${dx}px;--dy:${dy}px;--rot:${rot};--col:${col};--delay:${delay}"></span>`
         )
         .join("");
-      const subText = count >= 6 ? "Siêu đẳng! Em đang bất bại!" : "Tuyệt đỉnh! Giữ vững phong độ nhé!";
+      const ms = getComboMilestone(count);
+      const subText = (ms && ms.sub) || (count >= 6 ? "Siêu đẳng! Em đang bất bại!" : "Tuyệt đỉnh! Giữ vững phong độ nhé!");
+      const bonusHtml = bonusAwarded
+        ? `<div class="tnp-sf-bonus">${TB_ICONS.starFill}<span>+${bonusAwarded} sao thưởng</span></div>`
+        : "";
       dstreakFx.innerHTML = `
         <div class="tnp-sf-ring" aria-hidden="true"></div>
         <div class="tnp-sf-confetti" aria-hidden="true">${sparks}</div>
         <div class="tnp-sf-card" role="status">
-          <div class="tnp-sf-emblem">${TB_ICONS.flameBig}<span class="tnp-sf-num">${count}</span></div>
-          <div class="tnp-sf-title">Chuỗi ${count} câu liên tiếp!</div>
+          <div class="tnp-sf-emblem">${TB_ICONS.comboBoltBig}<span class="tnp-sf-num">${count}</span></div>
+          <div class="tnp-sf-title">Đúng liên tiếp ${count} câu!</div>
           <div class="tnp-sf-sub">${subText}</div>
+          ${bonusHtml}
           <div class="tnp-sf-dots" aria-hidden="true">
             <span class="tnp-sf-dot">${TB_ICONS.check}</span>
             <span class="tnp-sf-dot">${TB_ICONS.check}</span>
@@ -1783,6 +1800,7 @@
       st.xeMeta = { hasCheck: false, done: false, hasRead: false };
       st.streak = 0;
       st.bestStreak = 0;
+      st.bonusStars = 0;
       st.practiceResult = null;
       st.hintsUsedCount = 0;
       st.hintIdx = 0;
@@ -1915,7 +1933,11 @@
               </div>
             </div>
           </div>
-          ${st.bestStreak >= 2 ? `<div class="tnp-res-streak-chip">${TB_ICONS.flame}<span>Chuỗi đúng cao nhất: <strong>${st.bestStreak} câu</strong></span></div>` : ""}
+          ${(st.bestStreak >= 2 || st.bonusStars > 0) ? `
+            <div class="tnp-res-combo-row">
+              ${st.bestStreak >= 2 ? `<div class="tnp-res-streak-chip">${TB_ICONS.comboBolt}<span>Đúng liên tiếp cao nhất: <strong>${st.bestStreak} câu</strong></span></div>` : ""}
+              ${st.bonusStars > 0 ? `<div class="tnp-res-bonus-chip">${TB_ICONS.starFill}<span>Thưởng đúng liên tiếp: <strong>+${st.bonusStars} sao</strong></span></div>` : ""}
+            </div>` : ""}
         </section>`;
       const endAv = deckEndEl.querySelector("#tnp-deck-end-av");
       if (endAv) {
@@ -2609,7 +2631,9 @@
             void dscorePill.offsetWidth;
             dscorePill.classList.add("is-pop");
           }
-          if (st.streak >= 3) {
+          const ms = getComboMilestone(st.streak);
+          if (ms) {
+            st.bonusStars = (st.bonusStars || 0) + ms.bonus;
             if (st.soundOn) playTone("streak", st.streak);
             triggerCorrectFx(body.querySelector(".tnp-deck-full") || body, {
               companionEl: dcompAside,
@@ -2617,8 +2641,8 @@
               streak: st.streak,
               compact: true
             });
-            showDeckStreakFx(st.streak);
-            setDeckCompanion("celebrating", `Đỉnh quá! Chuỗi ${st.streak} câu đúng liên tiếp!`, "is-ok", false);
+            showDeckStreakFx(st.streak, ms.bonus);
+            setDeckCompanion("celebrating", ms.praise, "is-ok", false);
           } else {
             if (st.soundOn) playTone("ok", st.streak);
             triggerCorrectFx(body.querySelector(".tnp-deck-full") || body, {
@@ -2627,7 +2651,7 @@
               streak: st.streak,
               compact: false
             });
-            setDeckCompanion(st.streak >= 2 ? "clap" : "excited", "Chính xác! Giỏi lắm!", "is-ok", false);
+            setDeckCompanion(st.streak >= 2 ? "clap" : "excited", st.streak >= 2 ? "Đúng liên tiếp! Tuyệt vời!" : "Chính xác! Giỏi lắm!", "is-ok", false);
           }
         } else {
           st.deckWrongStreak = (st.deckWrongStreak || 0) + 1;
@@ -2865,7 +2889,7 @@
 
     function mountDeckStage() {
       actions.innerHTML = `
-        ${isInteractive ? `<span class="tnp-streak-pill" id="tnp-dstreak-pill" title="Chuỗi câu trả lời đúng liên tiếp" hidden>${TB_ICONS.flame}<b id="tnp-dstreak-num">0</b></span>` : ""}
+        ${isInteractive ? `<span class="tnp-streak-pill" id="tnp-dstreak-pill" title="Đúng liên tiếp trong bài" hidden>${TB_ICONS.comboBolt}<span class="tnp-streak-lbl">Đúng liên tiếp</span><b id="tnp-dstreak-num">0</b></span>` : ""}
         <span class="tnp-dscore-pill" id="tnp-dscore-pill" hidden></span>
         <button type="button" class="tnp-ic-btn is-active" id="tnp-dpet-btn" aria-label="Ẩn/hiện bạn đồng hành" title="Ẩn/hiện bạn đồng hành" aria-pressed="true">${TB_ICONS.companion}</button>`;
 
@@ -3630,6 +3654,7 @@
       streak: 0,
       wrongStreak: 0,
       bestStreak: 0,
+      bonusStars: 0,
       startedAt: 0,
       scale: 1,
       soundOn: true,
@@ -3809,11 +3834,11 @@
       }
     }
 
-    function triggerStreakCelebration(count) {
+    function triggerStreakCelebration(count, bonusAwarded) {
       if (!streakFx) return;
       hideStreakFx();
       const sparks = [
-        [-170, -110, "-28deg", "#FF9600", "is-pill", "0.02s"],
+        [-170, -110, "-28deg", "#4F46E5", "is-pill", "0.02s"],
         [168, -104, "32deg", "#FACC15", "is-dot", "0.05s"],
         [-195, 16, "48deg", "#22C55E", "is-pill", "0.04s"],
         [192, 18, "-42deg", "#38BDF8", "is-pill", "0.07s"],
@@ -3822,10 +3847,10 @@
         [-84, -148, "18deg", "#38BDF8", "is-dot", "0.01s"],
         [88, -144, "-22deg", "#22C55E", "is-pill", "0.06s"],
         [-92, 146, "-40deg", "#FACC15", "is-pill", "0.05s"],
-        [90, 142, "36deg", "#FF9600", "is-dot", "0.08s"],
+        [90, 142, "36deg", "#4F46E5", "is-dot", "0.08s"],
         [-228, -52, "-16deg", "#FB7185", "is-dot", "0.09s"],
         [226, -48, "20deg", "#A855F7", "is-dot", "0.04s"],
-        [0, -162, "12deg", "#FF9600", "is-pill", "0.03s"],
+        [0, -162, "12deg", "#F59E0B", "is-pill", "0.03s"],
         [0, 158, "-14deg", "#22C55E", "is-dot", "0.07s"]
       ]
         .map(
@@ -3833,14 +3858,19 @@
             `<span class="tnp-sf-spark ${shape}" style="--dx:${dx}px;--dy:${dy}px;--rot:${rot};--col:${col};--delay:${delay}"></span>`
         )
         .join("");
-      const subText = count >= 6 ? "Siêu đẳng! Em đang bất bại!" : "Tuyệt đỉnh! Giữ vững phong độ nhé!";
+      const ms = getComboMilestone(count);
+      const subText = (ms && ms.sub) || (count >= 6 ? "Siêu đẳng! Em đang bất bại!" : "Tuyệt đỉnh! Giữ vững phong độ nhé!");
+      const bonusHtml = bonusAwarded
+        ? `<div class="tnp-sf-bonus">${TB_ICONS.starFill}<span>+${bonusAwarded} sao thưởng</span></div>`
+        : "";
       streakFx.innerHTML = `
         <div class="tnp-sf-ring" aria-hidden="true"></div>
         <div class="tnp-sf-confetti" aria-hidden="true">${sparks}</div>
         <div class="tnp-sf-card" role="status">
-          <div class="tnp-sf-emblem">${TB_ICONS.flameBig}<span class="tnp-sf-num">${count}</span></div>
-          <div class="tnp-sf-title">Chuỗi ${count} câu liên tiếp!</div>
+          <div class="tnp-sf-emblem">${TB_ICONS.comboBoltBig}<span class="tnp-sf-num">${count}</span></div>
+          <div class="tnp-sf-title">Đúng liên tiếp ${count} câu!</div>
           <div class="tnp-sf-sub">${subText}</div>
+          ${bonusHtml}
           <div class="tnp-sf-dots" aria-hidden="true">
             <span class="tnp-sf-dot">${TB_ICONS.check}</span>
             <span class="tnp-sf-dot">${TB_ICONS.check}</span>
@@ -4008,7 +4038,7 @@
 
       if (actions) {
         actions.innerHTML = `
-          <span class="tnp-streak-pill" id="tnp-streak-pill" hidden title="Chuỗi trả lời đúng liên tiếp">${TB_ICONS.flame}<b id="tnp-streak-num">0</b></span>
+          <span class="tnp-streak-pill" id="tnp-streak-pill" hidden title="Đúng liên tiếp trong bài">${TB_ICONS.comboBolt}<span class="tnp-streak-lbl">Đúng liên tiếp</span><b id="tnp-streak-num">0</b></span>
           <button type="button" class="tnp-qnav-btn" id="tnp-qnav-btn" aria-label="Danh sách câu hỏi" title="Danh sách câu hỏi"><span class="tnp-qnav-ic">${TB_ICONS.grid}</span><span id="tnp-qnav-txt"></span></button>
           <div class="tnp-zoom-pill" aria-label="Cỡ chữ">
             <button type="button" id="tnp-zout" aria-label="Thu nhỏ" title="Thu nhỏ">${TB_ICONS.zoomOut}</button>
@@ -4373,7 +4403,9 @@
             st.wrongStreak = 0;
             if (st.streak > st.bestStreak) st.bestStreak = st.streak;
             updateStreak(true);
-            if (st.streak >= 3 && st.streak % 3 === 0) {
+            const ms = getComboMilestone(st.streak);
+            if (ms) {
+              st.bonusStars = (st.bonusStars || 0) + ms.bonus;
               if (st.soundOn) playTone("streak", st.streak);
               triggerCorrectFx(host, {
                 companionEl: petFloat,
@@ -4381,8 +4413,8 @@
                 streak: st.streak,
                 compact: true
               });
-              triggerStreakCelebration(st.streak);
-              setCompanionMood("celebrating", `Chuỗi ${st.streak} câu liên tiếp! Quá đỉnh!`, "is-ok", false);
+              triggerStreakCelebration(st.streak, ms.bonus);
+              setCompanionMood("celebrating", ms.praise, "is-ok", false);
             } else {
               if (st.soundOn) playTone("ok", st.streak);
               triggerCorrectFx(host, {
@@ -4547,7 +4579,11 @@
               </div>
             </div>
           </div>
-          ${st.bestStreak >= 2 ? `<div class="tnp-res-streak-chip">${TB_ICONS.flame}<span>Chuỗi đúng cao nhất: <strong>${st.bestStreak} câu</strong></span></div>` : ""}
+          ${(st.bestStreak >= 2 || st.bonusStars > 0) ? `
+            <div class="tnp-res-combo-row">
+              ${st.bestStreak >= 2 ? `<div class="tnp-res-streak-chip">${TB_ICONS.comboBolt}<span>Đúng liên tiếp cao nhất: <strong>${st.bestStreak} câu</strong></span></div>` : ""}
+              ${st.bonusStars > 0 ? `<div class="tnp-res-bonus-chip">${TB_ICONS.starFill}<span>Thưởng đúng liên tiếp: <strong>+${st.bonusStars} sao</strong></span></div>` : ""}
+            </div>` : ""}
         </section>`;
       const resAv = mainHost.querySelector("#tnp-result-avatar");
       if (resAv) {
@@ -4609,6 +4645,7 @@
         st.streak = 0;
         st.wrongStreak = 0;
         st.bestStreak = 0;
+        st.bonusStars = 0;
         st.startedAt = Date.now();
         updateStreak(false);
         st.screen = "quiz";

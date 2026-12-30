@@ -306,31 +306,34 @@
         leaderboardScopes: ["Cả sách", "Chương 01", "Chương 02"],
         leaderboardByBook: {
           "Toán Lớp 1": [
-            { rank: 1, avatar: "1", name: "1 T.", group: "Lớp khác", stars: 46, isMe: false },
-            { rank: 2, avatar: "1", name: "[TEST] CN Học sinh 1", group: "Em", stars: 35, isMe: true }
+            { rank: 1, avatar: "1", species: "panda", name: "Minh T.", group: "Lớp khác", stars: 46, isMe: false },
+            { rank: 2, avatar: "1", species: "fox", name: "[TEST] CN Học sinh 1", group: "Em", stars: 35, isMe: true },
+            { rank: 3, avatar: "H", species: "corgi", name: "Hà M.", group: "Lớp khác", stars: 24, isMe: false }
           ],
           "Toán Lớp 2": [
-            { rank: 1, avatar: "M", name: "Minh A.", group: "Lớp khác", stars: 52, isMe: false },
-            { rank: 2, avatar: "1", name: "[TEST] CN Học sinh 1", group: "Em", stars: 28, isMe: true },
-            { rank: 3, avatar: "K", name: "Khánh H.", group: "Lớp khác", stars: 19, isMe: false }
+            { rank: 1, avatar: "M", species: "bunny", name: "Minh A.", group: "Lớp khác", stars: 52, isMe: false },
+            { rank: 2, avatar: "1", species: "fox", name: "[TEST] CN Học sinh 1", group: "Em", stars: 28, isMe: true },
+            { rank: 3, avatar: "K", species: "capybara", name: "Khánh H.", group: "Lớp khác", stars: 19, isMe: false }
           ],
           "Đạo đức Lớp 1": [
-            { rank: 1, avatar: "1", name: "[TEST] CN Học sinh 1", group: "Em", stars: 12, isMe: true },
-            { rank: 2, avatar: "L", name: "Linh P.", group: "Lớp khác", stars: 9, isMe: false }
+            { rank: 1, avatar: "1", species: "fox", name: "[TEST] CN Học sinh 1", group: "Em", stars: 12, isMe: true },
+            { rank: 2, avatar: "L", species: "owl", name: "Linh P.", group: "Lớp khác", stars: 9, isMe: false },
+            { rank: 3, avatar: "A", species: "cat", name: "An N.", group: "Lớp khác", stars: 6, isMe: false }
           ]
         },
         starBadges: [
-          { icon: "10 ★", name: "Khởi động", tier: "Đồng", unlocked: true, asset: "star-1-khoi-dong.svg" },
-          { icon: "100 ★", name: "Trăm sao", tier: "Bạc", unlocked: false, asset: "star-2-tram-sao.svg" },
-          { icon: "500 ★", name: "Năm trăm sao", tier: "Vàng", unlocked: false, asset: "star-3-nam-tram-sao.svg" },
-          { icon: "1.000 ★", name: "Nghìn sao", tier: "Bạch kim", unlocked: false, asset: "star-4-nghin-sao.svg" },
-          { icon: "2.000 ★", name: "Siêu sao", tier: "Kim cương", unlocked: false, asset: "star-5-sieu-sao.svg" }
+          { icon: "10 ★", name: "Khởi động", tier: "Đồng", unlocked: true, asset: "star-1-khoi-dong.png" },
+          { icon: "100 ★", name: "Trăm sao", tier: "Bạc", unlocked: false, asset: "star-2-tram-sao.png" },
+          { icon: "500 ★", name: "Năm trăm sao", tier: "Vàng", unlocked: false, asset: "star-3-nam-tram-sao.png" },
+          { icon: "1.000 ★", name: "Nghìn sao", tier: "Bạch kim", unlocked: false, asset: "star-4-nghin-sao.png" },
+          { icon: "2.000 ★", name: "Siêu sao", tier: "Kim cương", unlocked: false, asset: "star-5-sieu-sao.png" }
         ],
         streakBadges: [
-          { icon: "3 ngày", name: "Ba ngày liền", tier: "Đồng", unlocked: true, asset: "streak-1-ba-ngay.svg" },
-          { icon: "7 ngày", name: "Một tuần chăm chỉ", tier: "Bạc", unlocked: false, asset: "streak-2-mot-tuan.svg" },
-          { icon: "30 ngày", name: "Một tháng bền bỉ", tier: "Vàng", unlocked: false, asset: "streak-3-mot-thang.svg" },
-          { icon: "100 ngày", name: "Trăm ngày kiên trì", tier: "Kim cương", unlocked: false, asset: "streak-4-tram-ngay.svg" }
+          { icon: "3 ngày", name: "Ba ngày liền", tier: "Đồng", unlocked: true, asset: "streak-1-ba-ngay.png" },
+          { icon: "7 ngày", name: "Một tuần chăm chỉ", tier: "Bạc", unlocked: false, asset: "streak-2-mot-tuan.png" },
+          { icon: "14 ngày", name: "Hai tuần vững vàng", tier: "Vàng", unlocked: false, asset: "streak-3-hai-tuan.png" },
+          { icon: "30 ngày", name: "Một tháng bền bỉ", tier: "Bạch kim", unlocked: false, asset: "streak-4-mot-thang.png" },
+          { icon: "100 ngày", name: "Trăm ngày kiên trì", tier: "Kim cương", unlocked: false, asset: "streak-5-tram-ngay.png" }
         ],
         companions: [
           { id: "cao-cam", name: "Cáo Cam", species: "fox", bg: "forest", color: "#FED7AA", unlockedCount: 2, active: true },

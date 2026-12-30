@@ -242,10 +242,10 @@
     }
   }
 
-  function openInfoModal(kicker, title, bodyHtml, footHtml) {
+  function openInfoModal(kicker, title, bodyHtml, footHtml, opts) {
     const api = appApi();
     if (api && typeof api.openModal === "function") {
-      api.openModal(kicker, title, bodyHtml, footHtml);
+      api.openModal(kicker, title, bodyHtml, footHtml, opts);
     }
   }
 
@@ -343,6 +343,18 @@
       return window.TruongNhaAvatar.getConfig(child);
     }
     return child.defaultAvatar;
+  }
+
+  function getActiveStudentCompanion() {
+    const companions = (DATA.student && DATA.student.achievements && DATA.student.achievements.companions) || [];
+    const cfg = getStudentAvatarConfig();
+    const sp = cfg && cfg.species ? cfg.species : "";
+    const bySpecies = sp ? companions.find((c) => c.species === sp) : null;
+    if (bySpecies) {
+      ui.studentCompanionId = bySpecies.id;
+      return bySpecies;
+    }
+    return companions.find((c) => c.id === ui.studentCompanionId) || companions[0] || { id: "cao-cam", name: "Cáo Cam", species: "fox", bg: "sunshine" };
   }
 
   function renderStudentAvatarHtml(mode) {
@@ -573,7 +585,7 @@
   function renderStudentOverview() {
     const st = DATA.student;
     const p = st.profile;
-    const companion = st.achievements.companions.find((c) => c.id === ui.studentCompanionId) || st.achievements.companions[0];
+    const companion = getActiveStudentCompanion();
     const visibleTasks = ui.studentShowAllTasks ? st.todayTasks : st.todayTasks.slice(0, 3);
 
     const tasksHtml = visibleTasks
@@ -961,7 +973,7 @@
   function renderStudentResults() {
     const st = DATA.student;
     const r = st.results;
-    const companion = st.achievements.companions.find((c) => c.id === ui.studentCompanionId) || st.achievements.companions[0];
+    const companion = getActiveStudentCompanion();
     const activeGoal = r.goalSubjects.find((g) => g.id === ui.studentGoalSubj) || r.goalSubjects[0];
     const selIdx = Math.max(0, Math.min(r.weeks.length - 1, ui.studentWeekIdx));
     const selWeek = r.weeks[selIdx] || r.weeks[r.weeks.length - 1];
@@ -1827,17 +1839,56 @@
     `;
   }
 
-  const RP_CROWN_SVG = `<svg class="rp-podium-crown" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-    <path d="M3 16 1 5l7 5 6-8 6 8 7-5-2 11H3Z" fill="#FACC15" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle cx="14" cy="3" r="1.8" fill="#EF4444"/>
-    <circle cx="2" cy="5" r="1.4" fill="#3B82F6"/>
-    <circle cx="26" cy="5" r="1.4" fill="#3B82F6"/>
-  </svg>`;
+  const RP_PODIUM_STAGE_FILES = {
+    1: "stage-gold.png?v=3d1",
+    2: "stage-lavender.png?v=3d1",
+    3: "stage-bronze.png?v=3d1"
+  };
+
+  function renderPodiumCrownHtml(rk) {
+    const rankNum = rk === 1 ? 1 : rk === 2 ? 2 : 3;
+    return `
+      <div class="rp-podium-crown is-r${rankNum}" aria-hidden="true">
+        <img class="rp-podium-crown-img" src="./assets/podium/crown-${rankNum}.png?v=3d2" alt="" loading="lazy" decoding="async" />
+      </div>
+    `;
+  }
+
+  const RP_PODIUM_STAR_ICON = `<img class="rp-podium-star-img" src="./assets/illustrations/result-star-gold.png?v=1" alt="" aria-hidden="true" loading="lazy" decoding="async" />`;
+
+  function renderPodiumAvatarHtml(row, rk, stuCfg) {
+    const sp = row.isMe && stuCfg && stuCfg.species
+      ? stuCfg.species
+      : (row.species || (rk === 1 ? "panda" : rk === 2 ? "bunny" : "corgi"));
+    const animMotion = rk === 1 ? "happy" : "idle";
+    const av = window.TruongNhaAvatar;
+    if (av && typeof av.renderAvatarSvg === "function") {
+      const cfg = row.isMe && stuCfg
+        ? { ...stuCfg, species: sp, motion: animMotion }
+        : {
+            species: sp,
+            color: "default",
+            outfit: "none",
+            hat: "none",
+            scarf: "none",
+            headphones: "none",
+            glasses: "none",
+            bag: "none",
+            shoes: "none",
+            motion: animMotion
+          };
+      return av.renderAvatarSvg(cfg, {
+        className: "rp-podium-mascot",
+        transparentBg: true
+      });
+    }
+    return `<img class="rp-podium-mascot" src="./assets/avatar-3d/posters/${esc(sp)}.png?v=3d45" alt="" loading="lazy" decoding="async" />`;
+  }
 
   function renderBadgeMedalArt(badge, state) {
     const mode = state === "unlocked" || state === "next" || state === "preview" ? state : "locked";
-    const assetName = (badge && badge.asset) || "star-1-khoi-dong.svg";
-    const src = `./assets/badges/${esc(assetName)}?v=badge1`;
+    const assetName = (badge && badge.asset) || "star-1-khoi-dong.png";
+    const src = `./assets/badges/${esc(assetName)}?v=badge8`;
     const glowHtml = mode === "unlocked" || mode === "preview"
       ? `<span class="rp-medal-glow" aria-hidden="true"></span>`
       : "";
@@ -1853,13 +1904,20 @@
     const a = DATA.student.achievements;
     const st = DATA.student.profile;
     const rows = a.leaderboardByBook[ui.studentLbBook] || a.leaderboardByBook["Toán Lớp 1"];
-    const activeCompanion = a.companions.find((c) => c.id === ui.studentCompanionId) || a.companions[0];
+    const activeCompanion = getActiveStudentCompanion();
     const nextPct = Math.min(100, Math.max(0, Math.round((a.nextBadge.current / Math.max(1, a.nextBadge.target)) * 100)));
-    const unlockedCount = a.starBadges.filter((b) => b.unlocked).length + a.streakBadges.filter((b) => b.unlocked).length;
-    const totalBadgeCount = a.starBadges.length + a.streakBadges.length;
+    const unlockedStarCount = a.starBadges.filter((b) => b.unlocked).length;
+    const totalStarCount = a.starBadges.length;
+    const unlockedStreakCount = a.streakBadges.filter((b) => b.unlocked).length;
+    const totalStreakCount = a.streakBadges.length;
+    const unlockedCount = unlockedStarCount + unlockedStreakCount;
+    const totalBadgeCount = totalStarCount + totalStreakCount;
+    const badgePct = Math.round((unlockedCount / Math.max(1, totalBadgeCount)) * 100);
+    const longestStreak = st.longestStreak || st.streak;
 
-    /* 3-slot visual podium: Rank 2 (left), Rank 1 (center), Rank 3 (right) */
+    /* 3-slot visual 3D podium: Rank 2 (left), Rank 1 (center), Rank 3 (right) */
     const podiumOrder = [2, 1, 3];
+    const stuCfgForLb = getStudentAvatarConfig();
     const podiumSlotsHtml = podiumOrder
       .map((rk) => {
         const row = rows.find((r) => r.rank === rk) || null;
@@ -1867,47 +1925,52 @@
           return `
             <div class="rp-podium-slot rank-${rk} is-empty">
               <div class="rp-podium-av-wrap">
-                <div class="rp-podium-av" aria-hidden="true">?</div>
+                <div class="rp-podium-av"><div class="rp-podium-av-in" aria-hidden="true">?</div></div>
               </div>
-              <div class="rp-podium-name">Đang chờ</div>
-              <span class="rp-podium-star">— ★</span>
               <div class="rp-podium-pedestal">
-                <span class="rp-podium-deck" aria-hidden="true"></span>
-                <div class="rp-podium-front"><span class="rp-podium-rank-num">${rk}</span></div>
+                <img class="rp-podium-stage-img" src="./assets/podium/stage-empty.png?v=3d1" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                <div class="rp-podium-front">
+                  <span class="rp-podium-rank-lbl">Hạng ${rk}</span>
+                  <span class="rp-podium-score"><span class="rp-podium-score-num">—</span></span>
+                </div>
+                <div class="rp-podium-nameplate is-empty">
+                  <span class="rp-podium-nameplate-txt">Đang chờ</span>
+                </div>
               </div>
             </div>
           `;
         }
-        const displayName = row.isMe && !ui.studentLbPublic ? "Chỉ mình em thấy" : row.name;
-        const avatarInner = row.isMe ? renderStudentAvatarHtml("mini") : esc(row.avatar);
+        const displayName = row.isMe ? "Em" : row.name;
+        const shortName = row.isMe ? "Em" : row.name;
+        const stageFile = RP_PODIUM_STAGE_FILES[rk] || "stage-empty.png?v=3d1";
+        const r1Effects = rk === 1
+          ? `<span class="rp-podium-halo" aria-hidden="true"></span><svg class="rp-podium-sparkle" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3-7.3-2.2 7.3-2.2L12 1.5Z" fill="#FFF9C4"/></svg><svg class="rp-podium-sparkle is-left" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 1.5l2.2 7.3 7.3 2.2-7.3 2.2L12 20.5l-2.2-7.3-7.3-2.2 7.3-2.2L12 1.5Z" fill="#FEF08A"/></svg>`
+          : "";
         return `
           <div class="rp-podium-slot rank-${rk} ${row.isMe ? "is-me" : ""}">
             <div class="rp-podium-av-wrap">
-              ${rk === 1 ? RP_CROWN_SVG : ""}
-              <div class="rp-podium-av">${avatarInner}</div>
+              ${r1Effects}
+              ${renderPodiumCrownHtml(rk)}
+              <div class="rp-podium-av">
+                <div class="rp-podium-av-in">
+                  ${renderPodiumAvatarHtml(row, rk, stuCfgForLb)}
+                </div>
+              </div>
             </div>
-            <div class="rp-podium-name" title="${esc(displayName)}">${esc(displayName)}</div>
-            <span class="rp-podium-star">★ ${row.stars}</span>
             <div class="rp-podium-pedestal">
-              <span class="rp-podium-deck" aria-hidden="true"></span>
+              <img class="rp-podium-stage-img" src="./assets/podium/${stageFile}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
               <div class="rp-podium-front">
-                <span class="rp-podium-rank-num">${rk}</span>
-                ${row.isMe ? `<span class="rp-podium-me-tag">Em</span>` : ""}
+                <span class="rp-podium-rank-lbl">Hạng ${rk}</span>
+                <span class="rp-podium-score">${RP_PODIUM_STAR_ICON}<span class="rp-podium-score-num">${Number(row.stars).toLocaleString("vi-VN")}</span><span class="rp-podium-score-unit">sao</span></span>
+              </div>
+              <div class="rp-podium-nameplate ${row.isMe ? "is-me" : ""}" title="${esc(displayName)}">
+                <span class="rp-podium-nameplate-txt">${esc(shortName)}</span>
               </div>
             </div>
           </div>
         `;
       })
       .join("");
-
-    const meRow = rows.find((r) => r.isMe);
-    const topRow = rows[0];
-    const podiumNudgeHtml =
-      meRow && topRow
-        ? meRow.rank === 1
-          ? `<div class="rp-podium-nudge is-top"><span class="rp-badge ok">Hạng 1</span><span>Tuyệt vời! Em đang dẫn đầu bảng <strong>${esc(ui.studentLbBook)}</strong> với ${meRow.stars} sao.</span></div>`
-          : `<div class="rp-podium-nudge"><span class="rp-badge blue">Hạng ${meRow.rank}</span><span>Chỉ còn <strong>${topRow.stars - meRow.stars + 1} sao nữa</strong> để vượt lên Hạng 1 bảng ${esc(ui.studentLbBook)}!</span></div>`
-        : "";
 
     const renderShelfHtml = (badges, kind, currentVal, targetVals) => {
       let nextMarked = false;
@@ -1920,21 +1983,15 @@
           const progPct = Math.min(100, Math.round((currentVal / targetN) * 100));
           const badgeState = isUnlocked ? "unlocked" : isNext ? "next" : "locked";
           const stateCls = `is-${badgeState}`;
-          const statusHtml = isUnlocked
-            ? `<span class="rp-medal-status">✓ Đã đạt</span>`
-            : isNext
-              ? `<span class="rp-medal-status">Sắp đạt!</span>`
-              : "";
-          const lockCornerHtml = !isUnlocked
-            ? `<span class="rp-medal-lock" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M5.8 8.2V6.3a3.2 3.2 0 0 1 6.4 0v1.9M4.6 8.2h8.8a1.2 1.2 0 0 1 1.2 1.2v4.6a1.2 1.2 0 0 1-1.2 1.2H4.6a1.2 1.2 0 0 1-1.2-1.2V9.4a1.2 1.2 0 0 1 1.2-1.2Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
-            : "";
           const nextBarHtml = isNext
             ? `<div class="rp-medal-mini-prog"><div class="rp-medal-mini-bar"><span style="width:${progPct}%"></span></div><span class="rp-medal-mini-lbl">${currentVal}/${targetN}</span></div>`
-            : `<div class="rp-medal-tier">${esc(b.tier)} · ${esc(b.icon)}</div>`;
+            : `<div class="rp-medal-tier">${esc(b.icon)}</div>`;
+          const lockBadgeHtml = badgeState === "locked"
+            ? `<span class="rp-medal-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>`
+            : "";
           return `
             <button type="button" class="rp-medal-card ${stateCls}" data-rp-badge-preview="${kind}:${idx}" aria-label="${esc(b.name)} (${esc(b.tier)})">
-              ${lockCornerHtml}
-              ${statusHtml}
+              ${lockBadgeHtml}
               <div class="rp-medal-svg-wrap">${renderBadgeMedalArt(b, badgeState)}</div>
               <div class="rp-medal-name">${esc(b.name)}</div>
               ${nextBarHtml}
@@ -1945,7 +2002,7 @@
     };
 
     const starShelfHtml = renderShelfHtml(a.starBadges, "star", st.stars, [10, 100, 500, 1000, 2000]);
-    const streakShelfHtml = renderShelfHtml(a.streakBadges, "streak", st.streak, [3, 7, 30, 100]);
+    const streakShelfHtml = renderShelfHtml(a.streakBadges, "streak", st.streak, [3, 7, 14, 30, 100]);
 
     return `
       <header class="rp-sky-banner rp-ach-hero rp-sky-banner--no-top">
@@ -1984,26 +2041,32 @@
 
       <div class="rp-body">
         <div class="rp-ach-bento">
-          <div class="rp-kpi-card rp-ach-kpi">
-            <span class="rp-kpi-ic warm" aria-hidden="true">${RP_ICONS.flame}</span>
-            <div class="rp-kpi-meta">
-              <div class="rp-kpi-val">${st.streak} ngày</div>
-              <div class="rp-kpi-lbl">Liên tục</div>
+          <div class="rp-ach-kpi is-streak">
+            <span class="rp-ach-kpi-ic is-streak" aria-hidden="true"><img class="rp-ach-kpi-img" src="./assets/illustrations/kpi-streak-flame.png?v=1" alt="" /></span>
+            <div class="rp-ach-kpi-meta">
+              <div class="rp-ach-kpi-val">${st.streak} <span class="rp-ach-kpi-unit">ngày</span></div>
+              <div class="rp-ach-kpi-lbl">Chuỗi học liên tục</div>
             </div>
+            <span class="rp-ach-kpi-chip is-streak">Kỷ lục ${longestStreak} ngày</span>
+            <span class="rp-ach-kpi-wm" aria-hidden="true">${RP_ICONS.flame}</span>
           </div>
-          <div class="rp-kpi-card rp-ach-kpi">
-            <span class="rp-kpi-ic amber" aria-hidden="true">${RP_ICONS.star}</span>
-            <div class="rp-kpi-meta">
-              <div class="rp-kpi-val">${st.stars}</div>
-              <div class="rp-kpi-lbl">Sao đã nhận</div>
+          <div class="rp-ach-kpi is-stars">
+            <span class="rp-ach-kpi-ic is-stars" aria-hidden="true"><img class="rp-ach-kpi-img" src="./assets/illustrations/result-star-gold.png?v=1" alt="" /></span>
+            <div class="rp-ach-kpi-meta">
+              <div class="rp-ach-kpi-val">${Number(st.stars).toLocaleString("vi-VN")}</div>
+              <div class="rp-ach-kpi-lbl">Tổng sao đã nhận</div>
             </div>
+            <span class="rp-ach-kpi-chip is-stars">Còn ${a.nextBadge.starsNeeded} ★ lên bậc</span>
+            <span class="rp-ach-kpi-wm" aria-hidden="true">${RP_ICONS.star}</span>
           </div>
-          <div class="rp-kpi-card rp-ach-kpi">
-            <span class="rp-kpi-ic green" aria-hidden="true">${RP_ICONS.trophy}</span>
-            <div class="rp-kpi-meta">
-              <div class="rp-kpi-val">${st.badges}</div>
-              <div class="rp-kpi-lbl">Huy hiệu</div>
+          <div class="rp-ach-kpi is-badges">
+            <span class="rp-ach-kpi-ic is-badges" aria-hidden="true"><img class="rp-ach-kpi-img" src="./assets/illustrations/kpi-badges-trophy.png?v=1" alt="" /></span>
+            <div class="rp-ach-kpi-meta">
+              <div class="rp-ach-kpi-val">${unlockedCount}<span class="rp-ach-kpi-denom">/${totalBadgeCount}</span></div>
+              <div class="rp-ach-kpi-lbl">Huy hiệu đã mở</div>
             </div>
+            <span class="rp-ach-kpi-chip is-badges">${badgePct}% bộ sưu tập</span>
+            <span class="rp-ach-kpi-wm" aria-hidden="true">${RP_ICONS.trophy}</span>
           </div>
         </div>
 
@@ -2021,66 +2084,106 @@
               </div>
             </div>
             <div class="rp-podium-stage">
-              <svg class="rp-podium-bg-art" viewBox="0 0 420 220" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-                <polygon points="210,48 135,0 185,0" fill="#FEF3C7" opacity="0.55"/>
-                <polygon points="210,48 235,0 285,0" fill="#FEF3C7" opacity="0.55"/>
-                <polygon points="210,48 65,0 105,0" fill="#FEF9C3" opacity="0.4"/>
-                <polygon points="210,48 315,0 355,0" fill="#FEF9C3" opacity="0.4"/>
-                <path d="M148 26l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#FBBF24" opacity="0.72"/>
-                <path d="M276 30l2.2 5.5 5.5 2.2-5.5 2.2-2.2 5.5-2.2-5.5-5.5-2.2 5.5-2.2Z" fill="#F59E0B" opacity="0.65"/>
-                <path d="M120 72l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4Z" fill="#60A5FA" opacity="0.6"/>
-                <path d="M298 76l1.5 3.8 3.8 1.5-3.8 1.5-1.5 3.8-1.5-3.8-3.8-1.5 3.8-1.5Z" fill="#FACC15" opacity="0.75"/>
+              <svg class="rp-podium-bg-art" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="rpStageGlow" cx="50%" cy="38%" r="54%">
+                    <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.46"/>
+                    <stop offset="40%" stop-color="#C4B5FD" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#4342C4" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <ellipse cx="230" cy="128" rx="205" ry="138" fill="url(#rpStageGlow)"/>
+                <polygon points="230,148 150,0 202,0" fill="#FEF9C3" opacity="0.18"/>
+                <polygon points="230,148 258,0 310,0" fill="#FEF9C3" opacity="0.18"/>
+                <polygon points="230,148 52,0 104,0" fill="#E0E7FF" opacity="0.12"/>
+                <polygon points="230,148 356,0 408,0" fill="#E0E7FF" opacity="0.12"/>
+                <circle cx="48" cy="42" r="2.2" fill="#FFFFFF" opacity="0.82"/>
+                <circle cx="116" cy="24" r="1.6" fill="#FEF08A" opacity="0.9"/>
+                <circle cx="348" cy="28" r="2" fill="#FFFFFF" opacity="0.82"/>
+                <circle cx="412" cy="60" r="2.2" fill="#FEF08A" opacity="0.8"/>
+                <circle cx="28" cy="144" r="1.8" fill="#E0E7FF" opacity="0.72"/>
+                <circle cx="434" cy="150" r="1.8" fill="#E0E7FF" opacity="0.72"/>
+                <path d="M72 68l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4Z" fill="#FFFFFF" opacity="0.8"/>
+                <path d="M388 64l2.5 5.8 5.8 2.5-5.8 2.5-2.5 5.8-2.5-5.8-5.8-2.5 5.8-2.5Z" fill="#FEF08A" opacity="0.88"/>
+                <ellipse cx="230" cy="292" rx="220" ry="20" fill="#1E1B5E" opacity="0.34"/>
               </svg>
-              ${podiumSlotsHtml}
+              <div class="rp-podium-row">${podiumSlotsHtml}</div>
             </div>
-            ${podiumNudgeHtml}
-            <label class="rp-toggle-row">
-              <input type="checkbox" data-rp-lb-public ${ui.studentLbPublic ? "checked" : ""} />
-              <span><strong>Hiện tên em trên bảng xếp hạng</strong> — Bạn lớp khác chỉ thấy tên gọi và chữ đầu của họ. Tắt đi thì chỉ em thấy hạng của mình.</span>
-            </label>
           </section>
 
           <section class="fam-card rp-trophy-card" aria-label="Tủ huy hiệu của em">
             <div class="rp-card-head">
               <h2 class="fam-card-title fam-head-with-ic">${badgeIcon(RP_ICONS.star)}<span>Tủ huy hiệu · ${esc(activeCompanion.name)}</span></h2>
-              <span class="rp-badge ok">${unlockedCount}/${totalBadgeCount} huy hiệu đã mở</span>
+              <span class="rp-trophy-total-pill">${unlockedCount}/${totalBadgeCount} huy hiệu</span>
             </div>
-            <div class="rp-trophy-shelf-title">
-              <span>Huy hiệu Tích sao</span>
-              <span class="rp-row-sub">Bấm vào từng huy hiệu để xem chi tiết</span>
+            <div class="rp-trophy-clusters">
+              <div class="rp-trophy-shelf is-stars">
+                <div class="rp-trophy-shelf-head">
+                  <span class="rp-trophy-tag is-stars">${RP_ICONS.star}<span>Tích sao</span></span>
+                  <span class="rp-trophy-shelf-count is-stars">${unlockedStarCount}/${totalStarCount}</span>
+                </div>
+                <div class="rp-badge-grid">${starShelfHtml}</div>
+              </div>
+              <div class="rp-trophy-shelf is-streak">
+                <div class="rp-trophy-shelf-head">
+                  <span class="rp-trophy-tag is-streak">${RP_ICONS.flame}<span>Chuỗi ngày học</span></span>
+                  <span class="rp-trophy-shelf-count is-streak">${unlockedStreakCount}/${totalStreakCount}</span>
+                </div>
+                <div class="rp-badge-grid rp-badge-grid--streak">${streakShelfHtml}</div>
+              </div>
             </div>
-            <div class="rp-badge-grid" style="margin-bottom:18px;">${starShelfHtml}</div>
-            <div class="rp-trophy-shelf-title">
-              <span>Huy hiệu Chuỗi ngày học</span>
-              <span class="rp-row-sub">Học đều mỗi ngày để nhận huy hiệu</span>
-            </div>
-            <div class="rp-badge-grid rp-badge-grid--streak">${streakShelfHtml}</div>
           </section>
         </div>
 
         <section class="fam-card rp-companions-card" aria-label="Ngôi nhà Bạn đồng hành">
           <div class="rp-card-head">
-            <div>
-              <h2 class="fam-card-title fam-head-with-ic">${badgeIcon(RP_ICONS.spark)}<span>Ngôi nhà Bạn đồng hành</span></h2>
+            <div class="rp-companions-head-left">
+              <div class="rp-companions-title-row">
+                <h2 class="fam-card-title fam-head-with-ic">${badgeIcon(RP_ICONS.spark)}<span>Ngôi nhà Bạn đồng hành</span></h2>
+                <span class="rp-companions-count">${a.companions.length} bạn</span>
+              </div>
               <div class="rp-card-sub">Chọn người bạn đồng hành cùng em trên bản đồ lộ trình &amp; tủ huy hiệu.</div>
             </div>
-            <button type="button" class="rp-btn-soft" data-rp-action="open-avatar">Tùy chỉnh trang phục →</button>
+            <button type="button" class="rp-companions-cta" data-rp-action="open-avatar"><span>Tùy chỉnh trang phục</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/></svg></button>
           </div>
           <div class="rp-pet-grid">
             ${(() => {
               const stuCfg = getStudentAvatarConfig();
+              const PET_THEMES = {
+                fox: { bg: "#FFF4E6", bg2: "#FFE0BA", border: "#FDBA74", accent: "#EA580C" },
+                lion: { bg: "#FEFCE8", bg2: "#FEF08A", border: "#FACC15", accent: "#CA8A04" },
+                panda: { bg: "#FDF2F8", bg2: "#FCE7F3", border: "#F9A8D4", accent: "#DB2777" },
+                frog: { bg: "#ECFDF5", bg2: "#C7F9E5", border: "#6EE7B7", accent: "#059669" },
+                pig: { bg: "#FFF1F2", bg2: "#FFE0E5", border: "#FDA4AF", accent: "#E11D48" },
+                bunny: { bg: "#FEFCE8", bg2: "#FDEFC2", border: "#FCD34D", accent: "#D97706" },
+                cat: { bg: "#F0F9FF", bg2: "#D8F0FE", border: "#7DD3FC", accent: "#0284C7" },
+                dino: { bg: "#ECFDF5", bg2: "#BBF7D0", border: "#4ADE80", accent: "#16A34A" },
+                poodle: { bg: "#EFF6FF", bg2: "#DBEAFE", border: "#93C5FD", accent: "#2563EB" },
+                capybara: { bg: "#FFF7ED", bg2: "#FDE6CE", border: "#FDBA74", accent: "#C2410C" },
+                corgi: { bg: "#FFFBEB", bg2: "#FDE68A", border: "#FBBF24", accent: "#D97706" },
+                owl: { bg: "#F5F3FF", bg2: "#E6D7FF", border: "#C4B5FD", accent: "#7C3AED" }
+              };
+              const checkSvg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8"/></svg>`;
+              const sparkSvg = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/></svg>`;
+              const miniTrophySvg = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.5H4a2 2 0 0 0-2 2v.5a3.2 3.2 0 0 0 3.2 3.2h.9l-.6-5.7Zm9 0H16a2 2 0 0 1 2 2v.5a3.2 3.2 0 0 1-3.2 3.2h-.9l.6-5.7ZM9.2 12.4h1.6v3.3h2.4a.9.9 0 1 1 0 1.8H6.8a.9.9 0 1 1 0-1.8h2.4v-3.3Z" opacity=".48"/><path d="M5.5 2.8A1.4 1.4 0 0 1 6.9 1.4h6.2a1.4 1.4 0 0 1 1.4 1.4v4.4a4.5 4.5 0 0 1-9 0V2.8Z"/></svg>`;
               return a.companions
                 .map((c) => {
                   const isAct = c.id === activeCompanion.id;
                   const avHtml = isAct && stuCfg && stuCfg.species === c.species ? renderStudentAvatarHtml("card") : renderCompanionAvatar(c);
-                  const petProgPct = c.unlockedCount > 0 ? Math.max(12, Math.round((c.unlockedCount / 9) * 100)) : 0;
+                  const petProgPct = c.unlockedCount > 0 ? Math.max(14, Math.round((c.unlockedCount / Math.max(1, totalBadgeCount)) * 100)) : 0;
+                  const th = PET_THEMES[c.species] || { bg: "#F1F5F9", bg2: "#E2E8F0", border: "#93C5FD", accent: "#2563EB" };
                   return `
-                    <button type="button" class="rp-pet-card ${isAct ? "active" : ""} ${c.unlockedCount > 0 ? "has-prog" : ""}" data-rp-companion="${esc(c.id)}">
-                      ${isAct ? `<span class="rp-pet-active-pill">✓ Đang chọn</span>` : ""}
-                      <div class="rp-pet-av">${avHtml}</div>
+                    <button type="button" class="rp-pet-card ${isAct ? "active" : ""} ${c.unlockedCount > 0 ? "has-prog" : ""}" data-rp-companion="${esc(c.id)}" style="--pet-bg:${th.bg};--pet-bg-2:${th.bg2};--pet-border:${th.border};--pet-accent:${th.accent};">
+                      ${isAct ? `<span class="rp-pet-active-pill">${checkSvg}<span>Đang chọn</span></span>` : ""}
+                      <div class="rp-pet-stage">
+                        <span class="rp-pet-spark s1" aria-hidden="true">${sparkSvg}</span>
+                        <span class="rp-pet-spark s2" aria-hidden="true">${sparkSvg}</span>
+                        <div class="rp-pet-av">${avHtml}</div>
+                        <span class="rp-pet-shadow" aria-hidden="true"></span>
+                      </div>
                       <div class="rp-pet-body">
                         <div class="rp-pet-name">${esc(c.name)}</div>
-                        <div class="rp-pet-meta">${c.unlockedCount}/9 huy hiệu</div>
+                        <div class="rp-pet-meta">${miniTrophySvg}<span>${c.unlockedCount}/${totalBadgeCount} huy hiệu</span></div>
                         <div class="rp-pet-bar" aria-hidden="true"><span style="width:${petProgPct}%;"></span></div>
                       </div>
                     </button>
@@ -4838,30 +4941,102 @@
         const list = kind === "streak" ? ach.streakBadges : ach.starBadges;
         const b = list && list[idx];
         if (b) {
-          const targets = kind === "streak" ? [3, 7, 30, 100] : [10, 100, 500, 1000, 2000];
+          const targets = kind === "streak" ? [3, 7, 14, 30, 100] : [10, 100, 500, 1000, 2000];
           const curVal = kind === "streak" ? prof.streak : prof.stars;
+          const longestStreak = kind === "streak" ? Math.max(Number(prof.longestStreak) || 0, Number(prof.streak) || 0) : 0;
           const targetVal = targets[idx] || 100;
+          const remaining = Math.max(0, targetVal - curVal);
           const pctVal = Math.min(100, Math.round((curVal / targetVal) * 100));
+          const fillPct = curVal > 0 ? Math.max(6, pctVal) : 0;
+          const curFmt = Number(curVal).toLocaleString("vi-VN");
+          const longestFmt = Number(longestStreak).toLocaleString("vi-VN");
+          const targetFmt = Number(targetVal).toLocaleString("vi-VN");
+          const remainingFmt = Number(remaining).toLocaleString("vi-VN");
           const unit = kind === "streak" ? "ngày liên tục" : "sao";
+          const categoryLabel = kind === "streak" ? "Huy hiệu Chuỗi ngày học" : "Huy hiệu Tích sao";
+          const ctaLabel = kind === "streak" ? "Học tiếp hôm nay →" : "Luyện bài lấy thêm sao →";
+          const tierMap = {
+            "Đồng": "bronze",
+            "Bạc": "silver",
+            "Vàng": "gold",
+            "Bạch kim": "platinum",
+            "Kim cương": "diamond"
+          };
+          const tierKey = tierMap[b.tier] || "gold";
+          const assetName = (b && b.asset) || "star-1-khoi-dong.png";
+          const sparkSvg = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.3 7.2 7.2 2.3-7.2 2.3L12 20.5l-2.3-7.2L2.5 11l7.2-2.3L12 1.5Z"/></svg>`;
+          const checkSvg = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          const streakStatsHtml = kind === "streak"
+            ? `
+              <div class="rp-bm-streak-stats">
+                <div class="rp-bm-streak-stat is-current">
+                  <span class="rp-bm-streak-stat-lbl">Chuỗi hiện tại</span>
+                  <strong class="rp-bm-streak-stat-val">${curFmt} ngày</strong>
+                </div>
+                <div class="rp-bm-streak-stat is-record">
+                  <span class="rp-bm-streak-stat-lbl">Kỷ lục dài nhất</span>
+                  <strong class="rp-bm-streak-stat-val">${longestFmt} ngày</strong>
+                </div>
+              </div>
+              ${!b.unlocked && longestStreak > curVal ? `<div class="rp-bm-streak-note">Tiến độ tính theo chuỗi hiện tại — học đều mỗi ngày để vượt kỷ lục nhé!</div>` : ""}
+            `
+            : "";
+          const statusHtml = b.unlocked
+            ? `<span class="rp-bm-status-chip is-unlocked">${checkSvg}<span>Đã mở khóa</span></span>`
+            : `<span class="rp-bm-status-chip is-progress">Tiến độ · ${curFmt}/${targetFmt} ${unit}</span>`;
+          const lowerDetailHtml = b.unlocked
+            ? `<div class="rp-bm-unlocked-note">${sparkSvg}<span>Mốc đạt được: <strong>${esc(b.icon)}</strong></span></div>`
+            : `
+              <div class="rp-bm-prog-box">
+                <div class="rp-bm-prog-head">
+                  <span class="rp-bm-prog-lbl">Tiến độ chinh phục</span>
+                  <span class="rp-bm-prog-val">${curFmt}/${targetFmt} · ${pctVal}%</span>
+                </div>
+                <div class="rp-bm-prog-track" role="progressbar" aria-valuenow="${pctVal}" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ huy hiệu ${esc(b.name)}">
+                  <div class="rp-bm-prog-fill" style="width:${fillPct}%"></div>
+                </div>
+              </div>
+            `;
           openInfoModal(
-            kind === "streak" ? "Huy hiệu Chuỗi ngày học" : "Huy hiệu Tích sao",
+            categoryLabel,
             `${b.name} (${b.tier})`,
             `
-              <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:8px 0;">
-                <div class="rp-modal-medal-stage">${renderBadgeMedalArt(b, "preview")}</div>
-                <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:8px;">
-                  <div><span class="rp-badge ${b.unlocked ? "ok" : "blue"}">${b.unlocked ? "✓ Đã mở khóa" : `Tiến độ: ${curVal}/${targetVal} ${unit}`}</span></div>
-                  <div style="font-size:14px;color:var(--ink);">
-                    ${b.unlocked ? `Em đã đạt điều kiện <strong>${esc(b.icon)}</strong> để rước huy hiệu <strong>${esc(b.name)}</strong> về tủ!` : `Cần tích lũy đủ <strong>${esc(b.icon)}</strong> để mở khóa huy hiệu bậc <strong>${esc(b.tier)}</strong>.`}
-                  </div>
-                  ${!b.unlocked ? `<div class="rp-progress-line" style="height:8px;"><div class="rp-progress-fill" style="width:${pctVal}%;background:#128CFF;"></div></div>` : ""}
+              <div class="rp-bm-hero">
+                <div class="rp-bm-rays" aria-hidden="true"></div>
+                <div class="rp-bm-halo" aria-hidden="true"></div>
+                <div class="rp-bm-ring" aria-hidden="true"></div>
+                <span class="rp-bm-spark s1" aria-hidden="true">${sparkSvg}</span>
+                <span class="rp-bm-spark s2" aria-hidden="true">${sparkSvg}</span>
+                <span class="rp-bm-spark s3" aria-hidden="true">${sparkSvg}</span>
+                <span class="rp-bm-spark s4" aria-hidden="true">${sparkSvg}</span>
+                <span class="rp-bm-spark s5" aria-hidden="true">${sparkSvg}</span>
+                <span class="rp-bm-spark s6" aria-hidden="true">${sparkSvg}</span>
+                <div class="rp-bm-top-pills">
+                  <span class="rp-bm-cat-pill">${esc(categoryLabel)}</span>
+                  <span class="rp-bm-tier-pill">Bậc ${esc(b.tier)}</span>
                 </div>
+                <div class="rp-bm-medal-wrap">
+                  <img class="rp-bm-medal-img" src="./assets/badges/${esc(assetName)}?v=badge8" alt="${esc(b.name)}" />
+                  <span class="rp-bm-shadow" aria-hidden="true"></span>
+                </div>
+                ${statusHtml}
+              </div>
+              <div class="rp-bm-content">
+                <h3 class="rp-bm-title">${esc(b.name)}</h3>
+                <p class="rp-bm-desc">
+                  ${b.unlocked
+                    ? `Tuyệt vời! Em đã chinh phục mốc <strong>${esc(b.icon)}</strong> và rước huy hiệu bậc <strong>${esc(b.tier)}</strong> về tủ.`
+                    : `Còn <strong>${remainingFmt} ${unit}</strong> nữa để mở khóa huy hiệu bậc <strong>${esc(b.tier)}</strong>.`}
+                </p>
+                ${streakStatsHtml}
+                ${lowerDetailHtml}
               </div>
             `,
             `
-              <button type="button" class="btn-secondary" data-close-modal="preview-modal">Đóng</button>
-              <button type="button" class="btn-primary" data-close-modal="preview-modal" onclick="if(window.TruongNhaApp) window.TruongNhaApp.openLibrary(2,'toan')">Luyện bài lấy thêm sao →</button>
-            `
+              <button type="button" class="rp-bm-btn-close" data-close-modal="preview-modal">Đóng</button>
+              <button type="button" class="rp-bm-btn-cta" data-close-modal="preview-modal" onclick="if(window.TruongNhaApp) window.TruongNhaApp.openLibrary(2,'toan')">${ctaLabel}</button>
+            `,
+            { badgeShowcase: true, tierKey }
           );
         }
         return;
