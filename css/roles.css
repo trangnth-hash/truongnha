@@ -3520,6 +3520,8 @@ button.rp-row-item:focus-visible {
   align-items: stretch;
   gap: 8px;
   padding-top: 4px;
+  container-type: inline-size;
+  container-name: badge-grid;
 }
 
 .rp-medal-card {
@@ -3534,9 +3536,9 @@ button.rp-row-item:focus-visible {
   --m-scale: 1;
   position: relative;
   width: 100%;
-  min-height: 162px;
+  min-height: 156px;
   border-radius: 16px;
-  padding: 9px 11px 11px;
+  padding: 12px 13px 12px;
   border: 1.5px solid #E2E8F0;
   background: linear-gradient(135deg, var(--m-bg-start) 0%, var(--m-bg-mid) 50%, var(--m-bg-end) 100%);
   box-shadow: 0 4px 10px -8px rgba(15, 23, 42, 0.12);
@@ -3685,10 +3687,10 @@ button.rp-row-item:focus-visible {
 
 .rp-medal-float {
   position: absolute;
-  top: 29px;
-  right: 8px;
-  width: 65px;
-  height: 65px;
+  top: 10px;
+  right: 10px;
+  width: 76px;
+  height: 76px;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -3697,45 +3699,102 @@ button.rp-row-item:focus-visible {
 }
 
 .rp-medal-card[data-kind="streak"][data-tier="bronze"] .rp-medal-float {
-  top: 28px;
-  right: 8px;
-  width: 67px;
-  height: 67px;
+  top: 9px;
+  right: 10px;
+  width: 78px;
+  height: 78px;
 }
 
 .rp-medal-card[data-tier="silver"] .rp-medal-float {
-  top: 28px;
-  right: 7px;
-  width: 67px;
-  height: 67px;
+  top: 9px;
+  right: 9px;
+  width: 80px;
+  height: 80px;
 }
 
 .rp-medal-card[data-kind="streak"][data-tier="silver"] .rp-medal-float {
-  top: 27px;
-  right: 7px;
-  width: 70px;
-  height: 70px;
+  top: 8px;
+  right: 9px;
+  width: 82px;
+  height: 82px;
 }
 
 .rp-medal-card[data-tier="gold"] .rp-medal-float {
-  top: 27px;
-  right: 6px;
-  width: 71px;
-  height: 71px;
+  top: 7px;
+  right: 8px;
+  width: 85px;
+  height: 85px;
 }
 
 .rp-medal-card[data-tier="platinum"] .rp-medal-float {
-  top: 26px;
-  right: 5px;
-  width: 74px;
-  height: 74px;
+  top: 6px;
+  right: 7px;
+  width: 90px;
+  height: 90px;
 }
 
 .rp-medal-card[data-tier="diamond"] .rp-medal-float {
-  top: 25px;
-  right: 4px;
-  width: 78px;
-  height: 78px;
+  top: 4px;
+  right: 5px;
+  width: 96px;
+  height: 96px;
+}
+
+@container badge-grid (max-width: 860px) {
+  .rp-medal-card {
+    padding: 9px 10px 11px;
+  }
+  .rp-medal-float {
+    top: 9px;
+    right: 5px;
+    width: 70px;
+    height: 70px;
+  }
+  .rp-medal-card[data-kind="streak"][data-tier="bronze"] .rp-medal-float {
+    top: 9px;
+    right: 5px;
+    width: 72px;
+    height: 72px;
+  }
+  .rp-medal-card[data-tier="silver"] .rp-medal-float {
+    top: 9px;
+    right: 5px;
+    width: 72px;
+    height: 72px;
+  }
+  .rp-medal-card[data-kind="streak"][data-tier="silver"] .rp-medal-float {
+    top: 9px;
+    right: 5px;
+    width: 74px;
+    height: 74px;
+  }
+  .rp-medal-card[data-tier="gold"] .rp-medal-float {
+    top: 9px;
+    right: 4px;
+    width: 75px;
+    height: 75px;
+  }
+  .rp-medal-card[data-kind="streak"][data-tier="gold"] .rp-medal-float {
+    top: 26px;
+    right: 4px;
+    width: 76px;
+    height: 76px;
+  }
+  .rp-medal-card[data-tier="platinum"] .rp-medal-float {
+    top: 26px;
+    right: 4px;
+    width: 80px;
+    height: 80px;
+  }
+  .rp-medal-card[data-tier="diamond"] .rp-medal-float {
+    top: 25px;
+    right: 3px;
+    width: 84px;
+    height: 84px;
+  }
+  .rp-medal-card .rp-medal-foot {
+    padding-top: 88px;
+  }
 }
 
 .rp-medal-art {
@@ -3809,7 +3868,7 @@ button.rp-row-item:focus-visible {
   align-items: flex-start;
   gap: 4px;
   margin-top: auto;
-  padding-top: 82px;
+  padding-top: 66px;
 }
 
 .rp-medal-done-pill {

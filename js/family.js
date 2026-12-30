@@ -1135,16 +1135,16 @@
         : null;
     const avatarBg = avatarCfg && avatarCfg.bg ? avatarCfg.bg : "";
     const ROADMAP_BG_MAP = {
-      garden: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=bright1",
-      sunshine: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=bright1",
-      forest: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=bright1",
-      bamboo: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=bright1",
-      mountain: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=bright1",
-      peach: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=bright1",
-      winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=bright1",
-      desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=bright1",
-      city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=bright1",
-      space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright3"
+      garden: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=hr2x",
+      sunshine: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=hr2x",
+      forest: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=hr2x",
+      bamboo: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=hr2x",
+      mountain: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=hr2x",
+      peach: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=hr2x",
+      winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=hr2x",
+      desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=hr2x",
+      city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=hr2x",
+      space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=hr2x"
     };
     const roadmapTheme = Object.prototype.hasOwnProperty.call(ROADMAP_BG_MAP, avatarBg)
       ? avatarBg
