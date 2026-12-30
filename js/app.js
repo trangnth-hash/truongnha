@@ -18,6 +18,8 @@
   };
 
   const SOLAR = window.TRUONGNHA_ICONS || {};
+  const emptyIllus = (kind, size) =>
+    window.TruongNhaEmptyIllus ? window.TruongNhaEmptyIllus.render(kind, size) : "";
 
   const NAV_ICONS = {
     account: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.2" fill="currentColor"/><path fill="currentColor" d="M4.2 18.6C4.2 15.6 7.7 13.5 12 13.5C16.3 13.5 19.8 15.6 19.8 18.6C19.8 20.6 18 22 15.4 22H8.6C6 22 4.2 20.6 4.2 18.6Z" opacity=".5"/></svg>`,
@@ -1181,6 +1183,7 @@
     if (!hasLibraryCatalog()) {
       els.chaptersContainer.innerHTML = `
         <div class="empty-search">
+          ${emptyIllus("books", "lg")}
           <h3>Chưa có học liệu cho Lớp ${state.grade}</h3>
           <p>Bản xem thử hiện có học liệu Lớp 2, bộ Kết nối tri thức.</p>
           <button type="button" class="btn-secondary" id="open-available-catalog">Xem học liệu Lớp 2</button>
@@ -1357,6 +1360,7 @@
       els.chaptersContainer.innerHTML = `
         <div class="lib-empty-bar">${filterHtml}</div>
         <div class="empty-search">
+          ${emptyIllus("search", "lg")}
           <h3>Không tìm thấy bài học phù hợp</h3>
           ${q ? `<p>Không có kết quả cho từ khóa "<strong>${escapeHtml(state.search)}</strong>" với loại học liệu đã chọn.</p>
             <button type="button" class="btn-secondary" id="reset-search-btn">Xóa từ khóa tìm kiếm</button>`

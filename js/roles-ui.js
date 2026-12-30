@@ -15,6 +15,8 @@
      BỘ ICON VECTOR PHẲNG & ĐỒ HỌA DÙNG CHUNG VỚI PHỤ HUYNH (0 RAW EMOJI)
      ------------------------------------------------------------------------ */
   const SEARCH_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
+  const emptyIllus = (kind, size) =>
+    window.TruongNhaEmptyIllus ? window.TruongNhaEmptyIllus.render(kind, size) : "";
 
   const RP_ICONS = {
     book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>`,
@@ -302,16 +304,16 @@
   }
 
   const RP_ROADMAP_BG_MAP = {
-    garden: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=2",
-    sunshine: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=2",
-    forest: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=2",
-    bamboo: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=2",
-    mountain: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=2",
-    peach: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=2",
-    winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=2",
-    desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=7",
-    city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=2",
-    space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=2"
+    garden: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=bright1",
+    sunshine: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=bright1",
+    forest: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=bright1",
+    bamboo: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=bright1",
+    mountain: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=bright1",
+    peach: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=bright1",
+    winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=bright1",
+    desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=bright1",
+    city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=bright1",
+    space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright1"
   };
 
   function getStudentAvatarChild() {
@@ -788,7 +790,7 @@
       })}
       <div class="rp-body">
         <section class="fam-card" style="text-align:center;padding:34px 24px;">
-          <div style="width:68px;height:68px;margin:0 auto 12px;">${RP_ICONS.clipboard}</div>
+          ${emptyIllus("classroom", "lg")}
           <h2 class="rp-card-title" style="margin-bottom:8px;">Chưa có lớp học nào được gắn</h2>
           <p style="color:var(--ink-muted);max-width:480px;margin:0 auto 18px;font-size:14px;">
             Em chưa tham gia lớp học nào nên chưa có bài giáo viên giao. Trong lúc chờ, em có thể luyện bất kỳ bài nào trong thư viện.
@@ -845,7 +847,7 @@
       if (!items.length) {
         return `
           <div class="fam-empty">
-            <div class="fam-empty-ic" aria-hidden="true">${KPI_ICONS.check || RP_ICONS.check}</div>
+            ${emptyIllus("search", "md")}
             <p>Không tìm thấy bài học hoặc yêu cầu phù hợp.</p>
           </div>
         `;
@@ -1320,7 +1322,7 @@
                   `;
                 })
                 .join("")
-            : `<div class="yccd-kb-empty">Chưa có bài học</div>`;
+            : `<div class="yccd-kb-empty">${emptyIllus("books", "sm")}<span>Chưa có bài học</span></div>`;
 
           const moreBtnHtml =
             bandItems.length > KANBAN_LIMIT
@@ -1651,7 +1653,7 @@
             .join("")
         : `
           <div class="fam-empty garden-empty">
-            <div class="fam-empty-svg" aria-hidden="true">${GARDEN_SVGS.sprout || ""}</div>
+            ${emptyIllus("garden", "md")}
             <p>Chưa có kỹ năng nào ở trạng thái này.</p>
             <button type="button" class="fam-btn-soft" data-rp-skill-stage="all">Xem tất cả trạng thái</button>
           </div>
@@ -1725,6 +1727,7 @@
         <div class="praise-board">
           <div class="praise-card-wrap">
             <div class="praise-card praise-empty">
+              ${emptyIllus("inbox", "md")}
               <p>Chưa có lời khích lệ nào cho ${esc(st.profile.name)}.</p>
             </div>
           </div>
@@ -1973,6 +1976,10 @@
       .join("");
 
     const renderShelfHtml = (badges, kind, currentVal, targetVals) => {
+      const TIER_KEYS = ["bronze", "silver", "gold", "platinum", "diamond"];
+      const doneCheckSvg = `<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="#FFFFFF" opacity="0.28"/><circle cx="9" cy="9" r="7" stroke="#FFFFFF" stroke-width="1.6"/><path d="M5.8 9.2 8 11.4 12.4 6.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const lockInlineSvg = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2.2a3.8 3.8 0 0 0-3.8 3.8v2.2h-.6A2.6 2.6 0 0 0 3 10.8v5A2.6 2.6 0 0 0 5.6 18.4h8.8a2.6 2.6 0 0 0 2.6-2.6v-5a2.6 2.6 0 0 0-2.6-2.6h-.6V6A3.8 3.8 0 0 0 10 2.2Zm2.1 6H7.9V6a2.1 2.1 0 1 1 4.2 0v2.2Z"/></svg>`;
+      const starInlineSvg = `<svg class="rp-medal-ms-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.4l-5.9 3.2 1.2-6.7-4.9-4.7 6.7-.9L12 2.2Z"/></svg>`;
       let nextMarked = false;
       return badges
         .map((b, idx) => {
@@ -1983,18 +1990,36 @@
           const progPct = Math.min(100, Math.round((currentVal / targetN) * 100));
           const badgeState = isUnlocked ? "unlocked" : isNext ? "next" : "locked";
           const stateCls = `is-${badgeState}`;
-          const nextBarHtml = isNext
-            ? `<div class="rp-medal-mini-prog"><div class="rp-medal-mini-bar"><span style="width:${progPct}%"></span></div><span class="rp-medal-mini-lbl">${currentVal}/${targetN}</span></div>`
-            : `<div class="rp-medal-tier">${esc(b.icon)}</div>`;
-          const lockBadgeHtml = badgeState === "locked"
-            ? `<span class="rp-medal-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></span>`
-            : "";
-          return `
-            <button type="button" class="rp-medal-card ${stateCls}" data-rp-badge-preview="${kind}:${idx}" aria-label="${esc(b.name)} (${esc(b.tier)})">
-              ${lockBadgeHtml}
-              <div class="rp-medal-svg-wrap">${renderBadgeMedalArt(b, badgeState)}</div>
+          const tierKey = TIER_KEYS[idx] || "gold";
+          const milestoneHtml = kind === "star"
+            ? `<span>${Number(targetN).toLocaleString("vi-VN")}</span>${starInlineSvg}`
+            : `<span>${esc(b.icon)}</span>`;
+          let footHtml = "";
+          if (isUnlocked) {
+            footHtml = `
               <div class="rp-medal-name">${esc(b.name)}</div>
-              ${nextBarHtml}
+              <div class="rp-medal-done-pill">${doneCheckSvg}<span>Đã đạt</span></div>
+            `;
+          } else if (isNext) {
+            footHtml = `
+              <div class="rp-medal-name">${esc(b.name)}</div>
+              <div class="rp-medal-ratio">${currentVal}/${targetN}</div>
+              <div class="rp-medal-track"><span style="width:${Math.max(8, progPct)}%"></span></div>
+            `;
+          } else {
+            footHtml = `
+              <div class="rp-medal-locked-row">
+                <div class="rp-medal-name">${esc(b.name)}</div>
+                <span class="rp-medal-lock-inline" aria-hidden="true">${lockInlineSvg}</span>
+              </div>
+              <div class="rp-medal-track is-locked" aria-hidden="true"></div>
+            `;
+          }
+          return `
+            <button type="button" class="rp-medal-card ${stateCls}" data-kind="${kind}" data-tier="${tierKey}" data-rp-badge-preview="${kind}:${idx}" aria-label="${esc(b.name)} (${esc(b.tier)})">
+              <div class="rp-medal-milestone">${milestoneHtml}</div>
+              <div class="rp-medal-float">${renderBadgeMedalArt(b, badgeState)}</div>
+              <div class="rp-medal-foot">${footHtml}</div>
             </button>
           `;
         })
@@ -2105,7 +2130,7 @@
                 <circle cx="434" cy="150" r="1.8" fill="#E0E7FF" opacity="0.72"/>
                 <path d="M72 68l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4Z" fill="#FFFFFF" opacity="0.8"/>
                 <path d="M388 64l2.5 5.8 5.8 2.5-5.8 2.5-2.5 5.8-2.5-5.8-5.8-2.5 5.8-2.5Z" fill="#FEF08A" opacity="0.88"/>
-                <ellipse cx="230" cy="292" rx="220" ry="20" fill="#1E1B5E" opacity="0.34"/>
+                <ellipse cx="230" cy="264" rx="210" ry="22" fill="#1E1B5E" opacity="0.26"/>
               </svg>
               <div class="rp-podium-row">${podiumSlotsHtml}</div>
             </div>
@@ -2114,7 +2139,6 @@
           <section class="fam-card rp-trophy-card" aria-label="Tủ huy hiệu của em">
             <div class="rp-card-head">
               <h2 class="fam-card-title fam-head-with-ic">${badgeIcon(RP_ICONS.star)}<span>Tủ huy hiệu · ${esc(activeCompanion.name)}</span></h2>
-              <span class="rp-trophy-total-pill">${unlockedCount}/${totalBadgeCount} huy hiệu</span>
             </div>
             <div class="rp-trophy-clusters">
               <div class="rp-trophy-shelf is-stars">
@@ -2135,62 +2159,106 @@
           </section>
         </div>
 
-        <section class="fam-card rp-companions-card" aria-label="Ngôi nhà Bạn đồng hành">
-          <div class="rp-card-head">
-            <div class="rp-companions-head-left">
-              <div class="rp-companions-title-row">
-                <h2 class="fam-card-title fam-head-with-ic">${badgeIcon(RP_ICONS.spark)}<span>Ngôi nhà Bạn đồng hành</span></h2>
-                <span class="rp-companions-count">${a.companions.length} bạn</span>
-              </div>
-              <div class="rp-card-sub">Chọn người bạn đồng hành cùng em trên bản đồ lộ trình &amp; tủ huy hiệu.</div>
-            </div>
-            <button type="button" class="rp-companions-cta" data-rp-action="open-avatar"><span>Tùy chỉnh trang phục</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/></svg></button>
+        <section class="rp-companions-house" aria-label="Ngôi nhà Bạn đồng hành">
+          <div class="rp-house-roof" aria-hidden="true">
+            <svg class="rp-house-roof-svg" viewBox="0 0 1200 84" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="rpHouseRoofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F0896E" />
+                  <stop offset="52%" stop-color="#EC8065" />
+                  <stop offset="100%" stop-color="#E47458" />
+                </linearGradient>
+              </defs>
+              <polygon points="64,2 1136,2 1196,82 4,82" fill="url(#rpHouseRoofGrad)" stroke="#C96047" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              <g stroke="#B9543D" stroke-opacity="0.24" stroke-width="1.5" vector-effect="non-scaling-stroke">
+                <line x1="131" y1="2" x2="78.5" y2="82" />
+                <line x1="198" y1="2" x2="153" y2="82" />
+                <line x1="265" y1="2" x2="227.5" y2="82" />
+                <line x1="332" y1="2" x2="302" y2="82" />
+                <line x1="399" y1="2" x2="376.5" y2="82" />
+                <line x1="466" y1="2" x2="451" y2="82" />
+                <line x1="533" y1="2" x2="525.5" y2="82" />
+                <line x1="600" y1="2" x2="600" y2="82" />
+                <line x1="667" y1="2" x2="674.5" y2="82" />
+                <line x1="734" y1="2" x2="749" y2="82" />
+                <line x1="801" y1="2" x2="823.5" y2="82" />
+                <line x1="868" y1="2" x2="898" y2="82" />
+                <line x1="935" y1="2" x2="972.5" y2="82" />
+                <line x1="1002" y1="2" x2="1047" y2="82" />
+                <line x1="1069" y1="2" x2="1121.5" y2="82" />
+              </g>
+            </svg>
+            <div class="rp-house-eave"></div>
           </div>
-          <div class="rp-pet-grid">
-            ${(() => {
-              const stuCfg = getStudentAvatarConfig();
-              const PET_THEMES = {
-                fox: { bg: "#FFF4E6", bg2: "#FFE0BA", border: "#FDBA74", accent: "#EA580C" },
-                lion: { bg: "#FEFCE8", bg2: "#FEF08A", border: "#FACC15", accent: "#CA8A04" },
-                panda: { bg: "#FDF2F8", bg2: "#FCE7F3", border: "#F9A8D4", accent: "#DB2777" },
-                frog: { bg: "#ECFDF5", bg2: "#C7F9E5", border: "#6EE7B7", accent: "#059669" },
-                pig: { bg: "#FFF1F2", bg2: "#FFE0E5", border: "#FDA4AF", accent: "#E11D48" },
-                bunny: { bg: "#FEFCE8", bg2: "#FDEFC2", border: "#FCD34D", accent: "#D97706" },
-                cat: { bg: "#F0F9FF", bg2: "#D8F0FE", border: "#7DD3FC", accent: "#0284C7" },
-                dino: { bg: "#ECFDF5", bg2: "#BBF7D0", border: "#4ADE80", accent: "#16A34A" },
-                poodle: { bg: "#EFF6FF", bg2: "#DBEAFE", border: "#93C5FD", accent: "#2563EB" },
-                capybara: { bg: "#FFF7ED", bg2: "#FDE6CE", border: "#FDBA74", accent: "#C2410C" },
-                corgi: { bg: "#FFFBEB", bg2: "#FDE68A", border: "#FBBF24", accent: "#D97706" },
-                owl: { bg: "#F5F3FF", bg2: "#E6D7FF", border: "#C4B5FD", accent: "#7C3AED" }
-              };
-              const checkSvg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8"/></svg>`;
-              const sparkSvg = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z"/></svg>`;
-              const miniTrophySvg = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.5H4a2 2 0 0 0-2 2v.5a3.2 3.2 0 0 0 3.2 3.2h.9l-.6-5.7Zm9 0H16a2 2 0 0 1 2 2v.5a3.2 3.2 0 0 1-3.2 3.2h-.9l.6-5.7ZM9.2 12.4h1.6v3.3h2.4a.9.9 0 1 1 0 1.8H6.8a.9.9 0 1 1 0-1.8h2.4v-3.3Z" opacity=".48"/><path d="M5.5 2.8A1.4 1.4 0 0 1 6.9 1.4h6.2a1.4 1.4 0 0 1 1.4 1.4v4.4a4.5 4.5 0 0 1-9 0V2.8Z"/></svg>`;
-              return a.companions
-                .map((c) => {
-                  const isAct = c.id === activeCompanion.id;
-                  const avHtml = isAct && stuCfg && stuCfg.species === c.species ? renderStudentAvatarHtml("card") : renderCompanionAvatar(c);
-                  const petProgPct = c.unlockedCount > 0 ? Math.max(14, Math.round((c.unlockedCount / Math.max(1, totalBadgeCount)) * 100)) : 0;
-                  const th = PET_THEMES[c.species] || { bg: "#F1F5F9", bg2: "#E2E8F0", border: "#93C5FD", accent: "#2563EB" };
-                  return `
-                    <button type="button" class="rp-pet-card ${isAct ? "active" : ""} ${c.unlockedCount > 0 ? "has-prog" : ""}" data-rp-companion="${esc(c.id)}" style="--pet-bg:${th.bg};--pet-bg-2:${th.bg2};--pet-border:${th.border};--pet-accent:${th.accent};">
-                      ${isAct ? `<span class="rp-pet-active-pill">${checkSvg}<span>Đang chọn</span></span>` : ""}
-                      <div class="rp-pet-stage">
-                        <span class="rp-pet-spark s1" aria-hidden="true">${sparkSvg}</span>
-                        <span class="rp-pet-spark s2" aria-hidden="true">${sparkSvg}</span>
-                        <div class="rp-pet-av">${avHtml}</div>
-                        <span class="rp-pet-shadow" aria-hidden="true"></span>
-                      </div>
-                      <div class="rp-pet-body">
-                        <div class="rp-pet-name">${esc(c.name)}</div>
-                        <div class="rp-pet-meta">${miniTrophySvg}<span>${c.unlockedCount}/${totalBadgeCount} huy hiệu</span></div>
-                        <div class="rp-pet-bar" aria-hidden="true"><span style="width:${petProgPct}%;"></span></div>
-                      </div>
-                    </button>
-                  `;
-                })
-                .join("");
-            })()}
+          <div class="rp-house-shell">
+            <div class="rp-house-interior">
+              <div class="rp-house-head">
+                <div class="rp-house-head-left">
+                  <span class="rp-house-ic" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V21"/></svg>
+                  </span>
+                  <div class="rp-house-head-text">
+                    <div class="rp-companions-title-row">
+                      <h2 class="rp-house-title">Ngôi nhà Bạn đồng hành</h2>
+                      <span class="rp-companions-count">${a.companions.length} bạn</span>
+                    </div>
+                    <div class="rp-house-sub">Chọn người bạn đồng hành cùng em trên bản đồ lộ trình &amp; tủ huy hiệu.</div>
+                  </div>
+                </div>
+                <button type="button" class="rp-companions-cta" data-rp-action="open-avatar"><span>Tùy chỉnh trang phục</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/></svg></button>
+              </div>
+              <div class="rp-pet-grid">
+                ${(() => {
+                  const stuCfg = getStudentAvatarConfig();
+                  const PET_THEMES = {
+                    fox: { bg: "#FFF4E6", border: "#F4C29A", hover: "#EA9453" },
+                    lion: { bg: "#FEFCE8", border: "#F3D78B", hover: "#E5B93C" },
+                    panda: { bg: "#FDF2F8", border: "#F2C4D0", hover: "#E38EA6" },
+                    frog: { bg: "#ECFDF5", border: "#B6E3C6", hover: "#68C48B" },
+                    pig: { bg: "#FFF1F2", border: "#F4C1C9", hover: "#E78697" },
+                    bunny: { bg: "#FEFCE8", border: "#F3D192", hover: "#E6AD4C" },
+                    cat: { bg: "#F0F9FF", border: "#B5DCF2", hover: "#6BB7E2" },
+                    dino: { bg: "#ECFDF5", border: "#BCE4C6", hover: "#6EC685" },
+                    poodle: { bg: "#EFF6FF", border: "#BAD5F6", hover: "#6EA6EC" },
+                    capybara: { bg: "#FFF7ED", border: "#EDCBA7", hover: "#DC9E62" },
+                    corgi: { bg: "#FFFBEB", border: "#F3D596", hover: "#E5B24C" },
+                    owl: { bg: "#F5F3FF", border: "#D2BFEF", hover: "#A382DC" }
+                  };
+                  const checkSvg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8"/></svg>`;
+                  const miniTrophySvg = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.5H4a2 2 0 0 0-2 2v.5a3.2 3.2 0 0 0 3.2 3.2h.9l-.6-5.7Zm9 0H16a2 2 0 0 1 2 2v.5a3.2 3.2 0 0 1-3.2 3.2h-.9l.6-5.7ZM9.2 12.4h1.6v3.3h2.4a.9.9 0 1 1 0 1.8H6.8a.9.9 0 1 1 0-1.8h2.4v-3.3Z" opacity=".48"/><path d="M5.5 2.8A1.4 1.4 0 0 1 6.9 1.4h6.2a1.4 1.4 0 0 1 1.4 1.4v4.4a4.5 4.5 0 0 1-9 0V2.8Z"/></svg>`;
+                  const stuChildForHouse = getStudentAvatarChild();
+                  return a.companions
+                    .map((c) => {
+                      const isAct = c.id === activeCompanion.id;
+                      let avHtml;
+                      if (isAct && stuCfg && stuCfg.species === c.species) {
+                        avHtml = renderStudentAvatarHtml("card");
+                      } else if (window.TruongNhaAvatar && typeof window.TruongNhaAvatar.getSpeciesConfig === "function") {
+                        const compCfg = window.TruongNhaAvatar.getSpeciesConfig(stuChildForHouse, c.species, c.bg);
+                        avHtml = window.TruongNhaAvatar.renderAvatarSvg(compCfg, { ariaLabel: c.name });
+                      } else {
+                        avHtml = renderCompanionAvatar(c);
+                      }
+                      const petProgPct = c.unlockedCount > 0 ? Math.max(12, Math.round((c.unlockedCount / Math.max(1, totalBadgeCount)) * 100)) : 0;
+                      const th = PET_THEMES[c.species] || { bg: "#F1F5F9", border: "#CBD5E1", hover: "#60A5FA" };
+                      return `
+                        <div class="rp-pet-cell">
+                          <button type="button" class="rp-pet-card ${isAct ? "active" : ""} ${c.unlockedCount > 0 ? "has-prog" : ""}" data-rp-companion="${esc(c.id)}" style="--pet-bg:${th.bg};--pet-border:${th.border};--pet-border-hover:${th.hover};">
+                            ${isAct ? `<span class="rp-pet-active-pill">${checkSvg}<span>Đang chọn</span></span>` : ""}
+                            <div class="rp-pet-window">${avHtml}</div>
+                            <div class="rp-pet-body">
+                              <div class="rp-pet-name">${esc(c.name)}</div>
+                              <div class="rp-pet-meta">${miniTrophySvg}<span>${c.unlockedCount}/${totalBadgeCount} huy hiệu</span></div>
+                              <div class="rp-pet-bar" aria-hidden="true"><span style="width:${petProgPct}%;"></span></div>
+                            </div>
+                          </button>
+                        </div>
+                      `;
+                    })
+                    .join("");
+                })()}
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -3089,7 +3157,7 @@
                 const bodySectionHtml = isEmpty
                   ? `
                     <div class="rp-class-empty-panel">
-                      <span class="rp-ic-tile blue" aria-hidden="true">${RP_ICONS.users}</span>
+                      ${emptyIllus("classroom", "sm")}
                       <div class="rp-class-empty-copy">
                         <div class="rp-class-empty-title">Chưa có học sinh tham gia</div>
                         <div class="rp-class-empty-sub">Tạo ngày ${esc(c.createdAt)} · Gửi mã <strong>${esc(c.code)}</strong> hoặc nhập danh sách lớp để bắt đầu giao bài.</div>
@@ -3173,7 +3241,7 @@
           </div>`
         : `
           <div class="fam-card rp-class-empty-state">
-            <span class="rp-ic-tile blue" aria-hidden="true">${RP_ICONS.users}</span>
+            ${emptyIllus("search", "lg")}
             <div style="font-size:15px;font-weight:800;color:var(--ink);">Không tìm thấy lớp học phù hợp</div>
             <div class="rp-row-sub">Thử xoá bộ lọc hoặc nhập lại tên lớp, khối, mã lớp khác.</div>
             <button type="button" class="rp-btn-blue" data-rp-class-filter="all" data-rp-reset-search="1">Xem tất cả lớp</button>
@@ -3288,7 +3356,7 @@
                       `;
                         })
                         .join("")
-                    : `<div class="rp-row-sub">Chưa có bài nào được giao cho lớp này.</div>`
+                    : `<div class="rp-empty-inline">${emptyIllus("clipboard", "md")}<div class="rp-empty-sub">Chưa có bài nào được giao cho lớp này.</div></div>`
                 }
               </div>
             </section>
@@ -3367,7 +3435,7 @@
                       `
                           )
                           .join("")
-                      : `<tr><td colspan="5">Chưa có học sinh nào trong nhóm lọc này.</td></tr>`
+                      : `<tr><td colspan="5"><div class="rp-table-empty">${emptyIllus("classroom", "md")}<span>Chưa có học sinh nào trong nhóm lọc này.</span></div></td></tr>`
                   }
                 </tbody>
               </table>
@@ -3453,7 +3521,7 @@
                     `
                         )
                         .join("")
-                    : `<tr><td colspan="4">Chưa có dữ liệu bảng điểm cho lớp này.</td></tr>`
+                    : `<tr><td colspan="4"><div class="rp-table-empty">${emptyIllus("clipboard", "md")}<span>Chưa có dữ liệu bảng điểm cho lớp này.</span></div></td></tr>`
                 }
               </tbody>
             </table>
@@ -3483,7 +3551,7 @@
               `
                   )
                   .join("")
-              : `<div class="rp-row-sub">Chưa có câu hỏi nào gửi Trợ lý trong lớp này.</div>`
+              : `<div class="rp-empty-inline">${emptyIllus("inbox", "md")}<div class="rp-empty-sub">Chưa có câu hỏi nào gửi Trợ lý trong lớp này.</div></div>`
           }
         </section>
       `;
@@ -3624,7 +3692,7 @@
 
     const leftBodyHtml = isAdmin
       ? `<div class="rp-empty-inline">
-           <span class="rp-empty-ic" aria-hidden="true">${RP_ICONS.shield}</span>
+           ${emptyIllus("queue", "md")}
            <div class="rp-empty-title">Hàng chờ đang trống</div>
            <div class="rp-empty-sub">Chưa có bản nháp hoặc học liệu chờ duyệt trong phạm vi ${esc(scope.subjectName)} ${scope.grade}.</div>
            <button type="button" class="rp-btn-soft" data-rp-nav="moderation">Xem ${DATA.admin.moderationCounts.published} học liệu đã xuất bản ›</button>
@@ -3649,7 +3717,7 @@
                .join("")}
            </div>`
         : `<div class="rp-empty-inline">
-             <span class="rp-empty-ic" aria-hidden="true">${RP_ICONS.pencil}</span>
+             ${emptyIllus("books", "md")}
              <div class="rp-empty-title">Chưa có học liệu đang soạn</div>
              <div class="rp-empty-sub">Tạo bản nháp mới trong phạm vi ${esc(scope.subjectName)} ${scope.grade} để bắt đầu biên soạn.</div>
              <button type="button" class="rp-btn-soft" data-rp-nav="studio">+ Mở xưởng soạn</button>
@@ -4021,7 +4089,7 @@
             : "";
       panelBodyHtml = `
         <div class="rp-mod-empty-stage ${stageMeta.tone}">
-          <div class="rp-mod-empty-ic" aria-hidden="true">${stageMeta.icon}</div>
+          ${emptyIllus(ui.modStage === "feedback" ? "inbox" : "queue", "lg")}
           <h3 class="rp-mod-empty-title">${esc(stageMeta.emptyTitle)}</h3>
           <p class="rp-mod-empty-sub">${esc(stageMeta.emptySub)}</p>
           <div class="rp-mod-empty-actions">
@@ -4393,7 +4461,7 @@
           .join("")
       : `
         <div class="fam-card rp-class-empty-state">
-          <span class="rp-ic-tile blue" aria-hidden="true">${RP_ICONS.layers}</span>
+          ${emptyIllus("search", "lg")}
           <div style="font-size:15px;font-weight:800;color:var(--ink);">Không tìm thấy câu hỏi nào khớp bộ lọc</div>
           <div class="rp-row-sub">Thử xoá bớt điều kiện lọc hoặc tìm với từ khoá ngắn gọn hơn.</div>
           <button type="button" class="rp-btn-blue" data-rp-action="q-reset">Xoá bộ lọc</button>
@@ -4557,8 +4625,8 @@
         ];
     if (!tabs.some((t) => t.id === ui.inboxTab)) ui.inboxTab = tabs[0].id;
 
-    let leftHtml = `<div class="rp-row-sub" style="padding:18px 6px;">Chưa có tin nhắn nào trong thư mục này.</div>`;
-    let rightHtml = `<div class="rp-row-sub" style="padding:36px 12px;text-align:center;">Hộp này đang trống.</div>`;
+    let leftHtml = `<div class="rp-empty-inline">${emptyIllus("inbox", "md")}<div class="rp-empty-sub">Chưa có tin nhắn nào trong thư mục này.</div></div>`;
+    let rightHtml = `<div class="rp-empty-inline" style="min-height:220px;">${emptyIllus("inbox", "lg")}<div class="rp-empty-sub">Hộp này đang trống.</div></div>`;
 
     if (isTeacher && ui.inboxTab === "sent") {
       const sel = gv.sentThreads.find((x) => x.id === ui.inboxSelectedId) || gv.sentThreads[0];
@@ -5129,8 +5197,25 @@
         const picked = companions.find((c) => c.id === ui.studentCompanionId);
         if (picked && window.TruongNhaAvatar && typeof window.TruongNhaAvatar.setConfig === "function") {
           const stuChild = getStudentAvatarChild();
-          const cur = window.TruongNhaAvatar.getConfig(stuChild);
-          window.TruongNhaAvatar.setConfig(stuChild, Object.assign({}, cur, { species: picked.species, bg: picked.bg || cur.bg }));
+          if (typeof window.TruongNhaAvatar.switchSpecies === "function") {
+            window.TruongNhaAvatar.switchSpecies(stuChild, picked.species, picked.bg);
+          } else {
+            window.TruongNhaAvatar.setConfig(stuChild, {
+              species: picked.species,
+              color: "native",
+              expression: "cute",
+              hat: "none",
+              scarf: "none",
+              headphones: "none",
+              glasses: "none",
+              outfit: "none",
+              bag: "none",
+              shoes: "none",
+              motion: "idle",
+              bg: picked.bg || "sunshine",
+              accColors: {}
+            });
+          }
         }
         renderCurrent();
         return;

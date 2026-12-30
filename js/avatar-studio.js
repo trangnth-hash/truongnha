@@ -685,6 +685,49 @@
     return base;
   }
 
+  const SPECIES_DEFAULT_BG = {
+    fox: "forest",
+    lion: "sunshine",
+    panda: "peach",
+    frog: "mountain",
+    pig: "peach",
+    bunny: "sunshine",
+    cat: "bamboo",
+    dino: "garden",
+    poodle: "winter",
+    capybara: "desert",
+    corgi: "sunshine",
+    owl: "space"
+  };
+
+  function getSpeciesDefaultConfig(species, fallbackBg) {
+    const normSp = normalizeSpecies(species);
+    const bg = fallbackBg || SPECIES_DEFAULT_BG[normSp] || "sunshine";
+    return normalizeConfig({
+      species: normSp,
+      color: "native",
+      expression: "cute",
+      hat: "none",
+      scarf: "none",
+      headphones: "none",
+      glasses: "none",
+      outfit: "none",
+      bag: "none",
+      shoes: "none",
+      motion: "idle",
+      bg: bg,
+      accColors: {}
+    }, getDefaultConfig(null));
+  }
+
+  function cloneCfg(cfg) {
+    const copy = Object.assign({}, cfg || {});
+    if (cfg && cfg.accColors && typeof cfg.accColors === "object") {
+      copy.accColors = Object.assign({}, cfg.accColors);
+    }
+    return copy;
+  }
+
   function getConfig(child) {
     const def = getDefaultConfig(child);
     if (!child || !child.id) return def;
@@ -694,11 +737,49 @@
     return normalizeConfig(saved, def);
   }
 
+  function getSpeciesConfig(child, species, fallbackBg) {
+    const normSp = normalizeSpecies(species);
+    const def = getSpeciesDefaultConfig(normSp, fallbackBg);
+    if (!child || !child.id) return def;
+    const store = loadStore();
+    const spSaved = store[child.id + "::" + normSp];
+    if (spSaved && typeof spSaved === "object") {
+      return normalizeConfig(spSaved, def);
+    }
+    const active = store[child.id];
+    if (active && typeof active === "object" && normalizeSpecies(active.species) === normSp) {
+      return normalizeConfig(active, def);
+    }
+    return def;
+  }
+
   function setConfig(child, cfg) {
     if (!child || !child.id) return;
     const store = loadStore();
-    store[child.id] = normalizeConfig(cfg, getDefaultConfig(child));
+    const next = normalizeConfig(cfg, getSpeciesDefaultConfig(cfg && cfg.species, cfg && cfg.bg));
+    store[child.id] = next;
+    store[child.id + "::" + next.species] = next;
     saveStore(store);
+  }
+
+  function switchSpecies(child, species, fallbackBg) {
+    const normSp = normalizeSpecies(species);
+    const def = getSpeciesDefaultConfig(normSp, fallbackBg);
+    if (!child || !child.id) return def;
+    const store = loadStore();
+    const curRaw = store[child.id];
+    if (curRaw && typeof curRaw === "object") {
+      const cur = normalizeConfig(curRaw, getDefaultConfig(child));
+      store[child.id + "::" + cur.species] = cur;
+    }
+    const spSaved = store[child.id + "::" + normSp];
+    const next = spSaved && typeof spSaved === "object"
+      ? normalizeConfig(spSaved, def)
+      : def;
+    store[child.id] = next;
+    store[child.id + "::" + normSp] = next;
+    saveStore(store);
+    return next;
   }
 
   const NATIVE_SPECIES_COLORS = {
@@ -4476,7 +4557,11 @@
      ------------------------------------------------------------------------ */
   function startEditing(child) {
     studioState.childId = child ? child.id : null;
-    studioState.draft = getConfig(child);
+    studioState.draft = cloneCfg(getConfig(child));
+    studioState.draftBySpecies = {};
+    if (studioState.draft && studioState.draft.species) {
+      studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
+    }
     studioState.activeCat = "species";
     studioState.activeAccSub = "hat";
   }
@@ -4768,21 +4853,15 @@
       if (!studioState.draft) startEditing(child);
       const targetField = optBtn.dataset.avField || studioState.activeCat;
       if (targetField === "species") {
-        const nextSpecies = normalizeSpecies(optBtn.dataset.avOpt);
-        studioState.draft.species = nextSpecies;
-        studioState.draft.color = "native";
-        if (SPECIES_3D.has(nextSpecies)) {
-          studioState.draft.motion = studioState.draft.motion || "idle";
-          if (!OUTFITS_3D_IDS.has(studioState.draft.outfit)) studioState.draft.outfit = "none";
-          if (!HEAD_HATS_3D_IDS.has(studioState.draft.hat)) studioState.draft.hat = "none";
-          if (!SCARVES_3D_IDS.has(studioState.draft.scarf)) studioState.draft.scarf = "none";
-          if (!HEADPHONES_3D_IDS.has(studioState.draft.headphones)) studioState.draft.headphones = "none";
-          if (!GLASSES_3D_IDS.has(studioState.draft.glasses)) studioState.draft.glasses = "none";
-          if (!BAGS_3D_IDS.has(studioState.draft.bag)) studioState.draft.bag = "none";
-          if (!SHOES_3D_IDS.has(studioState.draft.shoes)) studioState.draft.shoes = "none";
-        } else {
-          studioState.draft.motion = studioState.draft.motion || "idle";
+        if (!studioState.draftBySpecies) studioState.draftBySpecies = {};
+        if (studioState.draft && studioState.draft.species) {
+          studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
         }
+        const nextSpecies = normalizeSpecies(optBtn.dataset.avOpt);
+        const existing = studioState.draftBySpecies[nextSpecies];
+        studioState.draft = existing
+          ? cloneCfg(existing)
+          : cloneCfg(getSpeciesConfig(child, nextSpecies));
       } else if (targetField === "expression" && (SPECIES_3D.has(studioState.draft.species) || studioState.draft.motion)) {
         studioState.draft.motion = optBtn.dataset.avOpt;
       } else if (SPECIES_3D.has(studioState.draft.species)) {
@@ -4832,7 +4911,10 @@
       } else if (act === "back") {
         if (callbacks && callbacks.onBack) callbacks.onBack();
       } else if (act === "reset") {
-        studioState.draft = getDefaultConfig(child);
+        studioState.draft = getSpeciesDefaultConfig(studioState.draft ? studioState.draft.species : getDefaultConfig(child).species);
+        if (studioState.draftBySpecies && studioState.draft.species) {
+          studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
+        }
         if (callbacks && callbacks.onRerender) callbacks.onRerender();
       } else if (act === "random") {
         const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
@@ -4883,6 +4965,18 @@
         triggerMotionBounce();
         if (callbacks && callbacks.onRerender) callbacks.onRerender();
       } else if (act === "save") {
+        if (child && child.id && studioState.draftBySpecies) {
+          const store = loadStore();
+          Object.keys(studioState.draftBySpecies).forEach((sp) => {
+            if (!studioState.draft || sp !== studioState.draft.species) {
+              store[child.id + "::" + sp] = normalizeConfig(
+                studioState.draftBySpecies[sp],
+                getSpeciesDefaultConfig(sp)
+              );
+            }
+          });
+          saveStore(store);
+        }
         setConfig(child, studioState.draft);
         if (callbacks && callbacks.onSave) callbacks.onSave(studioState.draft);
       }
@@ -5258,7 +5352,9 @@
 
   window.TruongNhaAvatar = {
     getConfig,
+    getSpeciesConfig,
     setConfig,
+    switchSpecies,
     renderAvatarHtml,
     renderMiniAvatarHtml,
     renderMascotHtml,

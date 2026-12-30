@@ -10,6 +10,8 @@
   if (!FDATA) return;
 
   const ORIGIN_BASE = "https://staging-truongnha.saokhue.io";
+  const emptyIllus = (kind, size) =>
+    window.TruongNhaEmptyIllus ? window.TruongNhaEmptyIllus.render(kind, size) : "";
 
   const famState = {
     childId: FDATA.children[0]?.id || "",
@@ -801,7 +803,7 @@
             `
             )
             .join("")
-        : `<div class="sky-item-card empty"><div class="sky-item-sub">Chưa giao bài nào cho ${esc(child.name)}.</div></div>`;
+        : `<div class="sky-item-card empty">${emptyIllus("clipboard", "sm")}<div class="sky-item-sub">Chưa giao bài nào cho ${esc(child.name)}.</div></div>`;
 
     const nextCards =
       child.next && child.next.length
@@ -1133,16 +1135,16 @@
         : null;
     const avatarBg = avatarCfg && avatarCfg.bg ? avatarCfg.bg : "";
     const ROADMAP_BG_MAP = {
-      garden: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=2",
-      sunshine: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=2",
-      forest: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=2",
-      bamboo: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=2",
-      mountain: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=2",
-      peach: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=2",
-      winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=2",
-      desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=7",
-      city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=2",
-      space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=2"
+      garden: "./assets/illustrations/roadmap-garden-bg-3d.jpg?v=bright1",
+      sunshine: "./assets/illustrations/roadmap-sunshine-bg-3d.jpg?v=bright1",
+      forest: "./assets/illustrations/roadmap-forest-bg-3d.jpg?v=bright1",
+      bamboo: "./assets/illustrations/roadmap-bamboo-bg-3d.jpg?v=bright1",
+      mountain: "./assets/illustrations/roadmap-mountain-bg-3d.jpg?v=bright1",
+      peach: "./assets/illustrations/roadmap-peach-bg-3d.jpg?v=bright1",
+      winter: "./assets/illustrations/roadmap-winter-bg-3d.jpg?v=bright1",
+      desert: "./assets/illustrations/roadmap-desert-bg-3d.jpg?v=bright1",
+      city: "./assets/illustrations/roadmap-city-bg-3d.jpg?v=bright1",
+      space: "./assets/illustrations/roadmap-space-bg-3d.jpg?v=bright1"
     };
     const roadmapTheme = Object.prototype.hasOwnProperty.call(ROADMAP_BG_MAP, avatarBg)
       ? avatarBg
@@ -1350,7 +1352,7 @@
     if (!mon.length) {
       return `
         <div class="fam-empty">
-          <div class="fam-empty-ic" aria-hidden="true">${KPI_ICONS.target}</div>
+          ${emptyIllus("clipboard", "md")}
           <p>Chưa có dữ liệu mục tiêu môn học cho ${esc(child.name)}.</p>
         </div>
       `;
@@ -1461,7 +1463,7 @@
                 `;
               })
               .join("")
-          : `<div class="yccd-kb-empty">Chưa có bài học</div>`;
+          : `<div class="yccd-kb-empty">${emptyIllus("books", "sm")}<span>Chưa có bài học</span></div>`;
 
         const moreBtnHtml =
           bandItems.length > KANBAN_LIMIT
@@ -1506,7 +1508,7 @@
     if (!history.length) {
       return `
         <div class="fam-empty">
-          <div class="fam-empty-ic" aria-hidden="true">${BADGE_ICONS.clock}</div>
+          ${emptyIllus("clipboard", "md")}
           <p>${esc(child.name)} chưa có bài luyện nào trong 60 ngày qua.</p>
         </div>
       `;
@@ -1652,7 +1654,7 @@
     if (!skills.length) {
       return `
         <div class="fam-empty">
-          <div class="fam-empty-svg" aria-hidden="true">${GARDEN_SVGS.seed}</div>
+          ${emptyIllus("garden", "md")}
           <p>Chưa ghi nhận kỹ năng nào cho ${esc(child.name)}.</p>
         </div>
       `;
@@ -1767,7 +1769,7 @@
           .join("")
       : `
         <div class="fam-empty garden-empty">
-          <div class="fam-empty-svg" aria-hidden="true">${GARDEN_SVGS.sprout}</div>
+          ${emptyIllus("garden", "md")}
           <p>Chưa có kỹ năng nào ở trạng thái này.</p>
           <button type="button" class="fam-btn-soft" data-skill-stage="all">Xem tất cả trạng thái</button>
         </div>
@@ -1917,6 +1919,7 @@
         <div class="praise-board">
           <div class="praise-card-wrap">
             <div class="praise-card praise-empty">
+              ${emptyIllus("inbox", "md")}
               <p>Chưa có lời khích lệ nào cho ${esc(child.name)}.</p>
             </div>
           </div>
@@ -2165,7 +2168,7 @@
       if (!items.length) {
         return `
           <div class="fam-empty">
-            <div class="fam-empty-ic" aria-hidden="true">${KPI_ICONS.check}</div>
+            ${emptyIllus("search", "md")}
             <p>Không tìm thấy bài học hoặc yêu cầu phù hợp.</p>
           </div>
         `;

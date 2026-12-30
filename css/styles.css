@@ -4218,6 +4218,8 @@ main.wrap {
 
 .sky-item-card.empty {
   justify-content: center;
+  align-items: center;
+  gap: 10px;
   padding: 13px 14px;
   text-align: center;
 }
@@ -5371,8 +5373,8 @@ button.fam-ykpi:hover {
 }
 
 .roadmap-scene--space {
-  background: #1D296B;
-  border-color: #3B49A8;
+  background: #3E46B8;
+  border-color: #6B74E8;
   box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.32);
 }
 
@@ -7141,7 +7143,12 @@ button.fam-ykpi:hover {
 }
 
 .yccd-kb-empty {
-  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 8px;
   text-align: center;
   font-size: 11.5px;
   font-weight: 500;
@@ -9051,8 +9058,10 @@ button.fam-ykpi:hover {
 }
 
 .praise-card.praise-empty {
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   text-align: center;
   padding: 24px 18px 24px 26px;
   color: var(--ink-muted);
@@ -9061,6 +9070,53 @@ button.fam-ykpi:hover {
 
 .praise-card.praise-empty p {
   margin: 0;
+}
+
+/* Shared neutral illustration container for all empty states */
+.tn-empty-illus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.tn-empty-illus.is-lg {
+  width: 152px;
+  height: 114px;
+  margin: 0 auto 12px;
+}
+
+.tn-empty-illus.is-md {
+  width: 112px;
+  height: 84px;
+  margin: 0 auto 8px;
+}
+
+.tn-empty-illus.is-sm {
+  width: 68px;
+  height: 52px;
+  margin: 0;
+}
+
+.tn-empty-illus svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rp-table-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 14px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .fam-empty {
