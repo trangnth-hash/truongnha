@@ -1020,7 +1020,9 @@ nav a.on::after {
   display: block;
 }
 .movie.is-playing .tn-movie-tag,
-.movie.is-playing .tn-movie-dur {
+.movie.is-playing .tn-movie-dur,
+.movie.has-started .tn-movie-tag,
+.movie.has-started .tn-movie-dur {
   opacity: 0;
   pointer-events: none;
 }

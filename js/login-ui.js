@@ -1,16 +1,15 @@
 /* ==========================================================================
    TRƯỜNG NHÀ UI — LOGIC MÀN HÌNH ĐĂNG NHẬP VỞ KẺ NGANG (NHÃN VỞ)
-   Hỗ trợ: Email OTP · Mật khẩu · Thẻ học sinh · Đăng ký · 5 vai trò
+   Hỗ trợ: Google · Email OTP (mã 6 số) · Thẻ học sinh · Đăng ký · 5 vai trò
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const st = {
-    mode: "otp", // 'otp' | 'otp-verify' | 'password' | 'card' | 'register'
+    mode: "otp", // 'otp' | 'otp-verify' | 'card' | 'register'
+    otpOrigin: "otp", // 'otp' | 'register'
     email: "",
-    password: "",
-    showPassword: false,
     cardCode: "",
     cardPin: "",
     regRole: "student",
@@ -18,6 +17,16 @@
     error: "",
     bound: false
   };
+
+  const GOOGLE_ICON_SVG = `<svg class="login-google-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.27 14.29a7.18 7.18 0 0 1 0-4.58V6.62H1.29a11.98 11.98 0 0 0 0 10.76l3.98-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96Z"/></svg>`;
+
+  const GOOGLE_DEMO_ACCOUNTS = [
+    { role: "student", name: "Nguyễn Minh An", email: "minhan.hs@truong.edu.vn", label: "Học sinh", initials: "MA", color: "#2563EB" },
+    { role: "parent", name: "Nguyễn Thu Trang", email: "thutrang.ph@gmail.com", label: "Phụ huynh", initials: "TT", color: "#0D9488" },
+    { role: "teacher", name: "Cô Nguyễn Lan", email: "co.lan.gv@truong.edu.vn", label: "Giáo viên", initials: "NL", color: "#7C3AED" },
+    { role: "author", name: "Trần Minh Đức", email: "duc.tacgia@truongnha.vn", label: "Tác giả", initials: "MĐ", color: "#D97706" },
+    { role: "admin", name: "Lê Quản Trị", email: "qtnd@truongnha.vn", label: "Quản trị nội dung", initials: "QT", color: "#DC2626" }
+  ];
 
   function esc(str) {
     return String(str ?? "")
@@ -44,14 +53,13 @@
     return "parent";
   }
 
-  function renderModeTabs(activeMode) {
+  function renderMethodTabs(activeMode) {
     const tabs = [
-      { id: "otp", label: "Mã OTP" },
-      { id: "password", label: "Mật khẩu" },
+      { id: "otp", label: "Email" },
       { id: "card", label: "Thẻ học sinh" }
     ];
     return `
-      <div class="login-mode-tabs" role="tablist" aria-label="Cách đăng nhập">
+      <div class="login-mode-tabs is-two" role="tablist" aria-label="Cách đăng nhập khác">
         ${tabs
           .map((t) => {
             const active = activeMode === t.id;
@@ -64,11 +72,6 @@
 
   function renderCardBody() {
     const errHtml = st.error ? `<div class="login-error-msg" role="alert">${esc(st.error)}</div>` : "";
-    const metaRight = `
-      <div class="login-card-meta">
-        <button type="button" class="login-help-btn" data-login-modal="guide" title="Hướng dẫn đăng nhập" aria-label="Hướng dẫn đăng nhập">?</button>
-      </div>
-    `;
     const legalFoot = `
       <div class="login-legal-foot">
         <button type="button" class="login-legal-link" data-login-modal="privacy">Chính sách quyền riêng tư</button>
@@ -78,11 +81,11 @@
     `;
 
     if (st.mode === "otp-verify") {
+      const fromReg = st.otpOrigin === "register";
       return `
-        <button type="button" class="login-back-btn" data-login-mode="otp">‹ Đổi email khác</button>
+        <button type="button" class="login-back-btn" data-login-mode="${fromReg ? "register" : "otp"}">‹ Đổi email khác</button>
         <div class="login-card-head">
           <h1 class="login-card-title">Nhập mã 6 số</h1>
-          ${metaRight}
         </div>
         ${errHtml}
         <p class="login-helper-text login-helper-left">
@@ -96,55 +99,53 @@
         <div class="login-otp-sample-row">
           <button type="button" class="login-text-link" data-login-action="fill-sample-otp">Điền nhanh mã mẫu 482 913</button>
         </div>
-        <button type="button" class="login-submit-btn" data-login-action="verify-otp">Đăng nhập</button>
+        <button type="button" class="login-submit-btn" data-login-action="verify-otp">${fromReg ? "Hoàn tất đăng ký" : "Đăng nhập"}</button>
         ${legalFoot}
       `;
     }
 
-    if (st.mode === "password") {
+    if (st.mode === "register") {
+      const roles = [
+        { id: "student", label: "Học sinh" },
+        { id: "teacher", label: "Giáo viên" },
+        { id: "parent", label: "Phụ huynh" }
+      ];
       return `
         <div class="login-card-head">
           <div>
-            <h1 class="login-card-title">Đăng nhập</h1>
-            <p class="login-card-sub">Mở vở ra, tiếp tục bài học hôm qua</p>
+            <h1 class="login-card-title">Đăng ký</h1>
+            <p class="login-card-sub">Tạo tài khoản mới với Google hoặc email</p>
           </div>
-          ${metaRight}
         </div>
-        ${renderModeTabs("password")}
         ${errHtml}
-        <form data-login-form="password" novalidate>
+        <div class="login-field-label">Bạn là</div>
+        <div class="login-role-pills" role="radiogroup" aria-label="Bạn là">
+          ${roles.map((r) => `<button type="button" class="login-role-pill ${st.regRole === r.id ? "active" : ""}" data-login-reg-role="${r.id}">${esc(r.label)}</button>`).join("")}
+        </div>
+        <button type="button" class="login-google-btn" data-login-action="google-register">
+          ${GOOGLE_ICON_SVG}
+          <span>Đăng ký bằng Google</span>
+        </button>
+        <div class="login-divider"><span>hoặc nhận mã qua email</span></div>
+        <form data-login-form="register" novalidate>
           <div class="login-field">
-            <label for="login-email-pw">Email</label>
+            <label for="login-email-reg">Email</label>
             <div class="login-input-wrap">
-              <input id="login-email-pw" class="login-input" type="email" data-login-bind="email" value="${esc(st.email)}" placeholder="ten@truong.edu.vn" autocomplete="username" />
+              <input id="login-email-reg" class="login-input" type="email" data-login-bind="email" value="${esc(st.email)}" placeholder="ten@truong.edu.vn" />
             </div>
           </div>
-          <div class="login-field">
-            <label for="login-password-input">Mật khẩu</label>
-            <div class="login-input-wrap">
-              <input id="login-password-input" class="login-input is-has-toggle" type="${st.showPassword ? "text" : "password"}" data-login-bind="password" value="${esc(st.password)}" placeholder="Nhập mật khẩu" autocomplete="current-password" />
-              <button type="button" class="login-eye-btn" data-login-action="toggle-pw">${st.showPassword ? "Ẩn" : "Hiện"}</button>
-            </div>
-          </div>
-          <button type="submit" class="login-submit-btn">Đăng nhập</button>
+          <button type="submit" class="login-submit-btn">Gửi mã 6 số</button>
         </form>
-        <p class="login-helper-text">Chưa có mật khẩu: đăng nhập bằng mã OTP rồi tự đặt ở Tài khoản của tôi.</p>
-        <div class="login-reg-row">Chưa có tài khoản? <button type="button" class="login-text-link" data-login-mode="register">Đăng ký</button></div>
+        <p class="login-helper-text">Không cần mật khẩu: mã 6 số tới hộp thư sau vài giây.</p>
+        <div class="login-reg-row">Đã có tài khoản? <button type="button" class="login-text-link" data-login-mode="otp">Đăng nhập</button></div>
         ${legalFoot}
       `;
     }
 
-    if (st.mode === "card") {
-      return `
-        <div class="login-card-head">
-          <div>
-            <h1 class="login-card-title">Đăng nhập</h1>
-            <p class="login-card-sub">Nhập hai mã in trên thẻ thầy cô phát</p>
-          </div>
-          ${metaRight}
-        </div>
-        ${renderModeTabs("card")}
-        ${errHtml}
+    // Mặc định: Google riêng ở trên + 2 tab (Email | Thẻ học sinh)
+    const isCard = st.mode === "card";
+    const tabBody = isCard
+      ? `
         <form data-login-form="card" novalidate>
           <div class="login-field">
             <label for="login-card-code">Mã đăng nhập</label>
@@ -163,66 +164,34 @@
           </div>
           <button type="submit" class="login-submit-btn">Vào học ngay</button>
         </form>
-        <div class="login-reg-row">Chưa có tài khoản? <button type="button" class="login-text-link" data-login-mode="register">Đăng ký</button></div>
-        ${legalFoot}
-      `;
-    }
-
-    if (st.mode === "register") {
-      const roles = [
-        { id: "student", label: "Học sinh" },
-        { id: "teacher", label: "Giáo viên" },
-        { id: "parent", label: "Phụ huynh" }
-      ];
-      return `
-        <div class="login-card-head">
-          <div>
-            <h1 class="login-card-title">Đăng ký</h1>
-            <p class="login-card-sub">Tạo tài khoản mới chỉ với email</p>
-          </div>
-          ${metaRight}
-        </div>
-        ${errHtml}
-        <form data-login-form="register" novalidate>
-          <div class="login-field-label">Bạn là</div>
-          <div class="login-role-pills" role="radiogroup" aria-label="Bạn là">
-            ${roles.map((r) => `<button type="button" class="login-role-pill ${st.regRole === r.id ? "active" : ""}" data-login-reg-role="${r.id}">${esc(r.label)}</button>`).join("")}
-          </div>
+      `
+      : `
+        <form data-login-form="otp" novalidate>
           <div class="login-field">
-            <label for="login-email-reg">Email</label>
+            <label for="login-email-otp">Email</label>
             <div class="login-input-wrap">
-              <input id="login-email-reg" class="login-input" type="email" data-login-bind="email" value="${esc(st.email)}" placeholder="ten@truong.edu.vn" />
+              <input id="login-email-otp" class="login-input" type="email" data-login-bind="email" value="${esc(st.email)}" placeholder="ten@truong.edu.vn" autocomplete="username" />
             </div>
           </div>
           <button type="submit" class="login-submit-btn">Gửi mã 6 số</button>
         </form>
         <p class="login-helper-text">Không cần mật khẩu: mã 6 số tới hộp thư sau vài giây.</p>
-        <div class="login-reg-row">Đã có tài khoản? <button type="button" class="login-text-link" data-login-mode="otp">Đăng nhập</button></div>
-        ${legalFoot}
       `;
-    }
 
-    // Mặc định: Email OTP
     return `
       <div class="login-card-head">
         <div>
           <h1 class="login-card-title">Đăng nhập</h1>
-          <p class="login-card-sub">Mở vở ra, tiếp tục bài học hôm qua</p>
         </div>
-        ${metaRight}
       </div>
-      ${renderModeTabs("otp")}
       ${errHtml}
-      <form data-login-form="otp" novalidate>
-        <div class="login-field">
-          <label for="login-email-otp">Email</label>
-          <div class="login-input-wrap">
-            <input id="login-email-otp" class="login-input" type="email" data-login-bind="email" value="${esc(st.email)}" placeholder="ten@truong.edu.vn" autocomplete="username" />
-          </div>
-        </div>
-        <button type="submit" class="login-submit-btn">Gửi mã 6 số</button>
-      </form>
-      <p class="login-helper-text">Không cần mật khẩu: mã 6 số tới hộp thư sau vài giây.</p>
+      <button type="button" class="login-google-btn" data-login-action="google">
+        ${GOOGLE_ICON_SVG}
+        <span>Đăng nhập bằng Google</span>
+      </button>
+      <div class="login-divider"><span>hoặc</span></div>
+      ${renderMethodTabs(isCard ? "card" : "otp")}
+      ${tabBody}
       <div class="login-reg-row">Chưa có tài khoản? <button type="button" class="login-text-link" data-login-mode="register">Đăng ký</button></div>
       ${legalFoot}
     `;
@@ -287,7 +256,9 @@
         <section class="login-card-col">
           <div class="login-card">
             <div class="login-nb-holes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <div class="login-nb-ribbon" aria-hidden="true"></div>
+            <button type="button" class="login-nb-ribbon" data-login-modal="guide" title="Hướng dẫn đăng nhập" aria-label="Hướng dẫn đăng nhập">
+              <span class="login-nb-ribbon-q" aria-hidden="true">?</span>
+            </button>
             <div class="login-card-inner">
               ${renderCardBody()}
             </div>
@@ -329,7 +300,7 @@
                     </div>
                   </div>
                 </div>
-                <p class="lg-caption"><span class="lg-step-num">1</span>Chọn Đăng nhập bằng mã OTP, gõ email, bấm Gửi mã. Có Google thì bấm Đăng nhập bằng Google.</p>
+                <p class="lg-caption"><span class="lg-step-num">1</span>Bấm Đăng nhập bằng Google, hoặc chọn tab Email, gõ email rồi bấm Gửi mã 6 số.</p>
               </div>
 
               <div class="login-guide-step lg-row-e lg-step-2">
@@ -383,12 +354,12 @@
                 <div class="lg-stage" aria-hidden="true">
                   <div class="lg-ui">
                     <div class="lg-btn lg-btn-outline lg-btn-cardmode">
-                      Đăng nhập bằng thẻ
+                      Thẻ học sinh
                       <span class="lg-tap lg-tap-c2"></span>
                     </div>
                   </div>
                 </div>
-                <p class="lg-caption"><span class="lg-step-num">2</span>Chọn Đăng nhập bằng thẻ.</p>
+                <p class="lg-caption"><span class="lg-step-num">2</span>Chọn tab Thẻ học sinh.</p>
               </div>
 
               <div class="login-guide-step lg-row-c lg-step-3">
@@ -449,6 +420,56 @@
     }
   }
 
+  function openGooglePicker(preferredRole) {
+    const api = appApi();
+    if (!api || typeof api.openModal !== "function") {
+      submitRole(preferredRole || "student");
+      return;
+    }
+    const list = preferredRole
+      ? [
+          ...GOOGLE_DEMO_ACCOUNTS.filter((a) => a.role === preferredRole),
+          ...GOOGLE_DEMO_ACCOUNTS.filter((a) => a.role !== preferredRole)
+        ]
+      : GOOGLE_DEMO_ACCOUNTS;
+    const rowsHtml = list
+      .map((acc) => {
+        const isPref = preferredRole && acc.role === preferredRole;
+        return `
+          <button type="button" class="login-gpick-item${isPref ? " is-preferred" : ""}" data-google-pick-role="${acc.role}">
+            <span class="login-gpick-av" style="background:${acc.color}">${esc(acc.initials)}</span>
+            <span class="login-gpick-meta">
+              <strong>${esc(acc.name)}</strong>
+              <small>${esc(acc.email)}</small>
+            </span>
+            <span class="login-gpick-role">${esc(acc.label)}</span>
+          </button>
+        `;
+      })
+      .join("");
+    api.openModal(
+      "ĐĂNG NHẬP BẰNG GOOGLE",
+      "Chọn tài khoản Google",
+      `
+        <div class="login-gpick-wrap">
+          <div class="login-gpick-head">${GOOGLE_ICON_SVG}<span>Tài khoản thử nghiệm (chọn để tiếp tục tới Trường Nhà)</span></div>
+          <div class="login-gpick-list">${rowsHtml}</div>
+        </div>
+      `,
+      `<button type="button" class="btn-secondary" data-close-modal="preview-modal">Hủy</button>`
+    );
+    const modal = document.getElementById("preview-modal");
+    if (modal) {
+      modal.querySelectorAll("[data-google-pick-role]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.dataset.googlePickRole;
+          modal.hidden = true;
+          submitRole(picked);
+        });
+      });
+    }
+  }
+
   function submitRole(role) {
     const api = appApi();
     if (api && typeof api.loginAs === "function") {
@@ -488,9 +509,10 @@
       const actBtn = e.target.closest("[data-login-action]");
       if (!actBtn) return;
       const act = actBtn.dataset.loginAction;
-      if (act === "toggle-pw") {
-        st.showPassword = !st.showPassword;
-        render();
+      if (act === "google") {
+        openGooglePicker(null);
+      } else if (act === "google-register") {
+        openGooglePicker(st.regRole || "student");
       } else if (act === "fill-sample-otp") {
         st.otpDigits = ["4", "8", "2", "9", "1", "3"];
         st.error = "";
@@ -502,7 +524,7 @@
           render();
           return;
         }
-        submitRole(detectRoleFromEmail(st.email));
+        submitRole(st.otpOrigin === "register" ? (st.regRole || "student") : detectRoleFromEmail(st.email));
       }
     });
 
@@ -535,16 +557,10 @@
           return;
         }
         st.error = "";
+        st.otpOrigin = "otp";
         st.otpDigits = ["", "", "", "", "", ""];
         st.mode = "otp-verify";
         render();
-      } else if (kind === "password") {
-        if (!st.email.trim()) {
-          st.error = "Vui lòng nhập email.";
-          render();
-          return;
-        }
-        submitRole(detectRoleFromEmail(st.email));
       } else if (kind === "card") {
         if (!st.cardCode.trim()) {
           st.error = "Vui lòng nhập Mã đăng nhập trên thẻ học sinh.";
@@ -558,7 +574,11 @@
           render();
           return;
         }
-        submitRole(st.regRole || "student");
+        st.error = "";
+        st.otpOrigin = "register";
+        st.otpDigits = ["", "", "", "", "", ""];
+        st.mode = "otp-verify";
+        render();
       }
     });
   }
@@ -568,20 +588,21 @@
       return st.mode;
     },
     restoreMode(mode) {
-      if (["otp", "password", "card", "register"].includes(mode)) {
+      if (mode === "password") {
+        st.mode = "otp";
+      } else if (["otp", "card", "register"].includes(mode)) {
         st.mode = mode;
       }
     },
     render(initialMode) {
       if (initialMode) {
-        st.mode = initialMode;
-        if (initialMode === "otp") st.password = "";
+        st.mode = initialMode === "password" ? "otp" : initialMode;
       }
       st.error = "";
       render();
     },
     setMode(mode) {
-      st.mode = mode || "otp";
+      st.mode = mode && mode !== "password" ? mode : "otp";
       st.error = "";
       render();
     }

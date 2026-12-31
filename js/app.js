@@ -832,7 +832,7 @@
       params.delete("chuong");
       if (window.TruongNhaLogin && typeof window.TruongNhaLogin.getMode === "function") {
         const mode = window.TruongNhaLogin.getMode();
-        if (["password", "card", "register"].includes(mode)) params.set("mode", mode);
+        if (["card", "register"].includes(mode)) params.set("mode", mode);
       }
     } else if (state.view === "intro") {
       params.set("tab", "gioi-thieu");

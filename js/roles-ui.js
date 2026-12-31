@@ -352,11 +352,18 @@
     const cfg = getStudentAvatarConfig();
     const sp = cfg && cfg.species ? cfg.species : "";
     const bySpecies = sp ? companions.find((c) => c.species === sp) : null;
-    if (bySpecies) {
-      ui.studentCompanionId = bySpecies.id;
-      return bySpecies;
-    }
-    return companions.find((c) => c.id === ui.studentCompanionId) || companions[0] || { id: "cao-cam", name: "Cáo Cam", species: "fox", bg: "sunshine" };
+    const found =
+      bySpecies ||
+      companions.find((c) => c.id === ui.studentCompanionId) ||
+      companions[0] ||
+      { id: "cao-cam", name: "Cáo Cam", species: "fox", bg: "sunshine" };
+    if (bySpecies) ui.studentCompanionId = bySpecies.id;
+    const av = window.TruongNhaAvatar;
+    const displayName =
+      av && typeof av.getDisplayName === "function"
+        ? av.getDisplayName(getStudentAvatarChild(), found.species)
+        : found.name;
+    return Object.assign({}, found, { name: displayName });
   }
 
   function renderStudentAvatarHtml(mode) {
@@ -2224,26 +2231,29 @@
                     corgi: { bg: "#FFFBEB", border: "#F3D596", hover: "#E5B24C" },
                     owl: { bg: "#F5F3FF", border: "#D2BFEF", hover: "#A382DC" }
                   };
-                  const checkSvg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8"/></svg>`;
+                  const checkSvg = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 6.5 11.7 13 4.8"/></svg>`;
                   const miniTrophySvg = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.5H4a2 2 0 0 0-2 2v.5a3.2 3.2 0 0 0 3.2 3.2h.9l-.6-5.7Zm9 0H16a2 2 0 0 1 2 2v.5a3.2 3.2 0 0 1-3.2 3.2h-.9l.6-5.7ZM9.2 12.4h1.6v3.3h2.4a.9.9 0 1 1 0 1.8H6.8a.9.9 0 1 1 0-1.8h2.4v-3.3Z" opacity=".48"/><path d="M5.5 2.8A1.4 1.4 0 0 1 6.9 1.4h6.2a1.4 1.4 0 0 1 1.4 1.4v4.4a4.5 4.5 0 0 1-9 0V2.8Z"/></svg>`;
                   const stuChildForHouse = getStudentAvatarChild();
                   return a.companions
                     .map((c) => {
                       const isAct = c.id === activeCompanion.id;
+                      const displayName =
+                        window.TruongNhaAvatar && typeof window.TruongNhaAvatar.getDisplayName === "function"
+                          ? window.TruongNhaAvatar.getDisplayName(stuChildForHouse, c.species)
+                          : c.name;
                       let avHtml;
                       if (isAct && stuCfg && stuCfg.species === c.species) {
                         avHtml =
                           window.TruongNhaAvatar && typeof window.TruongNhaAvatar.renderAvatarSvg === "function"
                             ? window.TruongNhaAvatar.renderAvatarSvg(stuCfg, {
-                                className: "fam-mascot-svg",
-                                ariaLabel: c.name,
+                                ariaLabel: displayName,
                                 preserveAspectRatio: "xMidYMid slice"
                               })
                             : renderStudentAvatarHtml("card");
                       } else if (window.TruongNhaAvatar && typeof window.TruongNhaAvatar.getSpeciesConfig === "function") {
                         const compCfg = window.TruongNhaAvatar.getSpeciesConfig(stuChildForHouse, c.species, c.bg);
                         avHtml = window.TruongNhaAvatar.renderAvatarSvg(compCfg, {
-                          ariaLabel: c.name,
+                          ariaLabel: displayName,
                           preserveAspectRatio: "xMidYMid slice"
                         });
                       } else {
@@ -2254,10 +2264,10 @@
                       return `
                         <div class="rp-pet-cell">
                           <button type="button" class="rp-pet-card ${isAct ? "active" : ""} ${c.unlockedCount > 0 ? "has-prog" : ""}" data-rp-companion="${esc(c.id)}" style="--pet-bg:${th.bg};--pet-border:${th.border};--pet-border-hover:${th.hover};">
-                            ${isAct ? `<span class="rp-pet-active-pill">${checkSvg}<span>Đang chọn</span></span>` : ""}
+                            ${isAct ? `<span class="rp-pet-active-pill" title="Đang chọn" aria-label="Đang chọn">${checkSvg}</span>` : ""}
                             <div class="rp-pet-window">${avHtml}</div>
                             <div class="rp-pet-body">
-                              <div class="rp-pet-name">${esc(c.name)}</div>
+                              <div class="rp-pet-name">${esc(displayName)}</div>
                               <div class="rp-pet-meta">${miniTrophySvg}<span>${c.unlockedCount}/${totalBadgeCount} huy hiệu</span></div>
                               <div class="rp-pet-bar" aria-hidden="true"><span style="width:${petProgPct}%;"></span></div>
                             </div>
@@ -5753,6 +5763,12 @@
     });
 
     el.addEventListener("keydown", (e) => {
+      if (ui.role === "student" && ui.studentSubPage === "avatar" && window.TruongNhaAvatar && typeof window.TruongNhaAvatar.handleKeydown === "function" && e.target.closest(".avstudio-page")) {
+        const handled = window.TruongNhaAvatar.handleKeydown(e, getStudentAvatarChild(), {
+          onRerender: () => renderCurrent({ keepSubPage: true })
+        });
+        if (handled) return;
+      }
       const form = e.target.closest(".rp-student-search");
       if (e.key !== "Escape" || !form) return;
       const toggle = el.querySelector(`[aria-controls="${form.id}"][aria-expanded="true"]`);
@@ -5771,6 +5787,9 @@
     });
 
     el.addEventListener("input", (e) => {
+      if (ui.role === "student" && ui.studentSubPage === "avatar" && window.TruongNhaAvatar && typeof window.TruongNhaAvatar.handleInput === "function" && e.target.closest(".avstudio-page")) {
+        if (window.TruongNhaAvatar.handleInput(e)) return;
+      }
       if (e.target.matches("[data-rp-class-search]")) {
         const start = e.target.selectionStart;
         const end = e.target.selectionEnd;

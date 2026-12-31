@@ -558,11 +558,47 @@
     bg: BACKGROUNDS
   };
 
+  const SPECIES_DEFAULT_NAMES = {
+    fox: "Cáo Cam",
+    lion: "Sư Tử",
+    panda: "Gấu Trúc",
+    frog: "Ếch Xanh",
+    pig: "Heo Hồng",
+    bunny: "Thỏ Vàng",
+    cat: "Mèo Bông",
+    dino: "Khủng Long",
+    poodle: "Poodle Xù",
+    capybara: "Capybara",
+    corgi: "Chó Corgi",
+    owl: "Cú Thông Thái"
+  };
+
+  function getDefaultSpeciesName(species) {
+    return SPECIES_DEFAULT_NAMES[normalizeSpecies(species)] || "Bạn đồng hành";
+  }
+
+  function sanitizeCustomName(raw, species) {
+    if (typeof raw !== "string") return "";
+    const cleaned = raw.trim().replace(/\s+/g, " ").slice(0, 24).trim();
+    if (!cleaned) return "";
+    if (cleaned === getDefaultSpeciesName(species)) return "";
+    return cleaned;
+  }
+
+  function getDisplayName(child, species) {
+    const cfg = species ? getSpeciesConfig(child, species) : getConfig(child);
+    const sp = normalizeSpecies(cfg && cfg.species ? cfg.species : species);
+    const custom = sanitizeCustomName(cfg && cfg.customName, sp);
+    return custom || getDefaultSpeciesName(sp);
+  }
+
   const studioState = {
     activeCat: "species",
     activeAccSub: "hat",
     draft: null,
-    childId: null
+    childId: null,
+    editingName: false,
+    pendingName: ""
   };
 
   let svgUid = 0;
@@ -682,6 +718,7 @@
     if (!BAGS.some((b) => b.id === base.bag)) base.bag = "none";
     if (!SHOES.some((s) => s.id === base.shoes)) base.shoes = "none";
     base.accColors = normalizeAccColors(base.accColors, base);
+    base.customName = sanitizeCustomName(base.customName, base.species);
     return base;
   }
 
@@ -716,7 +753,8 @@
       shoes: "none",
       motion: "idle",
       bg: bg,
-      accColors: {}
+      accColors: {},
+      customName: ""
     }, getDefaultConfig(null));
   }
 
@@ -4565,6 +4603,27 @@
     }
     studioState.activeCat = "species";
     studioState.activeAccSub = "hat";
+    studioState.editingName = false;
+    studioState.pendingName = "";
+  }
+
+  function commitPendingName() {
+    if (!studioState.editingName || !studioState.draft) return;
+    const sp = normalizeSpecies(studioState.draft.species);
+    studioState.draft.customName = sanitizeCustomName(studioState.pendingName, sp);
+    if (!studioState.draftBySpecies) studioState.draftBySpecies = {};
+    studioState.draftBySpecies[sp] = cloneCfg(studioState.draft);
+    studioState.editingName = false;
+    studioState.pendingName = "";
+  }
+
+  function getSavedCustomNameForSpecies(child, species) {
+    const sp = normalizeSpecies(species);
+    if (studioState.draftBySpecies && studioState.draftBySpecies[sp]) {
+      return sanitizeCustomName(studioState.draftBySpecies[sp].customName, sp);
+    }
+    const saved = getSpeciesConfig(child, sp);
+    return sanitizeCustomName(saved && saved.customName, sp);
   }
 
   function renderColorSwatch(opt, draftSpecies) {
@@ -4782,6 +4841,36 @@
               <span>“Xin chào! Hôm nay mình cùng học thật vui nhé!”</span>
             </div>
 
+            ${(() => {
+              const defaultName = getDefaultSpeciesName(draft.species);
+              const customName = sanitizeCustomName(draft.customName, draft.species);
+              const displayName = customName || defaultName;
+              const editPencilSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.7 4.4a2.8 2.8 0 0 1 3.96 0l.94.94a2.8 2.8 0 0 1 0 3.96L17.9 11l-4.9-4.9 1.7-1.7Z" opacity=".45"/><path d="m13 6.1 4.9 4.9-8.1 8.1a3 3 0 0 1-1.35.78l-3.9 1.05a1.1 1.1 0 0 1-1.34-1.34l1.05-3.9a3 3 0 0 1 .78-1.35L13 6.1Z"/></svg>`;
+              const checkNameSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.03 6.97a1.25 1.25 0 0 1 0 1.77l-8.5 8.5a1.25 1.25 0 0 1-1.77 0l-4-4a1.25 1.25 0 1 1 1.77-1.77l3.12 3.12 7.62-7.62a1.25 1.25 0 0 1 1.76 0Z"/></svg>`;
+              const closeNameSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.47 6.47a1.25 1.25 0 0 1 1.77 0L12 10.23l3.76-3.76a1.25 1.25 0 1 1 1.77 1.77L13.77 12l3.76 3.76a1.25 1.25 0 0 1-1.77 1.77L12 13.77l-3.76 3.76a1.25 1.25 0 0 1-1.77-1.77L10.23 12 6.47 8.24a1.25 1.25 0 0 1 0-1.77Z"/></svg>`;
+              if (studioState.editingName) {
+                return `
+                  <div class="avstudio-name-block is-editing">
+                    <div class="avstudio-name-editor">
+                      <input type="text" class="avstudio-name-input" data-av-name-input maxlength="24" value="${esc(studioState.pendingName)}" placeholder="${esc(defaultName)}" aria-label="Nhập tên mới cho bạn đồng hành" />
+                      <button type="button" class="avstudio-name-btn is-save" data-av-action="confirm-name" title="Xác nhận tên" aria-label="Xác nhận tên">${checkNameSvg}</button>
+                      <button type="button" class="avstudio-name-btn is-cancel" data-av-action="cancel-name" title="Hủy" aria-label="Hủy">${closeNameSvg}</button>
+                    </div>
+                    <div class="avstudio-name-hint">Tối đa 24 ký tự · Nhấn Enter để xong</div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="avstudio-name-block">
+                  <button type="button" class="avstudio-name-pill" data-av-action="edit-name" title="Đổi tên bạn đồng hành" aria-label="Đổi tên bạn đồng hành">
+                    <span class="avstudio-name-text">${esc(displayName)}</span>
+                    <span class="avstudio-name-edit-ic" aria-hidden="true">${editPencilSvg}</span>
+                  </button>
+                  ${customName ? `<div class="avstudio-name-species">${esc(defaultName)}</div>` : ""}
+                </div>
+              `;
+            })()}
+
             <div class="avstudio-presets-block">
               <div class="avstudio-presets-title">Gợi ý nhanh</div>
               <div class="avstudio-presets-grid">${presetsHtml}</div>
@@ -4853,6 +4942,7 @@
       if (!studioState.draft) startEditing(child);
       const targetField = optBtn.dataset.avField || studioState.activeCat;
       if (targetField === "species") {
+        commitPendingName();
         if (!studioState.draftBySpecies) studioState.draftBySpecies = {};
         if (studioState.draft && studioState.draft.species) {
           studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
@@ -4892,9 +4982,16 @@
 
     const presetBtn = e.target.closest("[data-av-preset]");
     if (presetBtn) {
+      commitPendingName();
       const found = PRESETS.find((p) => p.id === presetBtn.dataset.avPreset);
       if (found) {
-        studioState.draft = Object.assign({}, found.cfg);
+        if (!studioState.draftBySpecies) studioState.draftBySpecies = {};
+        if (studioState.draft && studioState.draft.species) {
+          studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
+        }
+        const nextSp = normalizeSpecies(found.cfg.species);
+        const keptName = getSavedCustomNameForSpecies(child, nextSp);
+        studioState.draft = Object.assign({}, found.cfg, { customName: keptName });
         triggerMotionBounce();
         if (callbacks && callbacks.onRerender) callbacks.onRerender();
       }
@@ -4904,22 +5001,52 @@
     const actBtn = e.target.closest("[data-av-action]");
     if (actBtn) {
       const act = actBtn.dataset.avAction;
-      if (act === "toggle-motion") {
+      if (act === "edit-name") {
+        if (!studioState.draft) startEditing(child);
+        studioState.editingName = true;
+        studioState.pendingName = studioState.draft.customName || getDefaultSpeciesName(studioState.draft.species);
+        if (callbacks && callbacks.onRerender) callbacks.onRerender();
+        if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+          window.requestAnimationFrame(() => {
+            const inp = document.querySelector(".avstudio-page [data-av-name-input]");
+            if (inp) {
+              inp.focus();
+              inp.select();
+            }
+          });
+        }
+      } else if (act === "confirm-name") {
+        commitPendingName();
+        triggerMotionBounce();
+        if (callbacks && callbacks.onRerender) callbacks.onRerender();
+      } else if (act === "cancel-name") {
+        studioState.editingName = false;
+        studioState.pendingName = "";
+        if (callbacks && callbacks.onRerender) callbacks.onRerender();
+      } else if (act === "toggle-motion") {
         studioState.draft.motion = studioState.draft.motion ? "" : "idle";
         studioState.activeCat = "expression";
         if (callbacks && callbacks.onRerender) callbacks.onRerender();
       } else if (act === "back") {
         if (callbacks && callbacks.onBack) callbacks.onBack();
       } else if (act === "reset") {
+        studioState.editingName = false;
+        studioState.pendingName = "";
         studioState.draft = getSpeciesDefaultConfig(studioState.draft ? studioState.draft.species : getDefaultConfig(child).species);
         if (studioState.draftBySpecies && studioState.draft.species) {
           studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
         }
         if (callbacks && callbacks.onRerender) callbacks.onRerender();
       } else if (act === "random") {
+        commitPendingName();
+        if (!studioState.draftBySpecies) studioState.draftBySpecies = {};
+        if (studioState.draft && studioState.draft.species) {
+          studioState.draftBySpecies[studioState.draft.species] = cloneCfg(studioState.draft);
+        }
         const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
         const pickVal = (arr) => arr[Math.floor(Math.random() * arr.length)];
         const pickedSpecies = pick(SPECIES);
+        const keptName = getSavedCustomNameForSpecies(child, pickedSpecies);
         if (SPECIES_3D.has(pickedSpecies)) {
           let randHat = pickVal([...HEAD_HATS_3D_IDS]);
           const randScarf = pickVal([...SCARVES_3D_IDS]);
@@ -4940,7 +5067,8 @@
             bag: Math.random() < 0.45 ? "backpack" : "none",
             shoes: pickVal([...SHOES_3D_IDS]),
             motion: "idle",
-            bg: pick(BACKGROUNDS)
+            bg: pick(BACKGROUNDS),
+            customName: keptName
           };
           const randAccColors = {};
           ACC_COLOR_SLOTS.forEach((slot) => {
@@ -4959,12 +5087,14 @@
             hat: pick(HATS),
             glasses: Math.random() < 0.45 ? pick(GLASSES) : "none",
             outfit: pick(OUTFITS),
-            bg: pick(BACKGROUNDS)
+            bg: pick(BACKGROUNDS),
+            customName: keptName
           };
         }
         triggerMotionBounce();
         if (callbacks && callbacks.onRerender) callbacks.onRerender();
       } else if (act === "save") {
+        commitPendingName();
         if (child && child.id && studioState.draftBySpecies) {
           const store = loadStore();
           Object.keys(studioState.draftBySpecies).forEach((sp) => {
@@ -4983,6 +5113,37 @@
       return true;
     }
 
+    return false;
+  }
+
+  function handleInput(e) {
+    if (e && e.target && e.target.matches && e.target.matches("[data-av-name-input]")) {
+      studioState.pendingName = e.target.value;
+      return true;
+    }
+    return false;
+  }
+
+  function handleKeydown(e, _child, callbacks) {
+    if (!e || !e.target || !e.target.matches || !e.target.matches("[data-av-name-input]")) {
+      return false;
+    }
+    if (e.isComposing || e.keyCode === 229) return true;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commitPendingName();
+      triggerMotionBounce();
+      if (callbacks && callbacks.onRerender) callbacks.onRerender();
+      return true;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      studioState.editingName = false;
+      studioState.pendingName = "";
+      if (callbacks && callbacks.onRerender) callbacks.onRerender();
+      return true;
+    }
     return false;
   }
 
@@ -5353,6 +5514,8 @@
   window.TruongNhaAvatar = {
     getConfig,
     getSpeciesConfig,
+    getDefaultSpeciesName,
+    getDisplayName,
     setConfig,
     switchSpecies,
     renderAvatarHtml,
@@ -5361,6 +5524,8 @@
     renderAvatarSvg,
     startEditing,
     renderStudioPage,
-    handleClick
+    handleClick,
+    handleInput,
+    handleKeydown
   };
 })();

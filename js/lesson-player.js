@@ -1,7 +1,7 @@
 /* ==========================================================================
    TRƯỜNG NHÀ UI — TRÌNH PHÁT BÀI HỌC (window.TruongNhaPlayer)
    - Bài giảng / bài tương tác (HTML 16:9): phát trong khung iframe, có phím ← →
-   - Bộ câu hỏi: pick · tf · order · sort · match · short · cloze · open
+   - Bộ câu hỏi: pick · multi · tf · order · sort · match · short · cloze · open
    Nội dung nằm trong assets/lessons/ (index.js, decks/, quiz/, media/, vendor/)
    ========================================================================== */
 (function () {
@@ -205,6 +205,141 @@
         }
       });
     } catch (_) {}
+  }
+
+  let activeResultMaster = null;
+  let activeResultNodes = [];
+
+  function stopResultSound() {
+    const master = activeResultMaster;
+    const nodes = activeResultNodes;
+    activeResultMaster = null;
+    activeResultNodes = [];
+    if (!master && !nodes.length) return;
+    try {
+      if (audioCtx && master && master.gain) {
+        const now = audioCtx.currentTime;
+        const cur = Math.max(0.0001, master.gain.value || 1);
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(cur, now);
+        master.gain.linearRampToValueAtTime(0.0001, now + 0.06);
+        nodes.forEach((n) => {
+          try { n.stop(now + 0.07); } catch (_) {}
+        });
+      } else {
+        nodes.forEach((n) => {
+          try { n.stop(); } catch (_) {}
+        });
+      }
+    } catch (_) {}
+  }
+
+  function playResultSound(tier) {
+    const validTier = ["perfect", "great", "good", "encourage", "retry"].includes(tier) ? tier : "good";
+    stopResultSound();
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return validTier;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const master = audioCtx.createGain();
+      master.gain.setValueAtTime(1, now);
+      master.connect(audioCtx.destination);
+      const nodes = [];
+      activeResultMaster = master;
+      activeResultNodes = nodes;
+
+      const tone = (freq, offset, dur, peak, type = "sine", harmonic = 0) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const safePeak = Math.max(0.001, peak || 0.09);
+        const start = now + offset;
+        const end = start + Math.max(0.05, dur);
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(safePeak, start + 0.014);
+        gain.gain.exponentialRampToValueAtTime(0.0001, end);
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(start);
+        osc.stop(end + 0.02);
+        nodes.push(osc);
+        if (harmonic > 0) {
+          const ov = audioCtx.createOscillator();
+          const ovg = audioCtx.createGain();
+          ov.type = "triangle";
+          ov.frequency.setValueAtTime(freq * 2, start);
+          ovg.gain.setValueAtTime(0.0001, start);
+          ovg.gain.exponentialRampToValueAtTime(Math.max(0.0005, safePeak * harmonic), start + 0.014);
+          ovg.gain.exponentialRampToValueAtTime(0.0001, Math.max(start + 0.04, start + dur * 0.85));
+          ov.connect(ovg);
+          ovg.connect(master);
+          ov.start(start);
+          ov.stop(end + 0.02);
+          nodes.push(ov);
+        }
+      };
+
+      const chord = (freqs, offset, dur, peak, type = "triangle") => {
+        freqs.forEach((f, idx) => {
+          tone(f, offset + idx * 0.012, dur, peak, type, 0);
+        });
+      };
+
+      if (validTier === "perfect") {
+        // Grand Victory Fanfare + Star Sparkle Shimmer (~1.4s)
+        tone(523.25, 0.04, 0.16, 0.095, "triangle", 0.2);
+        tone(659.25, 0.14, 0.16, 0.1, "triangle", 0.2);
+        tone(783.99, 0.24, 0.18, 0.105, "triangle", 0.22);
+        tone(1046.5, 0.36, 0.24, 0.115, "sine", 0.24);
+        tone(783.99, 0.48, 0.14, 0.09, "triangle", 0.18);
+        tone(1046.5, 0.60, 0.58, 0.12, "sine", 0.25);
+        chord([523.25, 659.25, 783.99], 0.60, 0.62, 0.048, "triangle");
+        tone(1318.51, 0.74, 0.28, 0.045, "sine", 0);
+        tone(1567.98, 0.85, 0.3, 0.045, "sine", 0);
+        tone(2093.0, 0.97, 0.32, 0.045, "sine", 0);
+      } else if (validTier === "great") {
+        // Bright Celebratory Chime Fanfare (~1.1s)
+        tone(523.25, 0.04, 0.15, 0.09, "triangle", 0.18);
+        tone(587.33, 0.14, 0.15, 0.092, "triangle", 0.18);
+        tone(659.25, 0.24, 0.16, 0.098, "triangle", 0.2);
+        tone(783.99, 0.36, 0.18, 0.105, "sine", 0.2);
+        tone(1046.5, 0.48, 0.52, 0.115, "sine", 0.22);
+        chord([523.25, 659.25, 783.99], 0.48, 0.52, 0.044, "triangle");
+      } else if (validTier === "good") {
+        // Upbeat Positive Achievement Jingle (~0.9s)
+        tone(392.0, 0.04, 0.16, 0.09, "sine", 0.16);
+        tone(493.88, 0.16, 0.16, 0.095, "sine", 0.16);
+        tone(587.33, 0.28, 0.18, 0.1, "sine", 0.18);
+        tone(783.99, 0.42, 0.42, 0.108, "sine", 0.18);
+        tone(493.88, 0.42, 0.4, 0.05, "triangle", 0);
+      } else if (validTier === "encourage") {
+        // Warm Hopeful Encouraging Cadence (~0.92s)
+        tone(329.63, 0.04, 0.18, 0.072, "sine", 0.12);
+        tone(392.0, 0.18, 0.18, 0.075, "sine", 0.12);
+        tone(440.0, 0.32, 0.18, 0.078, "sine", 0.12);
+        tone(392.0, 0.46, 0.18, 0.07, "sine", 0.1);
+        tone(493.88, 0.58, 0.34, 0.075, "sine", 0.14);
+        tone(329.63, 0.58, 0.34, 0.036, "triangle", 0);
+      } else {
+        // Soft Sympathetic Gentle "Try Again" Cue (~0.92s)
+        tone(329.63, 0.04, 0.22, 0.072, "sine", 0);
+        tone(293.66, 0.24, 0.24, 0.068, "sine", 0);
+        tone(261.63, 0.46, 0.44, 0.07, "sine", 0);
+        tone(196.0, 0.46, 0.44, 0.045, "sine", 0);
+      }
+
+      const cleanupDelay = validTier === "perfect" ? 1500 : validTier === "great" ? 1200 : 1050;
+      setTimeout(() => {
+        if (activeResultMaster === master) {
+          activeResultMaster = null;
+          activeResultNodes = [];
+        }
+      }, cleanupDelay);
+    } catch (_) {}
+    return validTier;
   }
 
   function clearCorrectFx(stageEl) {
@@ -773,6 +908,7 @@
 
   function close() {
     if (!root || root.hidden) return;
+    stopResultSound();
     closeLightbox();
     closeDrawer();
     closeScratchpad();
@@ -1794,6 +1930,7 @@
     }
 
     function resetInteractiveAttempt() {
+      stopResultSound();
       st.resultsBySid = {};
       st.checkedSids = {};
       st.doneSids = {};
@@ -1848,24 +1985,30 @@
       let sub = "Thử làm lại một lần nữa để nhớ bài thật chắc nào.";
       let pctHead = "CHÍNH XÁC";
       let avState = "sad";
-      if (pct === 100) {
+      let soundTier = "retry";
+      if (pct >= 95) {
         tier = "is-gold";
-        headline = "Hoàn hảo!";
-        sub = "Không sai câu nào! Em chinh phục xuất sắc thử thách tương tác.";
+        headline = pct === 100 ? "Hoàn hảo!" : "Quá xuất sắc!";
+        sub = pct === 100
+          ? "Không sai câu nào! Em chinh phục xuất sắc thử thách tương tác."
+          : "Gần như tuyệt đối! Em chinh phục xuất sắc thử thách tương tác.";
         pctHead = "TUYỆT VỜI";
         avState = "celebrating";
+        soundTier = "perfect";
       } else if (pct >= 80) {
         tier = "is-gold";
         headline = "Xuất sắc!";
         sub = "Em đã nắm rất vững kiến thức bài này rồi đấy.";
         pctHead = "XUẤT SẮC";
         avState = "celebrating";
+        soundTier = "great";
       } else if (pct >= 50) {
         tier = "is-blue";
         headline = "Khá lắm!";
         sub = "Em làm rất tốt, luyện thêm chút nữa là đạt 100% nhé.";
         pctHead = "CHÍNH XÁC";
         avState = "excited";
+        soundTier = "good";
       }
       deckFull.classList.remove("is-gold", "is-blue", "is-warm");
       deckFull.classList.add(tier);
@@ -1893,7 +2036,7 @@
         })
         .join("");
       deckEndEl.innerHTML = `
-        <section class="tnp-result-stage tnp-dend-stage ${tier}" aria-label="Kết quả bài tập tương tác">
+        <section class="tnp-result-stage tnp-dend-stage ${tier}" data-result-sound="${soundTier}" aria-label="Kết quả bài tập tương tác">
           <div class="tnp-res-stars" aria-label="${stars} trên 3 sao">${starRow}</div>
           <div class="tnp-res-hero-av">
             <span class="tnp-res-aura" aria-hidden="true"></span>
@@ -1960,7 +2103,7 @@
       }
       if (st.soundOn && !st.celebratedFinal) {
         st.celebratedFinal = true;
-        playTone(pct >= 80 ? "win" : pct >= 50 ? "ok" : "bad");
+        playResultSound(soundTier);
       }
       if (deckResBb) {
         deckResBb.innerHTML = `
@@ -2033,7 +2176,7 @@
       deckFull.classList.add("is-gold");
       if (st.soundOn && !st.celebratedFinal) {
         st.celebratedFinal = true;
-        playTone("win");
+        playResultSound("great");
       }
       const contentTotal = Math.max(1, st.n - 1);
       const seenContent = Math.min(
@@ -3700,6 +3843,56 @@
     let quizIdleTimer = null;
     let quizNudged = false;
     let quizNudgeIdx = 0;
+    let listenRate = 1;
+    let listenPlaying = false;
+    let listenBtnRef = null;
+    let listenSeq = 0;
+    let listenAudio = null;
+
+    function fmtAudioTime(sec) {
+      const s = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;
+      const m = Math.floor(s / 60);
+      return `${m}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function normalizeSayText(say) {
+      if (Array.isArray(say)) {
+        return say
+          .map((line) => String(line || "").replace(/^[A-Z][a-zA-Z0-9 .'-]{0,20}:\s*/, "").trim())
+          .filter(Boolean)
+          .join(" ");
+      }
+      return String(say || "").trim();
+    }
+
+    function syncListenBtn(playing) {
+      listenPlaying = Boolean(playing);
+      if (!listenBtnRef) return;
+      listenBtnRef.classList.toggle("is-playing", listenPlaying);
+      listenBtnRef.setAttribute("aria-pressed", listenPlaying ? "true" : "false");
+      const ic = listenBtnRef.querySelector(".tnp-listen-ic");
+      const lbl = listenBtnRef.querySelector(".tnp-listen-lbl");
+      if (ic) ic.innerHTML = listenPlaying ? TB_ICONS.pause : TB_ICONS.play;
+      if (lbl) lbl.textContent = listenPlaying ? "Tạm dừng" : "Nghe đoạn thu âm";
+    }
+
+    function stopQuizTts() {
+      listenSeq++;
+      syncListenBtn(false);
+      if (listenAudio) {
+        try {
+          listenAudio.pause();
+          listenAudio.removeAttribute("src");
+          listenAudio.load();
+        } catch (_) {}
+        listenAudio = null;
+      }
+      try {
+        if (typeof window !== "undefined" && window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (_) {}
+    }
 
     function clearQuizIdleTimer() {
       if (quizIdleTimer) {
@@ -3762,6 +3955,8 @@
     quizCleanup = () => {
       cancelResAnim();
       clearQuizIdleTimer();
+      stopQuizTts();
+      listenBtnRef = null;
       quizNudged = false;
       QUIZ_ACT_EVENTS.forEach((ev) => host.removeEventListener(ev, onQuizActivity));
     };
@@ -4085,6 +4280,7 @@
         });
         soundBtn.addEventListener("click", () => {
           st.soundOn = !st.soundOn;
+          if (!st.soundOn) stopResultSound();
           soundBtn.innerHTML = st.soundOn ? TB_ICONS.soundOn : TB_ICONS.soundOff;
           soundBtn.classList.toggle("is-tinted", st.soundOn);
           soundBtn.setAttribute("aria-pressed", st.soundOn ? "true" : "false");
@@ -4266,9 +4462,11 @@
       const q = makeQuestion(it);
       activeQ = q;
       const fig = renderFigure(it);
-      const sideBySide = Boolean(fig.box) && (it.type === "short" || it.type === "pick");
+      const sideBySide = Boolean(fig.box) && (it.type === "short" || it.type === "pick" || it.type === "multi");
       const hints = it.hints || [];
       clearScratch();
+      stopQuizTts();
+      listenBtnRef = null;
       hideStreakFx();
       clearCorrectFx(host);
       updateQnav();
@@ -4278,12 +4476,29 @@
       const scrollEl = host.querySelector("#tnp-quiz-scroll");
       if (scrollEl) scrollEl.scrollTop = 0;
 
+      const hasAudioFile = Boolean(it.audio);
+      const sayPlain = normalizeSayText(it.say);
+      const hasListen = Boolean(hasAudioFile || (it.listen && sayPlain) || sayPlain);
+      const listenHtml = hasListen
+        ? `<div class="tnp-listen-box" id="tnp-listen-box">
+             <button type="button" class="tnp-listen-btn" id="tnp-listen-btn" aria-pressed="false">
+               <span class="tnp-listen-ic">${TB_ICONS.play}</span>
+               <span class="tnp-listen-lbl">Nghe đoạn thu âm</span>
+               <span class="tnp-listen-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+             </button>
+             ${hasAudioFile ? `<div class="tnp-listen-prog" id="tnp-listen-prog" aria-label="Tiến độ âm thanh"><div class="tnp-listen-track" id="tnp-listen-track"><div class="tnp-listen-fill" id="tnp-listen-fill"></div></div><span class="tnp-listen-time" id="tnp-listen-time">0:00 / --:--</span></div>` : ""}
+             <button type="button" class="tnp-listen-rate" id="tnp-listen-rate" title="Đổi tốc độ đọc">${listenRate === 1 ? "1×" : "0.85×"}</button>
+             <button type="button" class="tnp-listen-script-btn" id="tnp-listen-script-btn" hidden>Hiện lời thoại</button>
+           </div>
+           ${sayPlain ? `<div class="tnp-passage tnp-listen-script" id="tnp-listen-script" hidden>${fmt(sayPlain)}</div>` : ""}`
+        : "";
       const contentHtml = sideBySide
         ? `<div class="tnp-q-split">${fig.box}<div class="tnp-answer" id="tnp-answer"></div></div>`
         : `${fig.box ? `<div class="tnp-q-figtop">${fig.box}</div>` : ""}<div class="tnp-answer" id="tnp-answer"></div>`;
       mainHost.innerHTML = `
         ${it.passage ? `<div class="tnp-passage">${fmt(it.passage)}</div>` : ""}
         <h2 class="tnp-q">${fmt(it.q || "")}</h2>
+        ${listenHtml}
         ${contentHtml}
         <div class="tnp-explain-card" id="tnp-fb" hidden></div>`;
       mainHost.classList.remove("is-enter");
@@ -4309,6 +4524,146 @@
             openLightbox(fig.inner);
           });
         });
+      }
+
+      if (hasListen) {
+        const lBtn = mainHost.querySelector("#tnp-listen-btn");
+        const lRateBtn = mainHost.querySelector("#tnp-listen-rate");
+        const lScriptBtn = mainHost.querySelector("#tnp-listen-script-btn");
+        const lScriptEl = mainHost.querySelector("#tnp-listen-script");
+        const lTrack = mainHost.querySelector("#tnp-listen-track");
+        const lFill = mainHost.querySelector("#tnp-listen-fill");
+        const lTime = mainHost.querySelector("#tnp-listen-time");
+        listenBtnRef = lBtn;
+        const canTts = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function";
+        const revealScriptFallback = () => {
+          if (lScriptBtn && lScriptEl) {
+            lScriptBtn.hidden = false;
+            lScriptBtn.textContent = "Ẩn lời thoại";
+            lScriptEl.hidden = false;
+          }
+        };
+        const syncAudioUi = () => {
+          if (!listenAudio) return;
+          const dur = listenAudio.duration;
+          const cur = listenAudio.currentTime || 0;
+          const pct = Number.isFinite(dur) && dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+          if (lFill) lFill.style.width = `${pct}%`;
+          if (lTime) lTime.textContent = `${fmtAudioTime(cur)} / ${Number.isFinite(dur) && dur > 0 ? fmtAudioTime(dur) : "--:--"}`;
+        };
+        const playTtsFallback = () => {
+          if (!canTts || !sayPlain) {
+            revealScriptFallback();
+            return;
+          }
+          const mySeq = ++listenSeq;
+          try {
+            window.speechSynthesis.cancel();
+            const utt = new SpeechSynthesisUtterance(sayPlain);
+            utt.lang = "en-US";
+            utt.rate = listenRate;
+            const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+            const pickVoice =
+              voices.find((v) => /^en[-_]US$/i.test(v.lang)) ||
+              voices.find((v) => /^en[-_]/i.test(v.lang)) ||
+              voices.find((v) => /^en/i.test(v.lang));
+            if (pickVoice) utt.voice = pickVoice;
+            utt.onend = () => { if (listenSeq === mySeq) syncListenBtn(false); };
+            utt.onerror = () => {
+              if (listenSeq === mySeq) {
+                syncListenBtn(false);
+                if (lScriptBtn) lScriptBtn.hidden = false;
+              }
+            };
+            syncListenBtn(true);
+            window.speechSynthesis.speak(utt);
+          } catch (_) {
+            syncListenBtn(false);
+            revealScriptFallback();
+          }
+        };
+
+        if (hasAudioFile && typeof Audio === "function") {
+          const aud = new Audio(it.audio);
+          aud.preload = "metadata";
+          aud.playbackRate = listenRate;
+          listenAudio = aud;
+          const mySeq = listenSeq;
+          aud.addEventListener("loadedmetadata", () => {
+            if (listenSeq === mySeq) syncAudioUi();
+          });
+          aud.addEventListener("timeupdate", () => {
+            if (listenSeq === mySeq) syncAudioUi();
+          });
+          aud.addEventListener("ended", () => {
+            if (listenSeq !== mySeq) return;
+            aud.currentTime = 0;
+            syncAudioUi();
+            syncListenBtn(false);
+          });
+          aud.addEventListener("error", () => {
+            if (listenSeq !== mySeq) return;
+            syncListenBtn(false);
+            if (lScriptBtn && lScriptEl) lScriptBtn.hidden = false;
+          });
+          if (lBtn) {
+            lBtn.addEventListener("click", () => {
+              if (!listenAudio) return;
+              if (!listenAudio.paused && !listenAudio.ended) {
+                listenAudio.pause();
+                syncListenBtn(false);
+              } else {
+                listenAudio.playbackRate = listenRate;
+                syncListenBtn(true);
+                const p = listenAudio.play();
+                if (p && typeof p.catch === "function") {
+                  p.catch(() => {
+                    syncListenBtn(false);
+                    playTtsFallback();
+                  });
+                }
+              }
+            });
+          }
+          if (lTrack) {
+            lTrack.addEventListener("click", (ev) => {
+              if (!listenAudio || !Number.isFinite(listenAudio.duration) || listenAudio.duration <= 0) return;
+              const r = lTrack.getBoundingClientRect();
+              const ratio = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
+              listenAudio.currentTime = ratio * listenAudio.duration;
+              syncAudioUi();
+            });
+          }
+          if (lRateBtn) {
+            lRateBtn.addEventListener("click", () => {
+              listenRate = listenRate === 1 ? 0.85 : 1;
+              lRateBtn.textContent = listenRate === 1 ? "1×" : "0.85×";
+              if (listenAudio) listenAudio.playbackRate = listenRate;
+            });
+          }
+        } else {
+          if (!canTts && lScriptBtn && lScriptEl) lScriptBtn.hidden = false;
+          if (lBtn) {
+            lBtn.addEventListener("click", () => {
+              if (listenPlaying) stopQuizTts();
+              else playTtsFallback();
+            });
+          }
+          if (lRateBtn) {
+            lRateBtn.addEventListener("click", () => {
+              listenRate = listenRate === 1 ? 0.85 : 1;
+              lRateBtn.textContent = listenRate === 1 ? "1×" : "0.85×";
+              if (listenPlaying) playTtsFallback();
+            });
+          }
+        }
+        if (lScriptBtn && lScriptEl) {
+          lScriptBtn.addEventListener("click", () => {
+            const showScript = lScriptEl.hidden;
+            lScriptEl.hidden = !showScript;
+            lScriptBtn.textContent = showScript ? "Ẩn lời thoại" : "Hiện lời thoại";
+          });
+        }
       }
 
       const ans = mainHost.querySelector("#tnp-answer");
@@ -4479,6 +4834,7 @@
       let sub = "Xem lại lời giải rồi thử làm lại một lần nữa để nhớ bài thật chắc nào.";
       let pctHead = "CHÍNH XÁC";
       let avState = "sad";
+      let soundTier = "retry";
       if (pct >= 95) {
         tier = "is-gold";
         headline = pct === 100 ? "Hoàn hảo!" : "Quá xuất sắc!";
@@ -4487,30 +4843,30 @@
           : "Gần như tuyệt đối! Em làm bài quá xuất sắc.";
         pctHead = "TUYỆT VỜI";
         avState = "celebrating";
-        if (st.soundOn) playTone("win");
+        soundTier = "perfect";
       } else if (pct >= 80) {
         tier = "is-gold";
         headline = "Xuất sắc!";
         sub = "Em đã nắm rất vững kiến thức bài này rồi đấy.";
         pctHead = "XUẤT SẮC";
         avState = "excited";
-        if (st.soundOn) playTone("win");
+        soundTier = "great";
       } else if (pct >= 60) {
         tier = "is-blue";
         headline = "Khá lắm!";
         sub = "Em làm rất tốt, ôn thêm chút nữa là đạt điểm tối đa.";
         pctHead = "CHÍNH XÁC";
         avState = "clap";
-        if (st.soundOn) playTone("ok");
+        soundTier = "good";
       } else if (pct >= 35) {
         tier = "is-warm";
         headline = "Cố lên nhé!";
         sub = "Sắp nắm chắc rồi! Ôn lại bài chút nữa rồi thử lại nhé.";
         pctHead = "CHÍNH XÁC";
         avState = "encourage";
-      } else {
-        if (st.soundOn) playTone("bad");
+        soundTier = "encourage";
       }
+      if (st.soundOn) playResultSound(soundTier);
       if (quizFull) {
         quizFull.classList.remove("is-gold", "is-blue", "is-warm");
         quizFull.classList.add("is-result", tier);
@@ -4539,7 +4895,7 @@
         })
         .join("");
       mainHost.innerHTML = `
-        <section class="tnp-result-stage ${tier}" aria-label="Kết quả bài tập">
+        <section class="tnp-result-stage ${tier}" data-result-sound="${soundTier}" aria-label="Kết quả bài tập">
           <div class="tnp-res-stars" aria-label="${stars} trên 3 sao">${starRow}</div>
           <div class="tnp-res-hero-av">
             <span class="tnp-res-aura" aria-hidden="true"></span>
@@ -4640,6 +4996,7 @@
           <button type="button" class="tnp-bb-btn is-ok" data-tnp="close"><span>Hoàn thành</span>${TB_ICONS.check}</button>
         </div>`;
       bottomBar.querySelector("#tnp-again").addEventListener("click", () => {
+        stopResultSound();
         st.i = 0;
         st.results = new Array(items.length).fill(null);
         st.streak = 0;
@@ -4658,7 +5015,7 @@
 
   /* ---------- Từng dạng câu hỏi ---------- */
   function makeQuestion(it) {
-    const makers = { pick, tf, order, sort, match, short, cloze, open: openq };
+    const makers = { pick, multi, tf, order, sort, match, short, cloze, open: openq };
     return (makers[it.type] || fallback)(it);
   }
 
@@ -4700,8 +5057,44 @@
     };
   }
 
+  function multi(it) {
+    const sel = new Set();
+    const ansSet = new Set(Array.isArray(it.ans) ? it.ans : []);
+    let el;
+    return {
+      mount(host) {
+        el = host;
+        host.innerHTML = `<div class="tnp-multi-hint">Chọn tất cả phương án đúng</div><div class="tnp-opts tnp-opts-multi">${it.opts.map((o, i) => `<button type="button" class="tnp-opt" data-i="${i}"><span class="tnp-key">${String.fromCharCode(65 + i)}</span><span class="tnp-opt-txt">${fmt(o)}</span></button>`).join("")}</div>`;
+        host.addEventListener("click", (e) => {
+          const b = e.target.closest(".tnp-opt");
+          if (!b || host.classList.contains("locked")) return;
+          const i = Number(b.dataset.i);
+          if (sel.has(i)) sel.delete(i);
+          else sel.add(i);
+          b.classList.toggle("on", sel.has(i));
+        });
+      },
+      check() {
+        if (sel.size === 0) return null;
+        const ok = sel.size === ansSet.size && [...ansSet].every((i) => sel.has(i));
+        const letters = [...ansSet].sort((a, b) => a - b).map((i) => String.fromCharCode(65 + i)).join(", ");
+        return { ok, detail: ok ? "" : `Đáp án đúng: ${letters}` };
+      },
+      lock() {
+        el.classList.add("locked");
+        el.querySelectorAll(".tnp-opt").forEach((b, i) => {
+          if (ansSet.has(i) && sel.has(i)) b.classList.add("right");
+          else if (ansSet.has(i) && !sel.has(i)) b.classList.add("right", "missed");
+          else if (!ansSet.has(i) && sel.has(i)) b.classList.add("wrong");
+        });
+      }
+    };
+  }
+
   function tf(it) {
     const val = it.rows.map(() => null);
+    const lblTrue = (Array.isArray(it.labels) && it.labels[0]) || "Đúng";
+    const lblFalse = (Array.isArray(it.labels) && it.labels[1]) || "Sai";
     let el;
     return {
       mount(host) {
@@ -4709,7 +5102,7 @@
         host.innerHTML = it.rows.map((r, i) => `
           <div class="tnp-tf" data-i="${i}">
             <div class="tnp-tf-t">${fmt(r.t)}</div>
-            <div class="tnp-tf-b"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div>
+            <div class="tnp-tf-b"><button type="button" data-v="1">${esc(lblTrue)}</button><button type="button" data-v="0">${esc(lblFalse)}</button></div>
           </div>`).join("");
         host.addEventListener("click", (e) => {
           const b = e.target.closest("button[data-v]");
@@ -4728,6 +5121,8 @@
       lock() {
         el.classList.add("locked");
         el.querySelectorAll(".tnp-tf").forEach((row, i) => {
+          const rowOk = val[i] === it.rows[i].v;
+          row.classList.add(rowOk ? "is-right" : "is-wrong");
           const good = it.rows[i].v ? "1" : "0";
           row.querySelectorAll("button").forEach((b) => {
             if (b.dataset.v === good) b.classList.add("right");
@@ -4783,6 +5178,8 @@
       },
       lock() {
         el.classList.add("locked");
+        const resetBtn = el.querySelector("#tnp-ord-reset");
+        if (resetBtn) resetBtn.disabled = true;
         el.querySelectorAll(".tnp-ord-out .tnp-chip.placed").forEach((chip, n) => {
           const isRight = list[Number(chip.dataset.k)].v === it.order[n];
           chip.classList.add(isRight ? "right" : "wrong");
@@ -4818,6 +5215,8 @@
       lock() {
         el.classList.add("locked");
         el.querySelectorAll(".tnp-sort").forEach((row, i) => {
+          const rowOk = val[i] === it.items[i].c;
+          row.classList.add(rowOk ? "is-right" : "is-wrong");
           row.querySelectorAll("button").forEach((b) => {
             if (Number(b.dataset.c) === it.items[i].c) b.classList.add("right");
             else if (b.classList.contains("on")) b.classList.add("wrong");
@@ -4970,8 +5369,10 @@
 
   function short(it) {
     let input;
+    let el;
     return {
       mount(host) {
+        el = host;
         host.innerHTML = `<input type="text" class="tnp-input" placeholder="Nhập câu trả lời…" autocomplete="off">`;
         input = host.querySelector("input");
         input.focus();
@@ -4982,7 +5383,10 @@
         const ok = (it.answers || []).some((a) => norm(a) === v);
         return { ok, detail: ok ? "" : `Đáp án: ${(it.answers || []).map(esc).join(" / ")}` };
       },
-      lock() { input.disabled = true; }
+      lock() {
+        if (el) el.classList.add("locked");
+        input.disabled = true;
+      }
     };
   }
 
@@ -5024,14 +5428,26 @@
         const ok = answers.every((a, n) => norm(chips[filled[n]].v) === norm(a));
         return { ok, detail: ok ? "" : `Đáp án: ${answers.map(esc).join(", ")}` };
       },
-      lock() { el.classList.add("locked"); }
+      lock() {
+        el.classList.add("locked");
+        el.querySelectorAll(".tnp-blank[data-b]").forEach((bl) => {
+          const n = Number(bl.dataset.b);
+          const isRight = filled[n] != null && norm(chips[filled[n]].v) === norm(answers[n]);
+          bl.classList.remove("on");
+          bl.classList.add(isRight ? "right" : "wrong");
+          bl.disabled = true;
+        });
+        el.querySelectorAll(".tnp-cz-pool .tnp-chip").forEach((c) => { c.disabled = true; });
+      }
     };
   }
 
   function openq(it) {
     let area;
+    let el;
     return {
       mount(host) {
+        el = host;
         host.innerHTML = `<textarea class="tnp-input area" rows="4" placeholder="Viết câu trả lời của em…"></textarea>`;
         area = host.querySelector("textarea");
       },
@@ -5039,8 +5455,11 @@
         if (!norm(area.value)) return null;
         return { ok: null, detail: it.sample ? `<strong>Gợi ý đáp án:</strong> ${fmt(it.sample)}` : "" };
       },
-      lock() { area.disabled = true; }
+      lock() {
+        if (el) el.classList.add("locked");
+        area.disabled = true;
+      }
     };
   }
-  window.TruongNhaPlayer = { open, close, has };
+  window.TruongNhaPlayer = { open, close, has, playResultSound };
 })();

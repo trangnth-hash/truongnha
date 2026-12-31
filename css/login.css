@@ -333,18 +333,25 @@ body.intro-mode .login-screen {
     0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* Dải ruy-băng đánh dấu trang màu đỏ ở góc trên-phải */
+/* Dải ruy-băng đánh dấu trang màu đỏ kiêm nút Hướng dẫn ở góc trên-phải */
 .login-nb-ribbon {
   position: absolute;
-  top: -7px;
-  right: 40px;
-  width: 32px;
-  height: 48px;
-  background: linear-gradient(180deg, #f04843 0%, #d42b26 100%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-  box-shadow: 0 5px 12px rgba(185, 28, 28, 0.28);
-  pointer-events: none;
-  z-index: 3;
+  top: -8px;
+  right: 38px;
+  width: 48px;
+  height: 68px;
+  padding: 8px 0 16px;
+  border: none;
+  background: linear-gradient(180deg, #f85149 0%, #dc2626 68%, #b91c1c 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  filter: drop-shadow(0 6px 10px rgba(185, 28, 28, 0.34));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 4;
+  transition: transform 0.16s ease, filter 0.16s ease;
 }
 
 .login-nb-ribbon::before {
@@ -353,8 +360,41 @@ body.intro-mode .login-screen {
   top: 0;
   left: 0;
   right: 0;
-  height: 7px;
-  background: rgba(127, 29, 29, 0.22);
+  height: 8px;
+  background: rgba(127, 29, 29, 0.24);
+  pointer-events: none;
+}
+
+.login-nb-ribbon-q {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #dc2626;
+  font-family: var(--f-body);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(127, 29, 29, 0.32), 0 0 0 3px rgba(255, 255, 255, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.login-nb-ribbon:hover,
+.login-nb-ribbon:focus-visible {
+  transform: translateY(2px);
+  filter: brightness(1.06) drop-shadow(0 8px 14px rgba(185, 28, 28, 0.42));
+  outline: none;
+}
+
+.login-nb-ribbon:hover .login-nb-ribbon-q,
+.login-nb-ribbon:focus-visible .login-nb-ribbon-q {
+  transform: scale(1.08);
+  box-shadow: 0 3px 8px rgba(127, 29, 29, 0.38), 0 0 0 4px rgba(255, 255, 255, 0.48);
 }
 
 .login-card-inner {
@@ -389,7 +429,8 @@ body.intro-mode .login-screen {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 30px;
+  padding-right: 56px;
+  margin-bottom: 20px;
 }
 
 .login-card-title {
@@ -438,27 +479,205 @@ body.intro-mode .login-screen {
   border-color: #93c5fd;
 }
 
-/* Segmented 3 tabs: Mã OTP · Mật khẩu · Thẻ học sinh */
+/* Nút đăng nhập bằng Google + vạch phân cách + liên kết thẻ học sinh */
+.login-google-btn {
+  width: 100%;
+  height: 54px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--f-body);
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.login-google-btn:hover {
+  background: #f8fbff;
+  border-color: #93c5fd;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
+}
+
+.login-google-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
+}
+
+.login-google-ic {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 16px 0;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dbe6f5;
+}
+
+.login-card-switch-row {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.login-card-switch-link {
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  color: #1d4ed8;
+  font-family: var(--f-body);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+.login-card-switch-link:hover {
+  color: #1e3a8a;
+}
+
+/* Modal chọn tài khoản Google */
+.login-gpick-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-gpick-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  padding-bottom: 4px;
+}
+
+.login-gpick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.login-gpick-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+
+.login-gpick-item:hover {
+  border-color: #60a5fa;
+  background: #f0f7ff;
+  transform: translateY(-1px);
+}
+
+.login-gpick-item.is-preferred {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.login-gpick-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.login-gpick-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.login-gpick-meta strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.login-gpick-meta small {
+  font-size: 13px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.login-gpick-role {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Segmented tabs: Email · Thẻ học sinh */
 .login-mode-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-  padding: 6px;
-  border-radius: 18px;
+  padding: 5px;
+  border-radius: 16px;
   background: #eaf2fd;
   border: 1px solid #d5e4fa;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
+}
+
+.login-mode-tabs.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .login-mode-tab {
-  height: 50px;
+  height: 44px;
   padding: 0 12px;
-  border-radius: 14px;
+  border-radius: 12px;
   border: none;
   background: transparent;
   color: #475569;
   font-family: var(--f-body);
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -477,7 +696,7 @@ body.intro-mode .login-screen {
 }
 
 .login-field {
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .login-field label,
@@ -497,7 +716,7 @@ body.intro-mode .login-screen {
 
 .login-input {
   width: 100%;
-  height: 60px;
+  height: 56px;
   border-radius: 16px;
   border: 1.5px solid #cfe0f8;
   background: rgba(255, 255, 255, 0.94);
@@ -582,7 +801,7 @@ body.intro-mode .login-screen {
 /* Nút submit nổi 3D đồng bộ Electric Azure */
 .login-submit-btn {
   width: 100%;
-  height: 60px;
+  height: 56px;
   margin-top: 8px;
   border-radius: 999px;
   border: none;
@@ -614,8 +833,8 @@ body.intro-mode .login-screen {
 }
 
 .login-helper-text {
-  margin: 20px 0 0;
-  font-size: 15px;
+  margin: 16px 0 0;
+  font-size: 14.5px;
   line-height: 1.5;
   color: #64748b;
   text-align: center;
@@ -654,7 +873,8 @@ body.intro-mode .login-screen {
 }
 
 .login-reg-row {
-  margin-top: 22px;
+  margin-top: 16px;
+  margin-bottom: 18px;
   text-align: center;
   font-size: 16px;
   color: #475569;
@@ -662,7 +882,7 @@ body.intro-mode .login-screen {
 
 .login-legal-foot {
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 18px;
   border-top: 1px dashed #cbd5e1;
   text-align: center;
   font-size: 14px;
@@ -1288,8 +1508,15 @@ body.intro-mode .login-screen {
   }
   .login-nb-ribbon {
     right: 18px;
-    width: 20px;
+    top: -6px;
+    width: 38px;
+    height: 52px;
+    padding: 6px 0 12px;
+  }
+  .login-nb-ribbon-q {
+    width: 24px;
     height: 24px;
+    font-size: 14.5px;
   }
   .login-card-inner {
     min-height: auto;
@@ -1309,6 +1536,22 @@ body.intro-mode .login-screen {
     width: 34px;
     height: 34px;
     font-size: 14.5px;
+  }
+  .login-google-btn {
+    height: 48px;
+    font-size: 14.5px;
+    border-radius: 13px;
+  }
+  .login-divider {
+    margin: 14px 0;
+    font-size: 12.5px;
+    gap: 10px;
+  }
+  .login-card-switch-row {
+    margin-top: 14px;
+  }
+  .login-card-switch-link {
+    font-size: 14px;
   }
   .login-mode-tabs {
     padding: 5px;

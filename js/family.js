@@ -3050,6 +3050,20 @@
       }
     });
 
+    container.addEventListener("input", (e) => {
+      if (famState.subPage === "avatar" && window.TruongNhaAvatar && typeof window.TruongNhaAvatar.handleInput === "function" && e.target.closest(".avstudio-page")) {
+        window.TruongNhaAvatar.handleInput(e);
+      }
+    });
+
+    container.addEventListener("keydown", (e) => {
+      if (famState.subPage === "avatar" && window.TruongNhaAvatar && typeof window.TruongNhaAvatar.handleKeydown === "function" && e.target.closest(".avstudio-page")) {
+        window.TruongNhaAvatar.handleKeydown(e, getChild(), {
+          onRerender: () => render({ keepSubPage: true })
+        });
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && famState.selectedSkillIdx !== null) {
         const pm = document.getElementById("preview-modal");
